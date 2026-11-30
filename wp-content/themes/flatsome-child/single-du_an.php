@@ -18,7 +18,16 @@ get_header();
 
 		<?php if ( $is_ux_landing ) : ?>
 			<!-- Chế độ Thiết kế Landing Page bằng UX Builder (Tràn viền 100%) -->
-			<?php the_content(); ?>
+			<?php
+			$has_wpautop = has_filter( 'the_content', 'wpautop' );
+			if ( $has_wpautop ) {
+				remove_filter( 'the_content', 'wpautop' );
+			}
+			the_content();
+			if ( $has_wpautop ) {
+				add_filter( 'the_content', 'wpautop' );
+			}
+			?>
 		<?php else : ?>
 			<!-- Chế độ Hồ sơ Dự án Chuẩn -->
 			<div class="kbds-container" style="padding-top:36px;padding-bottom:56px;">

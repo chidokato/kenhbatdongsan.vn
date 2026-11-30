@@ -2901,3 +2901,41 @@ body.admin-bar {
     }
 }
 
+/* KBDS Landing Hero 2-Column Responsive Layout */
+.kbds-landing-hero-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 40px !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+}
+.kbds-landing-hero-left {
+    flex: 1 1 580px !important;
+    min-width: 320px !important;
+    max-width: 100% !important;
+}
+.kbds-landing-hero-right {
+    flex: 0 0 440px !important;
+    max-width: 100% !important;
+    min-width: 320px !important;
+}
+.kbds-landing-hero-grid > p:empty,
+.kbds-landing-hero-grid > p:has(> br:only-child) {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+@media (max-width: 991px) {
+    .kbds-landing-hero-grid {
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+    .kbds-landing-hero-left,
+    .kbds-landing-hero-right {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+
