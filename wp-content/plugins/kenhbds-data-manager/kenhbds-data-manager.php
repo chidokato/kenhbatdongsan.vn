@@ -24,6 +24,7 @@ require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-homepage-sections.php';
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-notification-service.php';
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-chi-can-router.php';
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-interactive-floorplan.php';
+require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-rental-hub.php';
 
 // Khởi chạy các phân hệ giao diện & dữ liệu
 KBDS_URL_Normalizer::init();
@@ -34,6 +35,7 @@ KBDS_SEO_Enhancer::init();
 KBDS_Homepage_Sections::init();
 KBDS_Notification_Service::init();
 KBDS_Interactive_Floorplan::init();
+KBDS_Rental_Hub::init();
 
 /**
  * Tắt hoàn toàn việc WordPress tự động thay Emoji thành thẻ <img> SVG

@@ -2938,4 +2938,515 @@ body.admin-bar {
     }
 }
 
+/* ================================================================
+   RENTAL HUB DIRECTORY ([kbds_rental_hub]) - SÀN BĐS STYLE
+   ================================================================ */
+.kbds-rh-wrapper {
+    background: #F8FAFC;
+    color: #1E293B;
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.kbds-rh-topbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 18px 0 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.kbds-rh-search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.kbds-rh-search-input-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 0 14px;
+    transition: border-color 0.2s, background 0.2s;
+}
+.kbds-rh-search-input-wrap:focus-within {
+    background: #FFFFFF;
+    border-color: #0B2C4D;
+}
+.kbds-rh-search-icon {
+    margin-right: 8px;
+    font-size: 15px;
+    color: #64748B;
+}
+.kbds-rh-input-kw {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 10px 0 !important;
+    width: 100%;
+    font-size: 14.5px;
+    color: #0F172A;
+    height: 44px !important;
+}
+.kbds-rh-btn-search {
+    background: #DC2626 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0 24px !important;
+    height: 44px !important;
+    font-weight: 700 !important;
+    font-size: 14.5px !important;
+    cursor: pointer;
+    margin: 0 !important;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+.kbds-rh-btn-search:hover {
+    background: #B91C1C !important;
+}
+.kbds-rh-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.kbds-rh-pill-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #047857;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0 !important;
+    height: 38px;
+    box-sizing: border-box;
+}
+.kbds-rh-pill-toggle input {
+    margin: 0 !important;
+    accent-color: #059669;
+}
+.kbds-rh-select {
+    height: 38px !important;
+    margin: 0 !important;
+    padding: 0 28px 0 12px !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+    background-color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    width: auto !important;
+    max-width: 100%;
+    cursor: pointer;
+}
+.kbds-rh-btn-reset {
+    background: #F1F5F9 !important;
+    color: #475569 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
+    height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    margin: 0 !important;
+}
+.kbds-rh-btn-reset:hover {
+    background: #E2E8F0 !important;
+    color: #0F172A !important;
+}
+
+.kbds-rh-main-container {
+    padding-top: 24px;
+    padding-bottom: 42px;
+}
+.kbds-rh-breadcrumb {
+    font-size: 13px;
+    color: #64748B;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.kbds-rh-breadcrumb a {
+    color: #64748B;
+    text-decoration: none;
+}
+.kbds-rh-breadcrumb a:hover {
+    color: #0B2C4D;
+    text-decoration: underline;
+}
+.kbds-rh-breadcrumb strong {
+    color: #0F172A;
+}
+
+.kbds-rh-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+.kbds-rh-h1 {
+    font-size: clamp(22px, 2.5vw, 28px);
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 6px !important;
+    line-height: 1.25;
+}
+.kbds-rh-count-line {
+    font-size: 14px;
+    color: #475569;
+    margin: 0 !important;
+}
+.kbds-rh-subtitle-inline {
+    color: #64748B;
+    margin-left: 6px;
+}
+
+.kbds-rh-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 24px;
+    align-items: start;
+}
+.kbds-rh-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Listing Card - Batdongsan.com.vn Inspired */
+.kbds-rh-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.kbds-rh-card:hover {
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+}
+.kbds-rh-media-grid {
+    display: grid;
+    gap: 3px;
+    position: relative;
+    background: #0F172A;
+    height: 300px;
+    text-decoration: none;
+}
+.kbds-rh-media-grid.is-collage-4,
+.kbds-rh-media-grid.is-collage-2 {
+    grid-template-columns: 1.85fr 1fr;
+}
+.kbds-rh-media-grid.is-single {
+    grid-template-columns: 1fr;
+}
+.kbds-rh-media-main {
+    height: 300px;
+    overflow: hidden;
+}
+.kbds-rh-media-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+.kbds-rh-card:hover .kbds-rh-media-main img {
+    transform: scale(1.02);
+}
+.kbds-rh-media-subs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+    height: 300px;
+}
+.kbds-rh-media-sub-item:first-child {
+    grid-column: 1 / -1;
+}
+.kbds-rh-media-sub-item {
+    overflow: hidden;
+    height: 100%;
+}
+.kbds-rh-media-sub-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.kbds-rh-badge-vip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.kbds-rh-photo-count {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.kbds-rh-card-content {
+    padding: 18px 20px;
+}
+.kbds-rh-card-title {
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 10px !important;
+}
+.kbds-rh-card-title a {
+    color: #0F172A;
+    text-decoration: none;
+}
+.kbds-rh-card-title a:hover {
+    color: #DC2626;
+}
+.kbds-rh-specs-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.kbds-rh-spec-price {
+    color: #DC2626;
+    font-size: 17.5px;
+    font-weight: 800;
+}
+.kbds-rh-dot {
+    color: #CBD5E1;
+}
+.kbds-rh-spec-val {
+    color: #0F172A;
+    font-weight: 700;
+}
+.kbds-rh-spec-furn {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+.kbds-rh-spec-loc {
+    color: #475569;
+    font-size: 13.5px;
+}
+.kbds-rh-card-desc {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 14px !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.kbds-rh-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+    flex-wrap: wrap;
+}
+.kbds-rh-agent {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.kbds-rh-agent-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #0B2C4D;
+    color: #FDE047;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+.kbds-rh-agent strong {
+    display: block;
+    font-size: 13px;
+    color: #0F172A;
+    line-height: 1.25;
+}
+.kbds-rh-agent small {
+    font-size: 11.5px;
+    color: #64748B;
+}
+.kbds-rh-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.kbds-rh-btn-phone {
+    background: #0D9488;
+    color: #FFFFFF !important;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.kbds-rh-btn-phone:hover {
+    background: #0F766E;
+}
+.kbds-rh-btn-zalo {
+    background: #EFF6FF;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+.kbds-rh-btn-detail {
+    background: #0B2C4D;
+    color: #FFFFFF !important;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+.kbds-rh-btn-detail:hover {
+    background: #1E3A8A;
+}
+
+.kbds-rh-empty {
+    background: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 36px 24px;
+    text-align: center;
+}
+.kbds-rh-empty h3 {
+    margin: 0 0 8px;
+    color: #0F172A;
+    font-size: 18px;
+}
+.kbds-rh-empty p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* Sidebar Widgets */
+.kbds-rh-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.kbds-rh-widget {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 16px 18px;
+}
+.kbds-rh-widget-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 12px !important;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #F1F5F9;
+}
+.kbds-rh-filter-links,
+.kbds-rh-area-links {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.kbds-rh-filter-links li,
+.kbds-rh-area-links li {
+    margin: 0 !important;
+}
+.kbds-rh-filter-links a,
+.kbds-rh-area-links a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 13.5px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+.kbds-rh-filter-links a:hover,
+.kbds-rh-area-links a:hover {
+    background: #F1F5F9;
+    color: #0B2C4D;
+}
+.kbds-rh-filter-links a.is-active {
+    background: #FEF2F2;
+    color: #DC2626;
+    font-weight: 700;
+}
+
+/* Responsive Rental Hub */
+@media (max-width: 991px) {
+    .kbds-rh-body {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 640px) {
+    .kbds-rh-media-grid {
+        height: 220px;
+    }
+    .kbds-rh-media-main,
+    .kbds-rh-media-subs {
+        height: 220px;
+    }
+    .kbds-rh-search-row {
+        flex-direction: column;
+    }
+    .kbds-rh-btn-search {
+        width: 100%;
+    }
+    .kbds-rh-select {
+        flex: 1 1 46%;
+    }
+}
+
+
 

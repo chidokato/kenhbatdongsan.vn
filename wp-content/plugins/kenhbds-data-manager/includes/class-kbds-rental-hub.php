@@ -1,0 +1,567 @@
+<?php
+/**
+ * Rental Hub & Filterable Listing Directory ([kbds_rental_hub])
+ * Giao diện Trang Tổng Cho Thuê chuẩn sàn BĐS (Thanh tìm kiếm, Bộ lọc nhanh, Thẻ đa ảnh, Sidebar lọc, Bảng giá SEO)
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class KBDS_Rental_Hub {
+
+	public static function init() {
+		add_shortcode( 'kbds_rental_hub', array( __CLASS__, 'render_rental_hub' ) );
+	}
+
+	/**
+	 * Trích xuất tối đa 4 URL ảnh từ thumbnail và nội dung bài viết
+	 */
+	private static function extract_listing_images( $post ) {
+		$images = array();
+
+		$thumb = get_the_post_thumbnail_url( $post->ID, 'large' );
+		if ( $thumb ) {
+			$images[] = $thumb;
+		}
+
+		if ( ! empty( $post->post_content ) && preg_match_all( '/<img[^>]+src=["\']([^"\']+)["\']/i', $post->post_content, $matches ) ) {
+			foreach ( $matches[1] as $src ) {
+				if ( $src && ! in_array( $src, $images, true ) ) {
+					$images[] = $src;
+				}
+			}
+		}
+
+		return $images;
+	}
+
+	/**
+	 * Tách số giá thuê (triệu/tháng) để lọc & sắp xếp
+	 */
+	private static function parse_monthly_price_million( $price_str ) {
+		$clean = mb_strtolower( trim( (string) $price_str ), 'UTF-8' );
+		if ( empty( $clean ) || false !== strpos( $clean, 'thỏa thuận' ) || false !== strpos( $clean, 'liên hệ' ) ) {
+			return 0.0;
+		}
+		if ( preg_match( '/([0-9]+(?:[\.,][0-9]+)?)/', $clean, $m ) ) {
+			$num = (float) str_replace( ',', '.', $m[1] );
+			if ( false !== strpos( $clean, 'tỷ' ) ) {
+				return $num * 1000;
+			}
+			return $num;
+		}
+		return 0.0;
+	}
+
+	/**
+	 * Tách số diện tích m2
+	 */
+	private static function parse_area_m2( $area_str ) {
+		if ( preg_match( '/([0-9]+(?:[\.,][0-9]+)?)/', (string) $area_str, $m ) ) {
+			return (float) str_replace( ',', '.', $m[1] );
+		}
+		return 0.0;
+	}
+
+	/**
+	 * Tách số phòng ngủ đầu tiên
+	 */
+	private static function parse_bedrooms( $bed_str ) {
+		if ( preg_match( '/([0-9]+)/', (string) $bed_str, $m ) ) {
+			return (int) $m[1];
+		}
+		return 0;
+	}
+
+	/**
+	 * Shortcode [kbds_rental_hub]
+	 */
+	public static function render_rental_hub( $atts ) {
+		$atts = shortcode_atts( array(
+			'title'              => 'Cho Thuê Căn Hộ Chung Cư Hà Nội Mới Nhất 2026',
+			'breadcrumb_current' => 'Hà Nội',
+			'khu_vuc'            => '',
+			'khu_vuc_keyword'    => '',
+			'subtitle'           => 'Danh sách quỹ căn hộ cho thuê chính chủ, cam kết hình ảnh thật 100% và giá thuê minh bạch.',
+			'tx_slug'            => 'cho-thue',
+		), $atts );
+
+		$query_args = array(
+			'post_type'      => 'bat_dong_san',
+			'post_status'    => 'publish',
+			'posts_per_page' => 50,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		);
+
+		if ( ! empty( $atts['tx_slug'] ) ) {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy' => 'loai_giao_dich',
+					'field'    => 'slug',
+					'terms'    => sanitize_text_field( $atts['tx_slug'] ),
+				),
+			);
+		}
+
+		$raw_posts = get_posts( $query_args );
+		$listings  = array();
+
+		$kv_slug    = trim( (string) $atts['khu_vuc'] );
+		$kv_keyword = mb_strtolower( trim( (string) $atts['khu_vuc_keyword'] ), 'UTF-8' );
+
+		foreach ( $raw_posts as $item ) {
+			$lid     = $item->ID;
+			$address = get_post_meta( $lid, '_kbds_address', true );
+			$terms   = wp_get_post_terms( $lid, 'khu_vuc_bds', array( 'fields' => 'slugs' ) );
+			$haystack = mb_strtolower( $item->post_title . ' ' . $address . ' ' . wp_strip_all_tags( $item->post_content ), 'UTF-8' );
+
+			if ( $kv_slug || $kv_keyword ) {
+				$matched_tax = $kv_slug && is_array( $terms ) && in_array( $kv_slug, $terms, true );
+				$matched_kw  = $kv_keyword && false !== mb_strpos( $haystack, $kv_keyword, 0, 'UTF-8' );
+				if ( ! $matched_tax && ! $matched_kw ) {
+					continue;
+				}
+			}
+
+			$price_raw  = get_post_meta( $lid, '_kbds_listing_price', true ) ?: get_post_meta( $lid, '_kbds_price', true );
+			$area_raw   = get_post_meta( $lid, '_kbds_area_m2', true ) ?: get_post_meta( $lid, '_kbds_area', true );
+			$beds_raw   = get_post_meta( $lid, '_kbds_bedrooms', true );
+			$baths_raw  = get_post_meta( $lid, '_kbds_bathrooms', true );
+			$verified   = get_post_meta( $lid, '_kbds_is_verified', true );
+			$images     = self::extract_listing_images( $item );
+			$price_num  = self::parse_monthly_price_million( $price_raw );
+			$area_num   = self::parse_area_m2( $area_raw );
+			$beds_num   = self::parse_bedrooms( $beds_raw );
+
+			$is_full_furn = ( false !== mb_strpos( $haystack, 'full nội thất', 0, 'UTF-8' ) )
+				|| ( false !== mb_strpos( $haystack, 'full đồ', 0, 'UTF-8' ) );
+			$furn_type  = $is_full_furn ? 'full' : 'basic';
+			$furn_label = $is_full_furn ? 'Full nội thất' : 'Đồ cơ bản';
+
+			$clean_text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $item->post_content ) ) );
+			// Bỏ phần badge đầu dòng nếu có để mô tả mượt mà
+			$clean_text = preg_replace( '/^✨\s*Hàng Hiếm Cho Thuê\s*2026\s*/iu', '', $clean_text );
+			$snippet    = wp_trim_words( $clean_text, 34, '...' );
+
+			$listings[] = array(
+				'id'         => $lid,
+				'title'      => $item->post_title,
+				'url'        => get_permalink( $lid ),
+				'price_raw'  => $price_raw ?: 'Thỏa thuận',
+				'price_num'  => $price_num,
+				'area_raw'   => $area_raw ? ( false !== strpos( $area_raw, 'm' ) ? $area_raw : $area_raw . ' m²' ) : 'Đang cập nhật',
+				'area_num'   => $area_num,
+				'beds_raw'   => $beds_raw ?: '2',
+				'beds_num'   => $beds_num ?: 2,
+				'baths_raw'  => $baths_raw ?: '2',
+				'address'    => $address ?: 'Hà Nội',
+				'verified'   => '1' === (string) $verified,
+				'furn_type'  => $furn_type,
+				'furn_label' => $furn_label,
+				'images'     => $images,
+				'snippet'    => $snippet,
+				'search_idx' => mb_strtolower( $item->post_title . ' ' . $address . ' ' . $price_raw . ' ' . $furn_label, 'UTF-8' ),
+			);
+		}
+
+		$total_count = count( $listings );
+		$uid         = 'kbds_rh_' . wp_rand( 1000, 9999 );
+
+		ob_start();
+		?>
+		<div class="kbds-rh-wrapper" id="<?php echo esc_attr( $uid ); ?>">
+			<!-- KHỐI 1: THANH TÌM KIẾM & BỘ LỌC ĐẦU TRANG -->
+			<div class="kbds-rh-topbar">
+				<div class="kbds-container">
+					<div class="kbds-rh-search-row">
+						<div class="kbds-rh-search-input-wrap">
+							<span class="kbds-rh-search-icon">🔍</span>
+							<input type="text" class="kbds-rh-input-kw" placeholder="Tìm theo tên chung cư, đường phố (VD: HUD3 Nguyễn Đức Cảnh, Đền Lừ...)" />
+						</div>
+						<button type="button" class="kbds-rh-btn-search">Tìm kiếm</button>
+					</div>
+
+					<div class="kbds-rh-filter-pills">
+						<label class="kbds-rh-pill-toggle">
+							<input type="checkbox" class="kbds-rh-filter-verified" checked />
+							<span class="kbds-rh-pill-badge">✔ Tin xác thực chính chủ</span>
+						</label>
+
+						<select class="kbds-rh-select kbds-rh-filter-price" aria-label="Khoảng giá thuê">
+							<option value="all">💰 Khoảng giá: Tất cả</option>
+							<option value="under8">Dưới 8 triệu/tháng</option>
+							<option value="8to12">8 – 12 triệu/tháng</option>
+							<option value="12to18">12 – 18 triệu/tháng</option>
+							<option value="18to30">18 – 30 triệu/tháng</option>
+							<option value="over30">Trên 30 triệu/tháng</option>
+						</select>
+
+						<select class="kbds-rh-select kbds-rh-filter-area" aria-label="Diện tích">
+							<option value="all">📐 Diện tích: Tất cả</option>
+							<option value="under50">Dưới 50 m²</option>
+							<option value="50to80">50 – 80 m²</option>
+							<option value="80to120">80 – 120 m²</option>
+							<option value="over120">Trên 120 m²</option>
+						</select>
+
+						<select class="kbds-rh-select kbds-rh-filter-beds" aria-label="Số phòng ngủ">
+							<option value="all">🛏️ Số phòng ngủ: Tất cả</option>
+							<option value="1">Studio / 1 Phòng ngủ</option>
+							<option value="2">2 Phòng ngủ</option>
+							<option value="3">3 Phòng ngủ trở lên</option>
+						</select>
+
+						<select class="kbds-rh-select kbds-rh-filter-furn" aria-label="Nội thất">
+							<option value="all">🛋️ Nội thất: Tất cả</option>
+							<option value="full">Full nội thất (ở ngay)</option>
+							<option value="basic">Nội thất cơ bản</option>
+						</select>
+
+						<button type="button" class="kbds-rh-btn-reset">↺ Đặt lại</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- KHỐI 2: TIÊU ĐỀ H1 + DANH SÁCH + SIDEBAR -->
+			<div class="kbds-container kbds-rh-main-container">
+				<nav class="kbds-rh-breadcrumb" aria-label="Breadcrumb">
+					<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Trang chủ</a>
+					<span>/</span>
+					<a href="<?php echo esc_url( home_url( '/chuyen-nhuong-cho-thue/' ) ); ?>">Cho thuê</a>
+					<span>/</span>
+					<strong><?php echo esc_html( $atts['breadcrumb_current'] ); ?></strong>
+				</nav>
+
+				<div class="kbds-rh-title-row">
+					<div>
+						<h1 class="kbds-rh-h1"><?php echo esc_html( $atts['title'] ); ?></h1>
+						<p class="kbds-rh-count-line">
+							Hiện có <strong class="kbds-rh-visible-count"><?php echo esc_html( $total_count ); ?></strong> căn hộ cho thuê đã xác thực.
+							<span class="kbds-rh-subtitle-inline"><?php echo esc_html( $atts['subtitle'] ); ?></span>
+						</p>
+					</div>
+					<div class="kbds-rh-sort-wrap">
+						<select class="kbds-rh-select kbds-rh-sort" aria-label="Sắp xếp">
+							<option value="default">Sắp xếp: Mặc định</option>
+							<option value="price-asc">Giá thuê: Thấp → Cao</option>
+							<option value="price-desc">Giá thuê: Cao → Thấp</option>
+							<option value="area-desc">Diện tích: Lớn → Nhỏ</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="kbds-rh-body">
+					<!-- CỘT TRÁI: DANH SÁCH THẺ CĂN HỘ -->
+					<div class="kbds-rh-feed">
+						<div class="kbds-rh-list">
+							<?php foreach ( $listings as $row ) : ?>
+								<?php
+								$imgs      = $row['images'];
+								$img_count = count( $imgs );
+								$main_img  = $img_count > 0 ? $imgs[0] : '';
+								$sub_imgs  = array_slice( $imgs, 1, 3 );
+								?>
+								<article class="kbds-rh-card"
+									data-price="<?php echo esc_attr( $row['price_num'] ); ?>"
+									data-area="<?php echo esc_attr( $row['area_num'] ); ?>"
+									data-beds="<?php echo esc_attr( $row['beds_num'] ); ?>"
+									data-furn="<?php echo esc_attr( $row['furn_type'] ); ?>"
+									data-verified="<?php echo $row['verified'] ? '1' : '0'; ?>"
+									data-search="<?php echo esc_attr( $row['search_idx'] ); ?>">
+
+									<!-- Cụm ảnh Collage giống sàn BĐS -->
+									<a href="<?php echo esc_url( $row['url'] ); ?>" class="kbds-rh-media-grid <?php echo $img_count >= 4 ? 'is-collage-4' : ( $img_count >= 2 ? 'is-collage-2' : 'is-single' ); ?>">
+										<?php if ( $main_img ) : ?>
+											<div class="kbds-rh-media-main">
+												<img src="<?php echo esc_url( $main_img ); ?>" alt="<?php echo esc_attr( $row['title'] ); ?>" loading="lazy" />
+											</div>
+										<?php endif; ?>
+
+										<?php if ( ! empty( $sub_imgs ) ) : ?>
+											<div class="kbds-rh-media-subs">
+												<?php foreach ( $sub_imgs as $s_img ) : ?>
+													<div class="kbds-rh-media-sub-item">
+														<img src="<?php echo esc_url( $s_img ); ?>" alt="<?php echo esc_attr( $row['title'] ); ?>" loading="lazy" />
+													</div>
+												<?php endforeach; ?>
+											</div>
+										<?php endif; ?>
+
+										<?php if ( $row['verified'] ) : ?>
+											<span class="kbds-rh-badge-vip">✔ XÁC THỰC CHÍNH CHỦ</span>
+										<?php endif; ?>
+
+										<?php if ( $img_count > 0 ) : ?>
+											<span class="kbds-rh-photo-count">📷 <?php echo esc_html( $img_count ); ?> ảnh thực tế</span>
+										<?php endif; ?>
+									</a>
+
+									<!-- Nội dung thông số & mô tả -->
+									<div class="kbds-rh-card-content">
+										<h2 class="kbds-rh-card-title">
+											<a href="<?php echo esc_url( $row['url'] ); ?>"><?php echo esc_html( $row['title'] ); ?></a>
+										</h2>
+
+										<div class="kbds-rh-specs-line">
+											<span class="kbds-rh-spec-price"><?php echo esc_html( $row['price_raw'] ); ?></span>
+											<span class="kbds-rh-dot">·</span>
+											<span class="kbds-rh-spec-val"><?php echo esc_html( $row['area_raw'] ); ?></span>
+											<span class="kbds-rh-dot">·</span>
+											<span class="kbds-rh-spec-val">🛏️ <?php echo esc_html( $row['beds_raw'] ); ?> PN</span>
+											<span class="kbds-rh-dot">·</span>
+											<span class="kbds-rh-spec-val">🚿 <?php echo esc_html( $row['baths_raw'] ); ?> WC</span>
+											<span class="kbds-rh-dot">·</span>
+											<span class="kbds-rh-spec-furn"><?php echo esc_html( $row['furn_label'] ); ?></span>
+											<span class="kbds-rh-dot">·</span>
+											<span class="kbds-rh-spec-loc">📍 <?php echo esc_html( $row['address'] ); ?></span>
+										</div>
+
+										<p class="kbds-rh-card-desc"><?php echo esc_html( $row['snippet'] ); ?></p>
+
+										<div class="kbds-rh-card-footer">
+											<div class="kbds-rh-agent">
+												<span class="kbds-rh-agent-avatar">K</span>
+												<div>
+													<strong>Ban Quản Lý Quỹ Căn – Kênh BĐS</strong>
+													<small>Cập nhật hôm nay • Cam kết giá thật 100%</small>
+												</div>
+											</div>
+											<div class="kbds-rh-actions">
+												<a href="tel:0942655111" class="kbds-rh-btn-phone">📞 0942 655 111</a>
+												<a href="https://zalo.me/0942655111" target="_blank" rel="noopener noreferrer" class="kbds-rh-btn-zalo">💬 Zalo</a>
+												<a href="<?php echo esc_url( $row['url'] ); ?>" class="kbds-rh-btn-detail">Xem chi tiết →</a>
+											</div>
+										</div>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+
+						<!-- Trạng thái khi không có căn khớp bộ lọc -->
+						<div class="kbds-rh-empty" style="display:none;">
+							<div style="font-size:32px;margin-bottom:8px;">🏠</div>
+							<h3>Chưa có căn hộ công khai khớp bộ lọc bạn vừa chọn</h3>
+							<p>Một số căn hộ cho thuê mới về hàng được chủ nhà gửi kín chưa kịp đăng lên web. Hãy gọi ngay Hotline <strong>0942 655 111</strong> hoặc gửi nhu cầu bên dưới để nhận danh sách ảnh thật qua Zalo sau 3 phút!</p>
+							<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+								<button type="button" class="kbds-rh-btn-reset kbds-rh-btn-reset-empty">↺ Xem lại tất cả căn hộ</button>
+								<a href="tel:0942655111" class="kbds-rh-btn-phone">📞 Gọi ngay 0942 655 111</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- CỘT PHẢI: SIDEBAR BỘ LỌC NHANH & FORM -->
+					<aside class="kbds-rh-sidebar">
+						<div class="kbds-rh-widget">
+							<h3 class="kbds-rh-widget-title">Lọc theo khoảng giá</h3>
+							<ul class="kbds-rh-filter-links" data-filter-group="price">
+								<li><a href="#" data-val="all" class="is-active">Tất cả mức giá</a></li>
+								<li><a href="#" data-val="under8">Dưới 8 triệu/tháng</a></li>
+								<li><a href="#" data-val="8to12">8 – 12 triệu/tháng</a></li>
+								<li><a href="#" data-val="12to18">12 – 18 triệu/tháng</a></li>
+								<li><a href="#" data-val="18to30">18 – 30 triệu/tháng</a></li>
+								<li><a href="#" data-val="over30">Trên 30 triệu/tháng</a></li>
+							</ul>
+						</div>
+
+						<div class="kbds-rh-widget">
+							<h3 class="kbds-rh-widget-title">Lọc theo diện tích</h3>
+							<ul class="kbds-rh-filter-links" data-filter-group="area">
+								<li><a href="#" data-val="all" class="is-active">Tất cả diện tích</a></li>
+								<li><a href="#" data-val="under50">Dưới 50 m²</a></li>
+								<li><a href="#" data-val="50to80">50 – 80 m²</a></li>
+								<li><a href="#" data-val="80to120">80 – 120 m²</a></li>
+								<li><a href="#" data-val="over120">Trên 120 m²</a></li>
+							</ul>
+						</div>
+
+						<div class="kbds-rh-widget">
+							<h3 class="kbds-rh-widget-title">Lọc theo số phòng ngủ</h3>
+							<ul class="kbds-rh-filter-links" data-filter-group="beds">
+								<li><a href="#" data-val="all" class="is-active">Tất cả loại căn</a></li>
+								<li><a href="#" data-val="1">Studio / 1 Phòng ngủ</a></li>
+								<li><a href="#" data-val="2">2 Phòng ngủ (Phổ biến)</a></li>
+								<li><a href="#" data-val="3">3 Phòng ngủ trở lên</a></li>
+							</ul>
+						</div>
+
+						<div class="kbds-rh-widget">
+							<h3 class="kbds-rh-widget-title">Khu vực cho thuê nổi bật</h3>
+							<ul class="kbds-rh-area-links">
+								<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-quan-hoang-mai/' ) ); ?>">📍 Chung cư cho thuê Quận Hoàng Mai</a></li>
+								<li><a href="<?php echo esc_url( home_url( '/mua-ban/can-ho-chuyen-nhuong-cho-thue-d-el-dorado-tay-ho/' ) ); ?>">📍 Căn hộ cho thuê Quận Tây Hồ</a></li>
+								<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-cho-thue/' ) ); ?>">📍 Giỏ hàng Chuyển nhượng &amp; Cho thuê</a></li>
+							</ul>
+						</div>
+
+						<div class="kbds-rh-sidebar-crm">
+							<?php
+							echo do_shortcode( sprintf(
+								'[kbds_quick_lead_card type="cao_tang" project="%s" title="TÌM CĂN HỘ THEO NGÂN SÁCH" subtitle="Nhận ngay danh sách căn trống mới nhất kèm video &amp; ảnh thật qua Zalo"]',
+								esc_attr( $atts['title'] )
+							) );
+							?>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</div>
+
+		<script>
+		(function(){
+			var root = document.getElementById('<?php echo esc_js( $uid ); ?>');
+			if (!root) return;
+
+			var kwInput    = root.querySelector('.kbds-rh-input-kw');
+			var btnSearch  = root.querySelector('.kbds-rh-btn-search');
+			var selPrice   = root.querySelector('.kbds-rh-filter-price');
+			var selArea    = root.querySelector('.kbds-rh-filter-area');
+			var selBeds    = root.querySelector('.kbds-rh-filter-beds');
+			var selFurn    = root.querySelector('.kbds-rh-filter-furn');
+			var chkVerify  = root.querySelector('.kbds-rh-filter-verified');
+			var selSort    = root.querySelector('.kbds-rh-sort');
+			var resetBtns  = root.querySelectorAll('.kbds-rh-btn-reset');
+			var listWrap   = root.querySelector('.kbds-rh-list');
+			var emptyBox   = root.querySelector('.kbds-rh-empty');
+			var countEl    = root.querySelector('.kbds-rh-visible-count');
+			var sideGroups = root.querySelectorAll('.kbds-rh-filter-links');
+
+			function matchRange(val, range, type) {
+				if (range === 'all') return true;
+				if (type === 'price') {
+					if (val <= 0) return false;
+					if (range === 'under8')  return val < 8;
+					if (range === '8to12')   return val >= 8 && val <= 12;
+					if (range === '12to18')  return val > 12 && val <= 18;
+					if (range === '18to30')  return val > 18 && val <= 30;
+					if (range === 'over30')  return val > 30;
+				}
+				if (type === 'area') {
+					if (val <= 0) return false;
+					if (range === 'under50') return val < 50;
+					if (range === '50to80')  return val >= 50 && val <= 80;
+					if (range === '80to120') return val > 80 && val <= 120;
+					if (range === 'over120') return val > 120;
+				}
+				if (type === 'beds') {
+					if (range === '1') return val <= 1;
+					if (range === '2') return val === 2;
+					if (range === '3') return val >= 3;
+				}
+				return true;
+			}
+
+			function syncSidebarLinks() {
+				var map = {
+					price: selPrice.value,
+					area:  selArea.value,
+					beds:  selBeds.value
+				};
+				sideGroups.forEach(function(ul) {
+					var grp = ul.getAttribute('data-filter-group');
+					var activeVal = map[grp] || 'all';
+					ul.querySelectorAll('a').forEach(function(a) {
+						if (a.getAttribute('data-val') === activeVal) {
+							a.classList.add('is-active');
+						} else {
+							a.classList.remove('is-active');
+						}
+					});
+				});
+			}
+
+			function applyFilters() {
+				var kw       = (kwInput.value || '').trim().toLowerCase();
+				var priceRng = selPrice.value;
+				var areaRng  = selArea.value;
+				var bedsRng  = selBeds.value;
+				var furnVal  = selFurn.value;
+				var onlyVer  = chkVerify.checked;
+				var sortMode = selSort.value;
+
+				var cards = Array.prototype.slice.call(listWrap.querySelectorAll('.kbds-rh-card'));
+
+				if (sortMode !== 'default') {
+					cards.sort(function(a, b) {
+						var pa = parseFloat(a.getAttribute('data-price')) || 0;
+						var pb = parseFloat(b.getAttribute('data-price')) || 0;
+						var aa = parseFloat(a.getAttribute('data-area')) || 0;
+						var ab = parseFloat(b.getAttribute('data-area')) || 0;
+						if (sortMode === 'price-asc')  return pa - pb;
+						if (sortMode === 'price-desc') return pb - pa;
+						if (sortMode === 'area-desc')  return ab - aa;
+						return 0;
+					});
+					cards.forEach(function(c) { listWrap.appendChild(c); });
+				}
+
+				var visibleCount = 0;
+				cards.forEach(function(card) {
+					var p   = parseFloat(card.getAttribute('data-price')) || 0;
+					var ar  = parseFloat(card.getAttribute('data-area')) || 0;
+					var bd  = parseInt(card.getAttribute('data-beds'), 10) || 0;
+					var fn  = card.getAttribute('data-furn') || '';
+					var ver = card.getAttribute('data-verified') === '1';
+					var txt = card.getAttribute('data-search') || '';
+
+					var ok = true;
+					if (kw && txt.indexOf(kw) === -1) ok = false;
+					if (ok && onlyVer && !ver) ok = false;
+					if (ok && !matchRange(p, priceRng, 'price')) ok = false;
+					if (ok && !matchRange(ar, areaRng, 'area')) ok = false;
+					if (ok && !matchRange(bd, bedsRng, 'beds')) ok = false;
+					if (ok && furnVal !== 'all' && fn !== furnVal) ok = false;
+
+					card.style.display = ok ? '' : 'none';
+					if (ok) visibleCount++;
+				});
+
+				if (countEl) countEl.textContent = visibleCount;
+				if (emptyBox) emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+				syncSidebarLinks();
+			}
+
+			[selPrice, selArea, selBeds, selFurn, chkVerify, selSort].forEach(function(el) {
+				if (el) el.addEventListener('change', applyFilters);
+			});
+			if (btnSearch) btnSearch.addEventListener('click', applyFilters);
+			if (kwInput) {
+				kwInput.addEventListener('input', applyFilters);
+				kwInput.addEventListener('keydown', function(e) {
+					if (e.key === 'Enter') { e.preventDefault(); applyFilters(); }
+				});
+			}
+
+			sideGroups.forEach(function(ul) {
+				var grp = ul.getAttribute('data-filter-group');
+				ul.querySelectorAll('a').forEach(function(a) {
+					a.addEventListener('click', function(e) {
+						e.preventDefault();
+						var val = a.getAttribute('data-val');
+						if (grp === 'price') selPrice.value = val;
+						if (grp === 'area')  selArea.value = val;
+						if (grp === 'beds')  selBeds.value = val;
+						applyFilters();
+					});
+				});
+			});
+
+			resetBtns.forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					kwInput.value = '';
+					selPrice.value = 'all';
+					selArea.value  = 'all';
+					selBeds.value  = 'all';
+					selFurn.value  = 'all';
+					chkVerify.checked = true;
+					selSort.value  = 'default';
+					applyFilters();
+				});
+			});
+		})();
+		</script>
+		<?php
+		return ob_get_clean();
+	}
+}
