@@ -272,7 +272,17 @@ class KBDS_Rental_Hub {
 									data-search="<?php echo esc_attr( $row['search_idx'] ); ?>">
 
 									<!-- Cụm ảnh Collage giống sàn BĐS -->
-									<a href="<?php echo esc_url( $row['url'] ); ?>" class="kbds-rh-media-grid <?php echo $img_count >= 4 ? 'is-collage-4' : ( $img_count >= 2 ? 'is-collage-2' : 'is-single' ); ?>">
+									<?php
+									$collage_cls = 'is-single';
+									if ( $img_count >= 4 ) {
+										$collage_cls = 'is-collage-4';
+									} elseif ( 3 === $img_count ) {
+										$collage_cls = 'is-collage-3';
+									} elseif ( 2 === $img_count ) {
+										$collage_cls = 'is-collage-2';
+									}
+									?>
+									<a href="<?php echo esc_url( $row['url'] ); ?>" class="kbds-rh-media-grid <?php echo esc_attr( $collage_cls ); ?>">
 										<?php if ( $main_img ) : ?>
 											<div class="kbds-rh-media-main">
 												<img src="<?php echo esc_url( $main_img ); ?>" alt="<?php echo esc_attr( $row['title'] ); ?>" loading="lazy" />
@@ -389,9 +399,10 @@ class KBDS_Rental_Hub {
 						<div class="kbds-rh-widget">
 							<h3 class="kbds-rh-widget-title">Khu vực cho thuê nổi bật</h3>
 							<ul class="kbds-rh-area-links">
+								<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-vinhomes-smart-city-nam-tu-liem/' ) ); ?>">📍 Vinhomes Smart City Nam Từ Liêm</a></li>
 								<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-quan-hoang-mai/' ) ); ?>">📍 Chung cư cho thuê Quận Hoàng Mai</a></li>
 								<li><a href="<?php echo esc_url( home_url( '/mua-ban/can-ho-chuyen-nhuong-cho-thue-d-el-dorado-tay-ho/' ) ); ?>">📍 Căn hộ cho thuê Quận Tây Hồ</a></li>
-								<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-cho-thue/' ) ); ?>">📍 Giỏ hàng Chuyển nhượng &amp; Cho thuê</a></li>
+								<li><a href="<?php echo esc_url( home_url( '/giao-dich/cho-thue/' ) ); ?>">📍 Tất cả căn hộ đang cho thuê</a></li>
 							</ul>
 						</div>
 
