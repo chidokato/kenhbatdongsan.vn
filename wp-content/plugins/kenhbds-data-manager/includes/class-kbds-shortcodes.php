@@ -250,9 +250,18 @@ class KBDS_Shortcodes {
 			'post__not_in'   => $current_id ? array( $current_id ) : array(),
 		);
 
-		$parent_id = $current_id ? (int) get_post_meta( $current_id, '_kbds_parent_project_id', true ) : 0;
-		$tx_terms  = $current_id ? wp_get_post_terms( $current_id, 'loai_giao_dich', array( 'fields' => 'ids' ) ) : array();
-		$kv_terms  = $current_id ? wp_get_post_terms( $current_id, 'khu_vuc_bds', array( 'fields' => 'ids' ) ) : array();
+		$parent_id     = $current_id ? (int) get_post_meta( $current_id, '_kbds_parent_project_id', true ) : 0;
+		$tx_terms      = $current_id ? wp_get_post_terms( $current_id, 'loai_giao_dich', array( 'fields' => 'ids' ) ) : array();
+		$tx_slugs      = $current_id ? wp_get_post_terms( $current_id, 'loai_giao_dich', array( 'fields' => 'slugs' ) ) : array();
+		$kv_terms      = $current_id ? wp_get_post_terms( $current_id, 'khu_vuc_bds', array( 'fields' => 'ids' ) ) : array();
+		$current_title = $current_id ? get_the_title( $current_id ) : '';
+
+		$project_kw = '';
+		if ( false !== mb_stripos( $current_title, 'grand sunlake', 0, 'UTF-8' ) ) {
+			$project_kw = 'Grand Sunlake';
+		} elseif ( false !== mb_stripos( $current_title, 'keepler', 0, 'UTF-8' ) ) {
+			$project_kw = 'Keepler';
+		}
 
 		if ( ! empty( $atts['keyword'] ) ) {
 			$args['s'] = sanitize_text_field( $atts['keyword'] );
@@ -268,7 +277,9 @@ class KBDS_Shortcodes {
 			if ( ! empty( $tx_terms ) && ! is_wp_error( $tx_terms ) ) {
 				$tax_q[] = array( 'taxonomy' => 'loai_giao_dich', 'field' => 'term_id', 'terms' => $tx_terms );
 			}
-			if ( ! empty( $kv_terms ) && ! is_wp_error( $kv_terms ) ) {
+			if ( $project_kw ) {
+				$args['s'] = $project_kw;
+			} elseif ( ! empty( $kv_terms ) && ! is_wp_error( $kv_terms ) ) {
 				$tax_q[] = array( 'taxonomy' => 'khu_vuc_bds', 'field' => 'term_id', 'terms' => $kv_terms );
 			}
 			if ( ! empty( $tax_q ) ) {
@@ -286,8 +297,13 @@ class KBDS_Shortcodes {
 		}
 
 		$hub_url = $atts['hub_url'];
-		if ( empty( $hub_url ) && $current_id && false !== mb_stripos( get_the_title( $current_id ), 'kepler', 0, 'UTF-8' ) ) {
-			$hub_url = home_url( '/chuyen-nhuong-chung-cu-kepler-tower-mo-lao/' );
+		if ( empty( $hub_url ) && $current_id ) {
+			if ( 'Keepler' === $project_kw ) {
+				$hub_url = home_url( '/chuyen-nhuong-chung-cu-keepler-tower-mo-lao/' );
+			} elseif ( 'Grand Sunlake' === $project_kw ) {
+				$is_rent = is_array( $tx_slugs ) && in_array( 'cho-thue', $tx_slugs, true );
+				$hub_url = home_url( $is_rent ? '/cho-thue-chung-cu-grand-sunlake-van-quan/' : '/chuyen-nhuong-can-ho-grand-sunlake-van-quan/' );
+			}
 		}
 
 		$more_btn = $hub_url
