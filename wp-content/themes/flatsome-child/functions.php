@@ -399,4 +399,11 @@ add_filter( 'widget_categories_args', function( $args ) {
 	return $args;
 } );
 
+/**
+ * 10. Thẻ xác minh Google Search Console trong phần <head>
+ */
+add_action( 'wp_head', function() {
+	echo '<meta name="google-site-verification" content="s15YT2R9TFGqtxUuJS2gu22fmuquyjmytHpiGI86F4o" />' . "\n";
+}, 1 );
+
 
