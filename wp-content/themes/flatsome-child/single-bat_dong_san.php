@@ -147,6 +147,12 @@ get_header();
 			<div class="kbds-listing-body" style="background:#ffffff;border-radius:12px;">
 				<?php the_content(); ?>
 			</div>
+
+			<?php
+			if ( shortcode_exists( 'kbds_related_listings' ) ) {
+				echo do_shortcode( '[kbds_related_listings limit="6" title="Sản phẩm cùng loại"]' );
+			}
+			?>
 		</div>
 	<?php endwhile; ?>
 </div>

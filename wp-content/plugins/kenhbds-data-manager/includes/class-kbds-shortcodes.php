@@ -18,6 +18,7 @@ class KBDS_Shortcodes {
 	public static function init() {
 		add_shortcode( 'kbds_project_overview', array( __CLASS__, 'shortcode_project_overview' ) );
 		add_shortcode( 'kbds_project_listings', array( __CLASS__, 'shortcode_project_listings' ) );
+		add_shortcode( 'kbds_related_listings', array( __CLASS__, 'shortcode_related_listings' ) );
 		add_shortcode( 'kbds_loan_calculator', array( __CLASS__, 'shortcode_loan_calculator' ) );
 		add_shortcode( 'kbds_lead_form', array( __CLASS__, 'shortcode_lead_form' ) );
 		add_shortcode( 'kbds_lead_form_cao_tang', array( __CLASS__, 'shortcode_lead_form_cao_tang' ) );
@@ -142,6 +143,58 @@ class KBDS_Shortcodes {
 	}
 
 	/**
+	 * Shared 3-column property card grid renderer (San pham cung loai & Gio hang du an)
+	 */
+	private static function render_listing_cards_grid( $listings ) {
+		if ( empty( $listings ) ) {
+			return '';
+		}
+		ob_start();
+		?>
+		<div class="kbds-bds-grid-3">
+			<?php foreach ( $listings as $item ) : ?>
+				<?php
+				$lid   = $item->ID;
+				$price = get_post_meta( $lid, '_kbds_listing_price', true ) ?: get_post_meta( $lid, '_kbds_price', true );
+				$area  = get_post_meta( $lid, '_kbds_area_m2', true ) ?: get_post_meta( $lid, '_kbds_area', true );
+				$beds  = get_post_meta( $lid, '_kbds_bedrooms', true );
+				$baths = get_post_meta( $lid, '_kbds_bathrooms', true );
+				$dir   = get_post_meta( $lid, '_kbds_direction', true );
+				$addr  = get_post_meta( $lid, '_kbds_address', true ) ?: 'Hà Nội';
+				$thumb = get_the_post_thumbnail_url( $lid, 'medium_large' );
+				if ( ! $thumb && ! empty( $item->post_content ) && preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $item->post_content, $m ) ) {
+					$thumb = $m[1];
+				}
+				?>
+				<article class="kbds-bds-card">
+					<a href="<?php echo esc_url( get_permalink( $lid ) ); ?>" class="kbds-bds-card-thumb">
+						<?php if ( $thumb ) : ?>
+							<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $item->post_title ); ?>" loading="lazy" />
+						<?php endif; ?>
+						<?php if ( $dir ) : ?>
+							<span class="kbds-bds-card-badge">🧭 <?php echo esc_html( $dir ); ?></span>
+						<?php endif; ?>
+					</a>
+					<div class="kbds-bds-card-body">
+						<h4 class="kbds-bds-card-title">
+							<a href="<?php echo esc_url( get_permalink( $lid ) ); ?>"><?php echo esc_html( $item->post_title ); ?></a>
+						</h4>
+						<div class="kbds-bds-card-loc">📍 <?php echo esc_html( $addr ); ?></div>
+						<div class="kbds-bds-card-price">Giá: <strong><?php echo esc_html( $price ?: 'Thỏa thuận' ); ?></strong></div>
+						<div class="kbds-bds-card-specs">
+							<?php if ( $beds ) : ?><span>🛏️ <?php echo esc_html( $beds ); ?> ngủ</span><?php endif; ?>
+							<?php if ( $baths ) : ?><span>🚿 <?php echo esc_html( $baths ); ?> tắm</span><?php endif; ?>
+							<?php if ( $area ) : ?><span>📐 <?php echo esc_html( $area ); ?> m²</span><?php endif; ?>
+						</div>
+					</div>
+				</article>
+			<?php endforeach; ?>
+		</div>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
 	 * 2. Hiển thị Giỏ hàng các sản phẩm đang bán của Dự án
 	 */
 	public static function shortcode_project_listings( $atts ) {
@@ -170,42 +223,81 @@ class KBDS_Shortcodes {
 			return '';
 		}
 
-		ob_start();
-		?>
-		<div class="kbds-listings-section" style="margin:28px 0;">
-			<h3 style="color:#0f3e6d;border-bottom:2px solid #0f3e6d;padding-bottom:10px;">
-				🏠 Giỏ hàng Chuyển nhượng & Suất đẹp Đang bán (Đã xác thực)
-			</h3>
-			<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:16px;">
-				<?php foreach ( $listings as $item ) : ?>
-					<?php
-					$code     = get_post_meta( $item->ID, '_kbds_listing_code', true );
-					$price    = get_post_meta( $item->ID, '_kbds_listing_price', true );
-					$area     = get_post_meta( $item->ID, '_kbds_area_m2', true );
-					$beds     = get_post_meta( $item->ID, '_kbds_bedrooms', true );
-					$dir      = get_post_meta( $item->ID, '_kbds_direction', true );
-					$verified = get_post_meta( $item->ID, '_kbds_is_verified', true );
-					?>
-					<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,0.05);">
-						<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-							<span style="font-size:12px;color:#64748b;font-weight:600;">Mã: <?php echo esc_html( $code ?: '#' . $item->ID ); ?></span>
-							<?php if ( '1' === $verified ) : ?>
-								<span style="background:#e8f5e9;color:#1b8a4b;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;">✔ Đã xác thực</span>
-							<?php endif; ?>
-						</div>
-						<h4 style="margin:0 0 10px;font-size:16px;"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" style="color:#0f3e6d;text-decoration:none;"><?php echo esc_html( $item->post_title ); ?></a></h4>
-						<div style="font-size:18px;font-weight:700;color:#e53935;margin-bottom:10px;"><?php echo esc_html( $price ?: 'Giá liên hệ' ); ?></div>
-						<div style="font-size:13px;color:#475569;display:flex;gap:12px;flex-wrap:wrap;">
-							<?php if ( $area ) : ?><span>📐 <?php echo esc_html( $area ); ?> m²</span><?php endif; ?>
-							<?php if ( $beds ) : ?><span>🛏️ <?php echo esc_html( $beds ); ?> PN</span><?php endif; ?>
-							<?php if ( $dir ) : ?><span>🧭 <?php echo esc_html( $dir ); ?></span><?php endif; ?>
-						</div>
-					</div>
-				<?php endforeach; ?>
-			</div>
-		</div>
-		<?php
-		return ob_get_clean();
+		return '<div class="kbds-listings-section" style="margin:28px 0;">'
+			. '<h3 style="color:#0B2C4D;border-bottom:2px solid #0B2C4D;padding-bottom:10px;margin-bottom:20px;">'
+			. '🏠 Giỏ hàng Chuyển nhượng &amp; Suất đẹp Đang bán (Đã xác thực)'
+			. '</h3>'
+			. self::render_listing_cards_grid( $listings )
+			. '</div>';
+	}
+
+	/**
+	 * 2b. Sản phẩm cùng loại [kbds_related_listings] cho trang chi tiết BĐS
+	 */
+	public static function shortcode_related_listings( $atts ) {
+		$current_id = get_the_ID();
+		$atts = shortcode_atts( array(
+			'limit'   => 6,
+			'title'   => 'Sản phẩm cùng loại',
+			'hub_url' => '',
+			'keyword' => '',
+		), $atts );
+
+		$args = array(
+			'post_type'      => 'bat_dong_san',
+			'posts_per_page' => (int) $atts['limit'],
+			'post_status'    => 'publish',
+			'post__not_in'   => $current_id ? array( $current_id ) : array(),
+		);
+
+		$parent_id = $current_id ? (int) get_post_meta( $current_id, '_kbds_parent_project_id', true ) : 0;
+		$tx_terms  = $current_id ? wp_get_post_terms( $current_id, 'loai_giao_dich', array( 'fields' => 'ids' ) ) : array();
+		$kv_terms  = $current_id ? wp_get_post_terms( $current_id, 'khu_vuc_bds', array( 'fields' => 'ids' ) ) : array();
+
+		if ( ! empty( $atts['keyword'] ) ) {
+			$args['s'] = sanitize_text_field( $atts['keyword'] );
+		} elseif ( $parent_id > 0 ) {
+			$args['meta_query'] = array(
+				array(
+					'key'   => '_kbds_parent_project_id',
+					'value' => $parent_id,
+				),
+			);
+		} else {
+			$tax_q = array();
+			if ( ! empty( $tx_terms ) && ! is_wp_error( $tx_terms ) ) {
+				$tax_q[] = array( 'taxonomy' => 'loai_giao_dich', 'field' => 'term_id', 'terms' => $tx_terms );
+			}
+			if ( ! empty( $kv_terms ) && ! is_wp_error( $kv_terms ) ) {
+				$tax_q[] = array( 'taxonomy' => 'khu_vuc_bds', 'field' => 'term_id', 'terms' => $kv_terms );
+			}
+			if ( ! empty( $tax_q ) ) {
+				$args['tax_query'] = $tax_q;
+			}
+		}
+
+		$listings = get_posts( $args );
+		if ( empty( $listings ) && ! empty( $args['meta_query'] ) ) {
+			unset( $args['meta_query'] );
+			$listings = get_posts( $args );
+		}
+		if ( empty( $listings ) ) {
+			return '';
+		}
+
+		$hub_url = $atts['hub_url'];
+		if ( empty( $hub_url ) && $current_id && false !== mb_stripos( get_the_title( $current_id ), 'kepler', 0, 'UTF-8' ) ) {
+			$hub_url = home_url( '/chuyen-nhuong-chung-cu-kepler-tower-mo-lao/' );
+		}
+
+		$more_btn = $hub_url
+			? '<a href="' . esc_url( $hub_url ) . '" style="font-size:14px;font-weight:700;color:#DC2626;text-decoration:none;">Xem toàn bộ bảng hàng →</a>'
+			: '';
+
+		return '<section class="kbds-related-section">'
+			. '<div class="kbds-related-header"><h2>' . esc_html( $atts['title'] ) . '</h2>' . $more_btn . '</div>'
+			. self::render_listing_cards_grid( $listings )
+			. '</section>';
 	}
 
 	/**

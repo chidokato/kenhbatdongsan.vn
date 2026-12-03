@@ -37,21 +37,72 @@ class KBDS_Rental_Hub {
 	}
 
 	/**
-	 * Tách số giá thuê (triệu/tháng) để lọc & sắp xếp
+	 * Tách số giá thuê (triệu/tháng) hoặc giá chuyển nhượng (tỷ VNĐ)
 	 */
-	private static function parse_monthly_price_million( $price_str ) {
+	private static function parse_price_value( $price_str, $is_resale = false ) {
 		$clean = mb_strtolower( trim( (string) $price_str ), 'UTF-8' );
 		if ( empty( $clean ) || false !== strpos( $clean, 'thỏa thuận' ) || false !== strpos( $clean, 'liên hệ' ) ) {
 			return 0.0;
 		}
 		if ( preg_match( '/([0-9]+(?:[\.,][0-9]+)?)/', $clean, $m ) ) {
 			$num = (float) str_replace( ',', '.', $m[1] );
+			if ( $is_resale ) {
+				return ( false !== strpos( $clean, 'tỷ' ) ) ? $num : round( $num / 1000, 3 );
+			}
 			if ( false !== strpos( $clean, 'tỷ' ) ) {
 				return $num * 1000;
 			}
 			return $num;
 		}
 		return 0.0;
+	}
+
+	/**
+	 * Chuẩn hóa hướng ban công & nhóm phong thủy (Đông / Tây Tứ Trạch) để lọc nhanh
+	 */
+	private static function parse_direction_tokens( $dir_str, $title_str = '' ) {
+		$raw    = mb_strtolower( trim( (string) $dir_str . ' ' . (string) $title_str ), 'UTF-8' );
+		$tokens = array();
+
+		$map = array(
+			'dong-nam'  => array( 'đông nam' ),
+			'dong-bac'  => array( 'đông bắc' ),
+			'tay-bac'   => array( 'tây bắc' ),
+			'tay-nam'   => array( 'tây nam' ),
+			'huong-nam' => array( 'hướng nam', 'ban công nam' ),
+			'huong-bac' => array( 'hướng bắc' ),
+			'huong-dong'=> array( 'hướng đông' ),
+			'huong-tay' => array( 'hướng tây' ),
+		);
+		foreach ( $map as $slug => $needles ) {
+			foreach ( $needles as $needle ) {
+				if ( false !== mb_strpos( $raw, $needle, 0, 'UTF-8' ) ) {
+					$tokens[] = $slug;
+					break;
+				}
+			}
+		}
+
+		// Nhóm Đông Tứ Trạch (Đông, Đông Nam, Nam, Bắc) & Tây Tứ Trạch (Tây, Tây Bắc, Tây Nam, Đông Bắc)
+		$is_dong = false !== mb_strpos( $raw, 'đông tứ trạch', 0, 'UTF-8' )
+			|| in_array( 'dong-nam', $tokens, true )
+			|| in_array( 'huong-nam', $tokens, true )
+			|| in_array( 'huong-bac', $tokens, true )
+			|| in_array( 'huong-dong', $tokens, true );
+		$is_tay  = false !== mb_strpos( $raw, 'tây tứ trạch', 0, 'UTF-8' )
+			|| in_array( 'tay-bac', $tokens, true )
+			|| in_array( 'tay-nam', $tokens, true )
+			|| in_array( 'dong-bac', $tokens, true )
+			|| in_array( 'huong-tay', $tokens, true );
+
+		if ( $is_dong ) {
+			$tokens[] = 'dong-tu-trach';
+		}
+		if ( $is_tay ) {
+			$tokens[] = 'tay-tu-trach';
+		}
+
+		return implode( ' ', array_unique( $tokens ) );
 	}
 
 	/**
@@ -75,7 +126,7 @@ class KBDS_Rental_Hub {
 	}
 
 	/**
-	 * Shortcode [kbds_rental_hub]
+	 * Shortcode [kbds_rental_hub] — hỗ trợ cả Cho thuê (tx_slug="cho-thue") và Chuyển nhượng (tx_slug="chuyen-nhuong")
 	 */
 	public static function render_rental_hub( $atts ) {
 		$atts = shortcode_atts( array(
@@ -85,7 +136,11 @@ class KBDS_Rental_Hub {
 			'khu_vuc_keyword'    => '',
 			'subtitle'           => 'Danh sách quỹ căn hộ cho thuê chính chủ, cam kết hình ảnh thật 100% và giá thuê minh bạch.',
 			'tx_slug'            => 'cho-thue',
+			'view'               => 'list',
 		), $atts );
+
+		$is_resale = ( 'chuyen-nhuong' === $atts['tx_slug'] );
+		$is_grid   = ( 'grid' === $atts['view'] );
 
 		$query_args = array(
 			'post_type'      => 'bat_dong_san',
@@ -129,19 +184,21 @@ class KBDS_Rental_Hub {
 			$area_raw   = get_post_meta( $lid, '_kbds_area_m2', true ) ?: get_post_meta( $lid, '_kbds_area', true );
 			$beds_raw   = get_post_meta( $lid, '_kbds_bedrooms', true );
 			$baths_raw  = get_post_meta( $lid, '_kbds_bathrooms', true );
+			$dir_raw    = get_post_meta( $lid, '_kbds_direction', true );
 			$verified   = get_post_meta( $lid, '_kbds_is_verified', true );
 			$images     = self::extract_listing_images( $item );
-			$price_num  = self::parse_monthly_price_million( $price_raw );
+			$price_num  = self::parse_price_value( $price_raw, $is_resale );
 			$area_num   = self::parse_area_m2( $area_raw );
 			$beds_num   = self::parse_bedrooms( $beds_raw );
+			$dir_tokens = self::parse_direction_tokens( $dir_raw, $item->post_title );
 
 			$is_full_furn = ( false !== mb_strpos( $haystack, 'full nội thất', 0, 'UTF-8' ) )
-				|| ( false !== mb_strpos( $haystack, 'full đồ', 0, 'UTF-8' ) );
+				|| ( false !== mb_strpos( $haystack, 'full đồ', 0, 'UTF-8' ) )
+				|| ( false !== mb_strpos( $haystack, 'nội thất cao cấp', 0, 'UTF-8' ) );
 			$furn_type  = $is_full_furn ? 'full' : 'basic';
-			$furn_label = $is_full_furn ? 'Full nội thất' : 'Đồ cơ bản';
+			$furn_label = $is_full_furn ? 'Full nội thất' : 'Nội thất CĐT / Cơ bản';
 
 			$clean_text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $item->post_content ) ) );
-			// Bỏ phần badge đầu dòng nếu có để mô tả mượt mà
 			$clean_text = preg_replace( '/^✨\s*Hàng Hiếm Cho Thuê\s*2026\s*/iu', '', $clean_text );
 			$snippet    = wp_trim_words( $clean_text, 34, '...' );
 
@@ -156,29 +213,45 @@ class KBDS_Rental_Hub {
 				'beds_raw'   => $beds_raw ?: '2',
 				'beds_num'   => $beds_num ?: 2,
 				'baths_raw'  => $baths_raw ?: '2',
+				'dir_raw'    => $dir_raw ?: '',
+				'dir_tokens' => $dir_tokens,
 				'address'    => $address ?: 'Hà Nội',
 				'verified'   => '1' === (string) $verified,
 				'furn_type'  => $furn_type,
 				'furn_label' => $furn_label,
 				'images'     => $images,
 				'snippet'    => $snippet,
-				'search_idx' => mb_strtolower( $item->post_title . ' ' . $address . ' ' . $price_raw . ' ' . $furn_label, 'UTF-8' ),
+				'search_idx' => mb_strtolower( $item->post_title . ' ' . $address . ' ' . $price_raw . ' ' . $dir_raw . ' ' . $furn_label, 'UTF-8' ),
 			);
 		}
 
 		$total_count = count( $listings );
 		$uid         = 'kbds_rh_' . wp_rand( 1000, 9999 );
+		$price_opts  = $is_resale ? array(
+			'all'    => '💰 Khoảng giá: Tất cả',
+			'under5' => 'Dưới 5 tỷ',
+			'5to7'   => '5 – 7 tỷ',
+			'7to9'   => '7 – 9 tỷ',
+			'over9'  => 'Trên 9 tỷ',
+		) : array(
+			'all'     => '💰 Khoảng giá: Tất cả',
+			'under8'  => 'Dưới 8 triệu/tháng',
+			'8to12'   => '8 – 12 triệu/tháng',
+			'12to18'  => '12 – 18 triệu/tháng',
+			'18to30'  => '18 – 30 triệu/tháng',
+			'over30'  => 'Trên 30 triệu/tháng',
+		);
 
 		ob_start();
 		?>
-		<div class="kbds-rh-wrapper" id="<?php echo esc_attr( $uid ); ?>">
+		<div class="kbds-rh-wrapper" id="<?php echo esc_attr( $uid ); ?>" data-resale="<?php echo $is_resale ? '1' : '0'; ?>">
 			<!-- KHỐI 1: THANH TÌM KIẾM & BỘ LỌC ĐẦU TRANG -->
 			<div class="kbds-rh-topbar">
 				<div class="kbds-container">
 					<div class="kbds-rh-search-row">
 						<div class="kbds-rh-search-input-wrap">
 							<span class="kbds-rh-search-icon">🔍</span>
-							<input type="text" class="kbds-rh-input-kw" placeholder="Tìm theo tên chung cư, đường phố (VD: HUD3 Nguyễn Đức Cảnh, Đền Lừ...)" />
+							<input type="text" class="kbds-rh-input-kw" placeholder="<?php echo esc_attr( $is_resale ? 'Tìm mã căn, tòa HH-01/HH-02, hướng ban công, số phòng ngủ...' : 'Tìm theo tên chung cư, đường phố (VD: HUD3 Nguyễn Đức Cảnh, Đền Lừ...)' ); ?>" />
 						</div>
 						<button type="button" class="kbds-rh-btn-search">Tìm kiếm</button>
 					</div>
@@ -189,13 +262,10 @@ class KBDS_Rental_Hub {
 							<span class="kbds-rh-pill-badge">✔ Tin xác thực chính chủ</span>
 						</label>
 
-						<select class="kbds-rh-select kbds-rh-filter-price" aria-label="Khoảng giá thuê">
-							<option value="all">💰 Khoảng giá: Tất cả</option>
-							<option value="under8">Dưới 8 triệu/tháng</option>
-							<option value="8to12">8 – 12 triệu/tháng</option>
-							<option value="12to18">12 – 18 triệu/tháng</option>
-							<option value="18to30">18 – 30 triệu/tháng</option>
-							<option value="over30">Trên 30 triệu/tháng</option>
+						<select class="kbds-rh-select kbds-rh-filter-price" aria-label="Khoảng giá">
+							<?php foreach ( $price_opts as $val => $lbl ) : ?>
+								<option value="<?php echo esc_attr( $val ); ?>"><?php echo esc_html( $lbl ); ?></option>
+							<?php endforeach; ?>
 						</select>
 
 						<select class="kbds-rh-select kbds-rh-filter-area" aria-label="Diện tích">
@@ -208,15 +278,26 @@ class KBDS_Rental_Hub {
 
 						<select class="kbds-rh-select kbds-rh-filter-beds" aria-label="Số phòng ngủ">
 							<option value="all">🛏️ Số phòng ngủ: Tất cả</option>
-							<option value="1">Studio / 1 Phòng ngủ</option>
+							<option value="1">1 Phòng ngủ / Studio</option>
 							<option value="2">2 Phòng ngủ</option>
 							<option value="3">3 Phòng ngủ trở lên</option>
+						</select>
+
+						<select class="kbds-rh-select kbds-rh-filter-dir" aria-label="Hướng ban công">
+							<option value="all">🧭 Hướng ban công: Tất cả</option>
+							<option value="dong-tu-trach">Đông Tứ Trạch (ĐN, Đ, N, B)</option>
+							<option value="tay-tu-trach">Tây Tứ Trạch (TB, TN, ĐB, T)</option>
+							<option value="dong-nam">Ban công Đông Nam</option>
+							<option value="dong-bac">Ban công Đông Bắc</option>
+							<option value="tay-bac">Ban công Tây Bắc</option>
+							<option value="tay-nam">Ban công Tây Nam</option>
+							<option value="huong-nam">Ban công hướng Nam</option>
 						</select>
 
 						<select class="kbds-rh-select kbds-rh-filter-furn" aria-label="Nội thất">
 							<option value="all">🛋️ Nội thất: Tất cả</option>
 							<option value="full">Full nội thất (ở ngay)</option>
-							<option value="basic">Nội thất cơ bản</option>
+							<option value="basic">Nội thất CĐT / Cơ bản</option>
 						</select>
 
 						<button type="button" class="kbds-rh-btn-reset">↺ Đặt lại</button>
@@ -229,7 +310,7 @@ class KBDS_Rental_Hub {
 				<nav class="kbds-rh-breadcrumb" aria-label="Breadcrumb">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Trang chủ</a>
 					<span>/</span>
-					<a href="<?php echo esc_url( home_url( '/chuyen-nhuong-cho-thue/' ) ); ?>">Cho thuê</a>
+					<a href="<?php echo esc_url( home_url( $is_resale ? '/giao-dich/chuyen-nhuong/' : '/chuyen-nhuong-cho-thue/' ) ); ?>"><?php echo $is_resale ? 'Chuyển nhượng' : 'Cho thuê'; ?></a>
 					<span>/</span>
 					<strong><?php echo esc_html( $atts['breadcrumb_current'] ); ?></strong>
 				</nav>
@@ -238,15 +319,15 @@ class KBDS_Rental_Hub {
 					<div>
 						<h1 class="kbds-rh-h1"><?php echo esc_html( $atts['title'] ); ?></h1>
 						<p class="kbds-rh-count-line">
-							Hiện có <strong class="kbds-rh-visible-count"><?php echo esc_html( $total_count ); ?></strong> căn hộ cho thuê đã xác thực.
+							Hiện có <strong class="kbds-rh-visible-count"><?php echo esc_html( $total_count ); ?></strong> <?php echo $is_resale ? 'căn hộ chuyển nhượng đã xác thực.' : 'căn hộ cho thuê đã xác thực.'; ?>
 							<span class="kbds-rh-subtitle-inline"><?php echo esc_html( $atts['subtitle'] ); ?></span>
 						</p>
 					</div>
 					<div class="kbds-rh-sort-wrap">
 						<select class="kbds-rh-select kbds-rh-sort" aria-label="Sắp xếp">
 							<option value="default">Sắp xếp: Mặc định</option>
-							<option value="price-asc">Giá thuê: Thấp → Cao</option>
-							<option value="price-desc">Giá thuê: Cao → Thấp</option>
+							<option value="price-asc"><?php echo $is_resale ? 'Giá bán: Thấp → Cao' : 'Giá thuê: Thấp → Cao'; ?></option>
+							<option value="price-desc"><?php echo $is_resale ? 'Giá bán: Cao → Thấp' : 'Giá thuê: Cao → Thấp'; ?></option>
 							<option value="area-desc">Diện tích: Lớn → Nhỏ</option>
 						</select>
 					</div>
@@ -255,7 +336,7 @@ class KBDS_Rental_Hub {
 				<div class="kbds-rh-body">
 					<!-- CỘT TRÁI: DANH SÁCH THẺ CĂN HỘ -->
 					<div class="kbds-rh-feed">
-						<div class="kbds-rh-list">
+						<div class="kbds-rh-list<?php echo $is_grid ? ' is-grid-3' : ''; ?>">
 							<?php foreach ( $listings as $row ) : ?>
 								<?php
 								$imgs      = $row['images'];
@@ -263,10 +344,42 @@ class KBDS_Rental_Hub {
 								$main_img  = $img_count > 0 ? $imgs[0] : '';
 								$sub_imgs  = array_slice( $imgs, 1, 3 );
 								?>
-								<article class="kbds-rh-card"
+								<?php if ( $is_grid ) : ?>
+									<article class="kbds-bds-card kbds-rh-card-item"
+										data-price="<?php echo esc_attr( $row['price_num'] ); ?>"
+										data-area="<?php echo esc_attr( $row['area_num'] ); ?>"
+										data-beds="<?php echo esc_attr( $row['beds_num'] ); ?>"
+										data-dir="<?php echo esc_attr( $row['dir_tokens'] ); ?>"
+										data-furn="<?php echo esc_attr( $row['furn_type'] ); ?>"
+										data-verified="<?php echo $row['verified'] ? '1' : '0'; ?>"
+										data-search="<?php echo esc_attr( $row['search_idx'] ); ?>">
+										<a href="<?php echo esc_url( $row['url'] ); ?>" class="kbds-bds-card-thumb">
+											<?php if ( $main_img ) : ?>
+												<img src="<?php echo esc_url( $main_img ); ?>" alt="<?php echo esc_attr( $row['title'] ); ?>" loading="lazy" />
+											<?php endif; ?>
+											<?php if ( $row['dir_raw'] ) : ?>
+												<span class="kbds-bds-card-badge">🧭 <?php echo esc_html( $row['dir_raw'] ); ?></span>
+											<?php endif; ?>
+										</a>
+										<div class="kbds-bds-card-body">
+											<h2 class="kbds-bds-card-title">
+												<a href="<?php echo esc_url( $row['url'] ); ?>"><?php echo esc_html( $row['title'] ); ?></a>
+											</h2>
+											<div class="kbds-bds-card-loc">📍 <?php echo esc_html( $row['address'] ); ?></div>
+											<div class="kbds-bds-card-price">Giá: <strong><?php echo esc_html( $row['price_raw'] ); ?></strong></div>
+											<div class="kbds-bds-card-specs">
+												<span>🛏️ <?php echo esc_html( $row['beds_raw'] ); ?> ngủ</span>
+												<span>🚿 <?php echo esc_html( $row['baths_raw'] ); ?> tắm</span>
+												<span>📐 <?php echo esc_html( $row['area_raw'] ); ?></span>
+											</div>
+										</div>
+									</article>
+								<?php else : ?>
+								<article class="kbds-rh-card kbds-rh-card-item"
 									data-price="<?php echo esc_attr( $row['price_num'] ); ?>"
 									data-area="<?php echo esc_attr( $row['area_num'] ); ?>"
 									data-beds="<?php echo esc_attr( $row['beds_num'] ); ?>"
+									data-dir="<?php echo esc_attr( $row['dir_tokens'] ); ?>"
 									data-furn="<?php echo esc_attr( $row['furn_type'] ); ?>"
 									data-verified="<?php echo $row['verified'] ? '1' : '0'; ?>"
 									data-search="<?php echo esc_attr( $row['search_idx'] ); ?>">
@@ -346,6 +459,7 @@ class KBDS_Rental_Hub {
 										</div>
 									</div>
 								</article>
+								<?php endif; ?>
 							<?php endforeach; ?>
 						</div>
 
@@ -353,7 +467,7 @@ class KBDS_Rental_Hub {
 						<div class="kbds-rh-empty" style="display:none;">
 							<div style="font-size:32px;margin-bottom:8px;">🏠</div>
 							<h3>Chưa có căn hộ công khai khớp bộ lọc bạn vừa chọn</h3>
-							<p>Một số căn hộ cho thuê mới về hàng được chủ nhà gửi kín chưa kịp đăng lên web. Hãy gọi ngay Hotline <strong>0942 655 111</strong> hoặc gửi nhu cầu bên dưới để nhận danh sách ảnh thật qua Zalo sau 3 phút!</p>
+							<p>Một số căn hộ mới về hàng được chủ nhà gửi kín chưa kịp đăng lên web. Hãy gọi ngay Hotline <strong>0942 655 111</strong> hoặc gửi nhu cầu bên dưới để nhận bảng hàng chi tiết qua Zalo sau 3 phút!</p>
 							<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
 								<button type="button" class="kbds-rh-btn-reset kbds-rh-btn-reset-empty">↺ Xem lại tất cả căn hộ</button>
 								<a href="tel:0942655111" class="kbds-rh-btn-phone">📞 Gọi ngay 0942 655 111</a>
@@ -366,12 +480,21 @@ class KBDS_Rental_Hub {
 						<div class="kbds-rh-widget">
 							<h3 class="kbds-rh-widget-title">Lọc theo khoảng giá</h3>
 							<ul class="kbds-rh-filter-links" data-filter-group="price">
-								<li><a href="#" data-val="all" class="is-active">Tất cả mức giá</a></li>
-								<li><a href="#" data-val="under8">Dưới 8 triệu/tháng</a></li>
-								<li><a href="#" data-val="8to12">8 – 12 triệu/tháng</a></li>
-								<li><a href="#" data-val="12to18">12 – 18 triệu/tháng</a></li>
-								<li><a href="#" data-val="18to30">18 – 30 triệu/tháng</a></li>
-								<li><a href="#" data-val="over30">Trên 30 triệu/tháng</a></li>
+								<?php foreach ( $price_opts as $val => $lbl ) : ?>
+									<li><a href="#" data-val="<?php echo esc_attr( $val ); ?>"<?php echo 'all' === $val ? ' class="is-active"' : ''; ?>><?php echo esc_html( str_replace( '💰 Khoảng giá: Tất cả', 'Tất cả mức giá', $lbl ) ); ?></a></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+
+						<div class="kbds-rh-widget">
+							<h3 class="kbds-rh-widget-title">Lọc theo hướng ban công</h3>
+							<ul class="kbds-rh-filter-links" data-filter-group="dir">
+								<li><a href="#" data-val="all" class="is-active">Tất cả hướng</a></li>
+								<li><a href="#" data-val="dong-tu-trach">Đông Tứ Trạch (ĐN, Đ, N, B)</a></li>
+								<li><a href="#" data-val="tay-tu-trach">Tây Tứ Trạch (TB, TN, ĐB, T)</a></li>
+								<li><a href="#" data-val="dong-nam">Ban công Đông Nam</a></li>
+								<li><a href="#" data-val="dong-bac">Ban công Đông Bắc</a></li>
+								<li><a href="#" data-val="tay-bac">Ban công Tây Bắc</a></li>
 							</ul>
 						</div>
 
@@ -390,26 +513,32 @@ class KBDS_Rental_Hub {
 							<h3 class="kbds-rh-widget-title">Lọc theo số phòng ngủ</h3>
 							<ul class="kbds-rh-filter-links" data-filter-group="beds">
 								<li><a href="#" data-val="all" class="is-active">Tất cả loại căn</a></li>
-								<li><a href="#" data-val="1">Studio / 1 Phòng ngủ</a></li>
+								<li><a href="#" data-val="1">1 Phòng ngủ / Studio</a></li>
 								<li><a href="#" data-val="2">2 Phòng ngủ (Phổ biến)</a></li>
 								<li><a href="#" data-val="3">3 Phòng ngủ trở lên</a></li>
 							</ul>
 						</div>
 
 						<div class="kbds-rh-widget">
-							<h3 class="kbds-rh-widget-title">Khu vực cho thuê nổi bật</h3>
+							<h3 class="kbds-rh-widget-title"><?php echo $is_resale ? 'Giỏ hàng chuyển nhượng nổi bật' : 'Khu vực cho thuê nổi bật'; ?></h3>
 							<ul class="kbds-rh-area-links">
-								<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-vinhomes-smart-city-nam-tu-liem/' ) ); ?>">📍 Vinhomes Smart City Nam Từ Liêm</a></li>
-								<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-quan-hoang-mai/' ) ); ?>">📍 Chung cư cho thuê Quận Hoàng Mai</a></li>
-								<li><a href="<?php echo esc_url( home_url( '/mua-ban/can-ho-chuyen-nhuong-cho-thue-d-el-dorado-tay-ho/' ) ); ?>">📍 Căn hộ cho thuê Quận Tây Hồ</a></li>
-								<li><a href="<?php echo esc_url( home_url( '/giao-dich/cho-thue/' ) ); ?>">📍 Tất cả căn hộ đang cho thuê</a></li>
+								<?php if ( $is_resale ) : ?>
+									<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-chung-cu-kepler-tower-mo-lao/' ) ); ?>">📍 Kepler Tower Mỗ Lao – Hà Đông</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/du-an/vinhomes-grand-park/' ) ); ?>">📍 Vinhomes Grand Park TP. Thủ Đức</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/giao-dich/chuyen-nhuong/' ) ); ?>">📍 Tất cả căn hộ đang chuyển nhượng</a></li>
+								<?php else : ?>
+									<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-vinhomes-smart-city-nam-tu-liem/' ) ); ?>">📍 Vinhomes Smart City Nam Từ Liêm</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/cho-thue-can-ho-chung-cu-quan-hoang-mai/' ) ); ?>">📍 Chung cư cho thuê Quận Hoàng Mai</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/mua-ban/can-ho-chuyen-nhuong-cho-thue-d-el-dorado-tay-ho/' ) ); ?>">📍 Căn hộ cho thuê Quận Tây Hồ</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/giao-dich/cho-thue/' ) ); ?>">📍 Tất cả căn hộ đang cho thuê</a></li>
+								<?php endif; ?>
 							</ul>
 						</div>
 
 						<div class="kbds-rh-sidebar-crm">
 							<?php
 							echo do_shortcode( sprintf(
-								'[kbds_quick_lead_card type="cao_tang" project="%s" title="TÌM CĂN HỘ THEO NGÂN SÁCH" subtitle="Nhận ngay danh sách căn trống mới nhất kèm video &amp; ảnh thật qua Zalo"]',
+								'[kbds_quick_lead_card type="cao_tang" project="%s" title="TÌM CĂN HỘ THEO NGÂN SÁCH" subtitle="Nhận ngay danh sách quỹ căn mới nhất kèm mặt bằng &amp; ảnh thật qua Zalo"]',
 								esc_attr( $atts['title'] )
 							) );
 							?>
@@ -429,6 +558,7 @@ class KBDS_Rental_Hub {
 			var selPrice   = root.querySelector('.kbds-rh-filter-price');
 			var selArea    = root.querySelector('.kbds-rh-filter-area');
 			var selBeds    = root.querySelector('.kbds-rh-filter-beds');
+			var selDir     = root.querySelector('.kbds-rh-filter-dir');
 			var selFurn    = root.querySelector('.kbds-rh-filter-furn');
 			var chkVerify  = root.querySelector('.kbds-rh-filter-verified');
 			var selSort    = root.querySelector('.kbds-rh-sort');
@@ -438,22 +568,21 @@ class KBDS_Rental_Hub {
 			var countEl    = root.querySelector('.kbds-rh-visible-count');
 			var sideGroups = root.querySelectorAll('.kbds-rh-filter-links');
 
+			var priceBounds = {
+				under8: [0.001, 7.999], '8to12': [8, 12], '12to18': [12.001, 18], '18to30': [18.001, 30], over30: [30.001, 99999],
+				under5: [0.001, 4.999], '5to7': [5, 7], '7to9': [7.001, 9], over9: [9.001, 99999]
+			};
+			var areaBounds = {
+				under50: [0.001, 49.999], '50to80': [50, 80], '80to120': [80.001, 120], over120: [120.001, 99999]
+			};
+
 			function matchRange(val, range, type) {
 				if (range === 'all') return true;
-				if (type === 'price') {
-					if (val <= 0) return false;
-					if (range === 'under8')  return val < 8;
-					if (range === '8to12')   return val >= 8 && val <= 12;
-					if (range === '12to18')  return val > 12 && val <= 18;
-					if (range === '18to30')  return val > 18 && val <= 30;
-					if (range === 'over30')  return val > 30;
+				if (type === 'price' && priceBounds[range]) {
+					return val >= priceBounds[range][0] && val <= priceBounds[range][1];
 				}
-				if (type === 'area') {
-					if (val <= 0) return false;
-					if (range === 'under50') return val < 50;
-					if (range === '50to80')  return val >= 50 && val <= 80;
-					if (range === '80to120') return val > 80 && val <= 120;
-					if (range === 'over120') return val > 120;
+				if (type === 'area' && areaBounds[range]) {
+					return val >= areaBounds[range][0] && val <= areaBounds[range][1];
 				}
 				if (type === 'beds') {
 					if (range === '1') return val <= 1;
@@ -467,17 +596,14 @@ class KBDS_Rental_Hub {
 				var map = {
 					price: selPrice.value,
 					area:  selArea.value,
-					beds:  selBeds.value
+					beds:  selBeds.value,
+					dir:   selDir ? selDir.value : 'all'
 				};
 				sideGroups.forEach(function(ul) {
 					var grp = ul.getAttribute('data-filter-group');
 					var activeVal = map[grp] || 'all';
 					ul.querySelectorAll('a').forEach(function(a) {
-						if (a.getAttribute('data-val') === activeVal) {
-							a.classList.add('is-active');
-						} else {
-							a.classList.remove('is-active');
-						}
+						a.classList.toggle('is-active', a.getAttribute('data-val') === activeVal);
 					});
 				});
 			}
@@ -487,11 +613,12 @@ class KBDS_Rental_Hub {
 				var priceRng = selPrice.value;
 				var areaRng  = selArea.value;
 				var bedsRng  = selBeds.value;
+				var dirVal   = selDir ? selDir.value : 'all';
 				var furnVal  = selFurn.value;
 				var onlyVer  = chkVerify.checked;
 				var sortMode = selSort.value;
 
-				var cards = Array.prototype.slice.call(listWrap.querySelectorAll('.kbds-rh-card'));
+				var cards = Array.prototype.slice.call(listWrap.querySelectorAll('.kbds-rh-card-item'));
 
 				if (sortMode !== 'default') {
 					cards.sort(function(a, b) {
@@ -512,6 +639,7 @@ class KBDS_Rental_Hub {
 					var p   = parseFloat(card.getAttribute('data-price')) || 0;
 					var ar  = parseFloat(card.getAttribute('data-area')) || 0;
 					var bd  = parseInt(card.getAttribute('data-beds'), 10) || 0;
+					var dr  = card.getAttribute('data-dir') || '';
 					var fn  = card.getAttribute('data-furn') || '';
 					var ver = card.getAttribute('data-verified') === '1';
 					var txt = card.getAttribute('data-search') || '';
@@ -522,6 +650,7 @@ class KBDS_Rental_Hub {
 					if (ok && !matchRange(p, priceRng, 'price')) ok = false;
 					if (ok && !matchRange(ar, areaRng, 'area')) ok = false;
 					if (ok && !matchRange(bd, bedsRng, 'beds')) ok = false;
+					if (ok && dirVal !== 'all' && dr.indexOf(dirVal) === -1) ok = false;
 					if (ok && furnVal !== 'all' && fn !== furnVal) ok = false;
 
 					card.style.display = ok ? '' : 'none';
@@ -533,7 +662,7 @@ class KBDS_Rental_Hub {
 				syncSidebarLinks();
 			}
 
-			[selPrice, selArea, selBeds, selFurn, chkVerify, selSort].forEach(function(el) {
+			[selPrice, selArea, selBeds, selDir, selFurn, chkVerify, selSort].forEach(function(el) {
 				if (el) el.addEventListener('change', applyFilters);
 			});
 			if (btnSearch) btnSearch.addEventListener('click', applyFilters);
@@ -553,6 +682,7 @@ class KBDS_Rental_Hub {
 						if (grp === 'price') selPrice.value = val;
 						if (grp === 'area')  selArea.value = val;
 						if (grp === 'beds')  selBeds.value = val;
+						if (grp === 'dir' && selDir) selDir.value = val;
 						applyFilters();
 					});
 				});
@@ -564,6 +694,7 @@ class KBDS_Rental_Hub {
 					selPrice.value = 'all';
 					selArea.value  = 'all';
 					selBeds.value  = 'all';
+					if (selDir) selDir.value = 'all';
 					selFurn.value  = 'all';
 					chkVerify.checked = true;
 					selSort.value  = 'default';
