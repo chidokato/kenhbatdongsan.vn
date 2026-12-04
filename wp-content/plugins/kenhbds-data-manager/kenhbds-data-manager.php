@@ -268,3 +268,23 @@ function kbds_run_audit_cleanup_20261204() {
 
 	update_option( 'kbds_audit_cleanup_20261204', 'done' );
 }
+
+/**
+ * Tạm ẩn mục menu "Chỉ Căn BĐS" & "Imperia Sky Park" trực tiếp trên thanh điều hướng (desktop + mobile)
+ */
+add_filter( 'wp_nav_menu_objects', 'kbds_hide_incomplete_chi_can_menu_items', 20, 2 );
+function kbds_hide_incomplete_chi_can_menu_items( $items, $args ) {
+	if ( empty( $items ) || is_admin() ) {
+		return $items;
+	}
+	$filtered = array();
+	foreach ( $items as $item ) {
+		$url   = isset( $item->url ) ? (string) $item->url : '';
+		$title = isset( $item->title ) ? trim( wp_strip_all_tags( (string) $item->title ) ) : '';
+		if ( false !== strpos( $url, '/chi-can' ) || in_array( $title, array( 'Chỉ Căn BĐS', 'Imperia Sky Park' ), true ) ) {
+			continue;
+		}
+		$filtered[] = $item;
+	}
+	return $filtered;
+}
