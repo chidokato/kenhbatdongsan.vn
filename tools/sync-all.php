@@ -174,6 +174,7 @@ if ($recent_attachments) {
 $local_projects = get_posts(['post_type' => 'du_an', 'posts_per_page' => -1, 'post_status' => 'any']);
 echo "✔ Tìm thấy " . count($local_projects) . " hồ sơ Dự án trên Localhost\n";
 
+$local_to_remote_du_an = [];
 foreach ($local_projects as $proj) {
     $res = call_remote_api("wp/v2/du_an?slug={$proj->post_name}&status=any");
     $exists = is_array($res['data']) && !empty($res['data']);
@@ -207,16 +208,18 @@ foreach ($local_projects as $proj) {
     }
     
     if ($exists) {
-        $remote_id = $res['data'][0]['id'];
+        $remote_id = (int) $res['data'][0]['id'];
         $up = call_remote_api("wp/v2/du_an/{$remote_id}", 'POST', $payload);
+        $local_to_remote_du_an[$proj->ID] = $remote_id;
         echo " ✔ Cập nhật Dự án [{$proj->post_title}] -> Remote ID {$remote_id} (HTTP {$up['code']})\n";
     } else {
         $cr = call_remote_api('wp/v2/du_an', 'POST', $payload);
+        if (!empty($cr['data']['id'])) $local_to_remote_du_an[$proj->ID] = (int) $cr['data']['id'];
         echo " + Tạo mới Dự án [{$proj->post_title}] -> HTTP {$cr['code']}\n";
     }
 }
 
-// 5. Đồng bộ Giỏ Hàng BĐS (bat_dong_san)
+// 5. Đồng bộ Giỏ Hàng BĐS (bat_dong_san) — kèm Meta (map đúng _kbds_parent_project_id theo slug sang Remote ID), Taxonomy & Ảnh đại diện
 $local_bds = get_posts(['post_type' => 'bat_dong_san', 'posts_per_page' => -1, 'post_status' => 'any']);
 echo "✔ Tìm thấy " . count($local_bds) . " mục Giỏ hàng BĐS trên Localhost\n";
 
@@ -231,6 +234,32 @@ foreach ($local_bds as $bds) {
         'status'  => $bds->post_status,
         'slug'    => $bds->post_name,
     ];
+
+    $meta = [];
+    foreach (get_post_meta($bds->ID) as $mk => $mv) {
+        if (strpos($mk, '_kbds_') === 0 || strpos($mk, 'rank_math_') === 0) {
+            if ($mk === '_kbds_parent_project_id') {
+                $local_pid = (int) $mv[0];
+                if ($local_pid > 0 && isset($local_to_remote_du_an[$local_pid])) {
+                    $meta[$mk] = (string) $local_to_remote_du_an[$local_pid];
+                }
+            } else {
+                $meta[$mk] = $mv[0];
+            }
+        }
+    }
+    if ($meta) $payload['kbds_meta'] = $meta;
+
+    foreach (['khu_vuc_bds', 'loai_hinh_bds', 'loai_giao_dich'] as $tax) {
+        $terms = wp_get_post_terms($bds->ID, $tax);
+        if (!is_wp_error($terms) && $terms) $payload[$tax] = kbds_remote_term_ids($tax, $terms);
+    }
+
+    $thumb_id = get_post_thumbnail_id($bds->ID);
+    if ($thumb_id) {
+        $remote_thumb = kbds_remote_media_id($thumb_id);
+        if ($remote_thumb) $payload['featured_media'] = $remote_thumb;
+    }
     
     if ($exists) {
         $remote_id = $res['data'][0]['id'];

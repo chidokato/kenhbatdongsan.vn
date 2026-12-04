@@ -201,3 +201,70 @@ function kbds_activate_plugin() {
 
 	flush_rewrite_rules();
 }
+
+/**
+ * Dọn dữ liệu mẫu/lỗi hiển thị đồng bộ cho cả Localhost & Live (chạy 1 lần tự động).
+ */
+add_action( 'init', 'kbds_run_audit_cleanup_20261204', 99 );
+function kbds_run_audit_cleanup_20261204() {
+	if ( 'done' === get_option( 'kbds_audit_cleanup_20261204' ) ) {
+		return;
+	}
+
+	// 1. Sửa email chính tả & hotline mẫu trong theme_mods (Header / Topbar)
+	foreach ( array( 'theme_mods_flatsome', 'theme_mods_flatsome-child' ) as $opt_name ) {
+		$mods = get_option( $opt_name );
+		if ( is_array( $mods ) ) {
+			$changed = false;
+			foreach ( $mods as $k => $v ) {
+				if ( is_string( $v ) && ( false !== strpos( $v, 'suport@kenhbatdongsan.vn' ) || false !== strpos( $v, '0909.888.999' ) ) ) {
+					$mods[ $k ] = str_replace(
+						array( 'suport@kenhbatdongsan.vn', '0909.888.999' ),
+						array( 'support@kenhbatdongsan.vn', '0942.655.111' ),
+						$v
+					);
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				update_option( $opt_name, $mods );
+			}
+		}
+	}
+
+	// 2. Sửa email & gỡ nhãn tĩnh "Đã đăng ký Bộ Công Thương" trong Footer UX Block & Các trang Chính sách/Liên hệ
+	global $wpdb;
+	$footer_blocks = $wpdb->get_results( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type = 'blocks' AND post_name = 'sec-8-footer-chan-trang'" );
+	foreach ( $footer_blocks as $fb ) {
+		$new_content = str_replace( 'suport@kenhbatdongsan.vn', 'support@kenhbatdongsan.vn', $fb->post_content );
+		$new_content = preg_replace( '/<div\s+class="kbds-bct-badge"[^>]*>.*?<\/div>\s*<\/div>/is', '', $new_content );
+		$new_content = preg_replace( '/<div\s+class="kbds-bct-badge"[^>]*>.*?BỘ CÔNG THƯƠNG.*?<\/div>/is', '', $new_content );
+		if ( $new_content !== $fb->post_content ) {
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $new_content ), array( 'ID' => $fb->ID ) );
+			clean_post_cache( $fb->ID );
+		}
+	}
+
+	$email_posts = $wpdb->get_results(
+		$wpdb->prepare(
+			"SELECT ID, post_content FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_content LIKE %s",
+			'%suport@kenhbatdongsan.vn%'
+		)
+	);
+	foreach ( $email_posts as $ep ) {
+		$new_c = str_replace( 'suport@kenhbatdongsan.vn', 'support@kenhbatdongsan.vn', $ep->post_content );
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $new_c ), array( 'ID' => $ep->ID ) );
+		clean_post_cache( $ep->ID );
+	}
+
+	// 3. Tạm ẩn mục menu "Chỉ Căn BĐS" & mục con "Imperia Sky Park" (tránh menu đơn lẻ chưa hoàn chỉnh)
+	$nav_items = $wpdb->get_results(
+		"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'nav_menu_item' AND post_status = 'publish' AND (post_name IN ('chi-can-bds', 'imperia-sky-park') OR post_title IN ('Chỉ Căn BĐS', 'Imperia Sky Park'))"
+	);
+	foreach ( $nav_items as $ni ) {
+		$wpdb->update( $wpdb->posts, array( 'post_status' => 'draft' ), array( 'ID' => $ni->ID ) );
+		clean_post_cache( $ni->ID );
+	}
+
+	update_option( 'kbds_audit_cleanup_20261204', 'done' );
+}

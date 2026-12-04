@@ -73,11 +73,11 @@ class KBDS_Homepage_Sections {
 					<!-- Thanh chỉ số uy tín -->
 					<div class="kbds-hero-stats">
 						<div class="kbds-stat-item">
-							<strong><?php echo esc_html( max( 150, $count_projects * 35 ) ); ?>+</strong>
-							<span>Hồ sơ Dự án & Pháp lý</span>
+							<strong><?php echo esc_html( $count_projects ); ?>+</strong>
+							<span>Hồ sơ Dự án &amp; Phân khu</span>
 						</div>
 						<div class="kbds-stat-item">
-							<strong>100%</strong>
+							<strong><?php echo esc_html( $count_listings ); ?>+</strong>
 							<span>Giỏ hàng Xác thực Giá thật</span>
 						</div>
 						<div class="kbds-stat-item">
@@ -150,7 +150,46 @@ class KBDS_Homepage_Sections {
 			$query_args['tax_query'] = $tax_query;
 		}
 
-		$projects  = get_posts( $query_args );
+		$limit      = (int) $atts['limit'];
+		$diversify  = ( empty( $atts['chu_dau_tu'] ) && $limit > 0 && $limit <= 6 );
+		$query_args['posts_per_page'] = $diversify ? ( $limit * 4 ) : $limit;
+
+		$raw_projects = get_posts( $query_args );
+		if ( $diversify && count( $raw_projects ) > $limit ) {
+			$selected       = array();
+			$remainder      = array();
+			$seen_clusters  = array();
+			foreach ( $raw_projects as $rp ) {
+				$t_low   = mb_strtolower( $rp->post_title, 'UTF-8' );
+				$cluster = 'proj_' . $rp->ID;
+				if ( false !== strpos( $t_low, 'vinhomes grand park' ) ) {
+					$cluster = 'vinhomes-grand-park';
+				} elseif ( false !== strpos( $t_low, 'ocean park' ) ) {
+					$cluster = 'vinhomes-ocean-park';
+				}
+				$cdts = wp_get_post_terms( $rp->ID, 'chu_dau_tu', array( 'fields' => 'slugs' ) );
+				$dev_key = ( ! is_wp_error( $cdts ) && ! empty( $cdts ) ) ? 'dev_' . $cdts[0] : '';
+
+				if ( empty( $seen_clusters[ $cluster ] ) && ( '' === $dev_key || empty( $seen_clusters[ $dev_key ] ) ) ) {
+					$selected[]               = $rp;
+					$seen_clusters[ $cluster ] = true;
+					if ( '' !== $dev_key ) {
+						$seen_clusters[ $dev_key ] = true;
+					}
+					if ( count( $selected ) >= $limit ) {
+						break;
+					}
+				} else {
+					$remainder[] = $rp;
+				}
+			}
+			while ( count( $selected ) < $limit && ! empty( $remainder ) ) {
+				$selected[] = array_shift( $remainder );
+			}
+			$projects = $selected;
+		} else {
+			$projects = array_slice( $raw_projects, 0, $limit > 0 ? $limit : count( $raw_projects ) );
+		}
 		$sec_class = ( 'ivory' === $atts['bg'] ) ? 'kbds-sec-ivory' : 'kbds-sec-light';
 
 		ob_start();
@@ -258,6 +297,9 @@ class KBDS_Homepage_Sections {
 				),
 			);
 		}
+		$limit = (int) $atts['limit'];
+		$diversify_listings = ( empty( $atts['khu_vuc'] ) && empty( $atts['chu_dau_tu'] ) && $limit > 0 && $limit <= 12 );
+
 		if ( ! empty( $atts['chu_dau_tu'] ) ) {
 			$dev_project_ids = get_posts( array(
 				'post_type'      => 'du_an',
@@ -285,7 +327,48 @@ class KBDS_Homepage_Sections {
 				$listings = get_posts( $query_args );
 			}
 		} else {
-			$listings = get_posts( $query_args );
+			if ( $diversify_listings ) {
+				$query_args['posts_per_page'] = $limit * 4;
+			}
+			$raw_listings = get_posts( $query_args );
+			if ( $diversify_listings && count( $raw_listings ) > $limit ) {
+				$selected  = array();
+				$remainder = array();
+				$counts    = array();
+				foreach ( $raw_listings as $rl ) {
+					$pid = (int) get_post_meta( $rl->ID, '_kbds_parent_project_id', true );
+					if ( $pid > 0 && 'du_an' === get_post_type( $pid ) ) {
+						$ckey = 'p_' . $pid;
+					} else {
+						$tl = mb_strtolower( $rl->post_title, 'UTF-8' );
+						if ( false !== strpos( $tl, 'seasons garden' ) ) {
+							$ckey = 'seasons-garden';
+						} elseif ( false !== strpos( $tl, 'grand sunlake' ) ) {
+							$ckey = 'grand-sunlake';
+						} elseif ( false !== strpos( $tl, 'keepler' ) ) {
+							$ckey = 'keepler';
+						} else {
+							$ckey = 'other_' . $rl->ID;
+						}
+					}
+					$counts[ $ckey ] = isset( $counts[ $ckey ] ) ? $counts[ $ckey ] : 0;
+					if ( $counts[ $ckey ] < 2 ) {
+						$selected[] = $rl;
+						$counts[ $ckey ]++;
+						if ( count( $selected ) >= $limit ) {
+							break;
+						}
+					} else {
+						$remainder[] = $rl;
+					}
+				}
+				while ( count( $selected ) < $limit && ! empty( $remainder ) ) {
+					$selected[] = array_shift( $remainder );
+				}
+				$listings = $selected;
+			} else {
+				$listings = array_slice( $raw_listings, 0, $limit > 0 ? $limit : count( $raw_listings ) );
+			}
 		}
 
 		if ( empty( $listings ) && '1' === (string) $atts['hide_if_empty'] ) {
@@ -341,12 +424,12 @@ class KBDS_Homepage_Sections {
 
 							<div class="kbds-card-body">
 								<div class="kbds-card-meta-top">
-									<?php if ( $parent_id ) : ?>
-										<a href="<?php echo esc_url( get_permalink( $parent_id ) ); ?>" class="kbds-project-link">
+									<?php if ( $parent_id && 'du_an' === get_post_type( $parent_id ) && 'publish' === get_post_status( $parent_id ) ) : ?>
+										<a href="<?php echo esc_url( get_permalink( $parent_id ) ); ?>" class="kbds-project-link" title="<?php echo esc_attr( get_the_title( $parent_id ) ); ?>">
 											🏢 <?php echo esc_html( get_the_title( $parent_id ) ); ?>
 										</a>
 									<?php else : ?>
-										<span class="kbds-project-link">🏠 BĐS Độc lập</span>
+										<span class="kbds-project-link">🏠 Giỏ hàng xác thực</span>
 									<?php endif; ?>
 									<?php if ( $code ) : ?>
 										<span class="kbds-code-tag"><?php echo esc_html( $code ); ?></span>
@@ -354,7 +437,7 @@ class KBDS_Homepage_Sections {
 								</div>
 
 								<h3 class="kbds-card-title">
-									<a href="<?php echo esc_url( get_permalink( $lid ) ); ?>"><?php echo esc_html( $item->post_title ); ?></a>
+									<a href="<?php echo esc_url( get_permalink( $lid ) ); ?>" title="<?php echo esc_attr( $item->post_title ); ?>"><?php echo esc_html( $item->post_title ); ?></a>
 								</h3>
 
 								<div class="kbds-listing-specs">
@@ -396,11 +479,42 @@ class KBDS_Homepage_Sections {
 			'limit'    => 4,
 		), $atts );
 
-		$posts = get_posts( array(
+		$news_limit = (int) $atts['limit'];
+		$raw_posts  = get_posts( array(
 			'post_type'      => 'post',
-			'posts_per_page' => (int) $atts['limit'],
+			'posts_per_page' => max( 24, $news_limit * 6 ),
 			'post_status'    => 'publish',
 		) );
+
+		if ( count( $raw_posts ) > $news_limit && $news_limit > 0 ) {
+			$posts     = array();
+			$remainder = array();
+			$seen_proj = array();
+			foreach ( $raw_posts as $rp ) {
+				$t_low = mb_strtolower( $rp->post_title, 'UTF-8' );
+				$topic = 'post_' . $rp->ID;
+				foreach ( array( 'metropoli5', 'seasons garden', 'grand sunlake', 'keepler', 'the privé', 'the prive', 'vinhomes global', 'central park', 'happy one', 'lakeside garden', 'la pura', 'lumi hanoi' ) as $kw ) {
+					if ( false !== strpos( $t_low, $kw ) ) {
+						$topic = ( 'the prive' === $kw ) ? 'the privé' : $kw;
+						break;
+					}
+				}
+				if ( empty( $seen_proj[ $topic ] ) ) {
+					$posts[]             = $rp;
+					$seen_proj[ $topic ] = true;
+					if ( count( $posts ) >= $news_limit ) {
+						break;
+					}
+				} else {
+					$remainder[] = $rp;
+				}
+			}
+			while ( count( $posts ) < $news_limit && ! empty( $remainder ) ) {
+				$posts[] = array_shift( $remainder );
+			}
+		} else {
+			$posts = array_slice( $raw_posts, 0, $news_limit );
+		}
 
 		ob_start();
 		?>
@@ -656,7 +770,7 @@ class KBDS_Homepage_Sections {
 			'address_hn'   => 'Trụ sở Hà Nội: Tầng 2 tòa nhà Capital Elite 18 Phạm Hùng, Mỹ Đình, Hà Nội.',
 			'hotline'      => '0942.655.111',
 			'support_web'  => 'kenhbatdongsan.vn',
-			'email'        => 'suport@kenhbatdongsan.vn',
+			'email'        => 'support@kenhbatdongsan.vn',
 			'dkkd'         => '0317401603',
 		), $atts );
 
@@ -776,13 +890,6 @@ class KBDS_Homepage_Sections {
 					</div>
 
 					<div class="kbds-fb-right">
-						<div class="kbds-bct-badge">
-							<span class="kbds-bct-check">✔</span>
-							<div>
-								<strong>ĐÃ ĐĂNG KÝ</strong>
-								<span>BỘ CÔNG THƯƠNG</span>
-							</div>
-						</div>
 						<div class="kbds-f-socials">
 							<a href="#" aria-label="Facebook" title="Facebook">f</a>
 							<a href="#" aria-label="YouTube" title="YouTube">▶</a>

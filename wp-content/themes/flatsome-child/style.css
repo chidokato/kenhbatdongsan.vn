@@ -669,13 +669,13 @@ ul.nav-dropdown {
 }
 
 .kbds-card-title {
-    font-size: 16.5px;
+    font-size: 15.5px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.42;
     margin: 0 0 8px;
-    min-height: 46px;
+    min-height: 44px;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -740,7 +740,13 @@ ul.nav-dropdown {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.kbds-price-block {
+    min-width: 0;
+    flex: 1 1 auto;
 }
 
 .kbds-price-label {
@@ -751,14 +757,18 @@ ul.nav-dropdown {
 }
 
 .kbds-price-value {
-    font-size: 15px;
+    display: block;
+    font-size: 14.5px;
     font-weight: 800;
+    line-height: 1.35;
     color: var(--kbds-navy);
+    word-break: normal;
+    overflow-wrap: break-word;
 }
 
 .kbds-price-red {
     color: var(--kbds-price-red);
-    font-size: 16px;
+    font-size: 15px;
 }
 
 .kbds-btn-card,
