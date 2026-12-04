@@ -257,7 +257,9 @@ class KBDS_Shortcodes {
 		$current_title = $current_id ? get_the_title( $current_id ) : '';
 
 		$project_kw = '';
-		if ( false !== mb_stripos( $current_title, 'grand sunlake', 0, 'UTF-8' ) ) {
+		if ( false !== mb_stripos( $current_title, 'seasons garden', 0, 'UTF-8' ) || false !== mb_stripos( $current_title, 'masterise nguyễn trãi', 0, 'UTF-8' ) ) {
+			$project_kw = 'Seasons Garden';
+		} elseif ( false !== mb_stripos( $current_title, 'grand sunlake', 0, 'UTF-8' ) ) {
 			$project_kw = 'Grand Sunlake';
 		} elseif ( false !== mb_stripos( $current_title, 'keepler', 0, 'UTF-8' ) ) {
 			$project_kw = 'Keepler';
@@ -303,6 +305,9 @@ class KBDS_Shortcodes {
 			} elseif ( 'Grand Sunlake' === $project_kw ) {
 				$is_rent = is_array( $tx_slugs ) && in_array( 'cho-thue', $tx_slugs, true );
 				$hub_url = home_url( $is_rent ? '/cho-thue-chung-cu-grand-sunlake-van-quan/' : '/chuyen-nhuong-can-ho-grand-sunlake-van-quan/' );
+			} elseif ( 'Seasons Garden' === $project_kw ) {
+				$is_rent = is_array( $tx_slugs ) && in_array( 'cho-thue', $tx_slugs, true );
+				$hub_url = home_url( $is_rent ? '/cho-thue-hanoi-seasons-garden-masterise-nguyen-trai/' : '/chuyen-nhuong-hanoi-seasons-garden-masterise-nguyen-trai/' );
 			}
 		}
 
