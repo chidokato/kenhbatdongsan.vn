@@ -167,15 +167,10 @@ class KBDS_Homepage_Sections {
 				} elseif ( false !== strpos( $t_low, 'ocean park' ) ) {
 					$cluster = 'vinhomes-ocean-park';
 				}
-				$cdts = wp_get_post_terms( $rp->ID, 'chu_dau_tu', array( 'fields' => 'slugs' ) );
-				$dev_key = ( ! is_wp_error( $cdts ) && ! empty( $cdts ) ) ? 'dev_' . $cdts[0] : '';
 
-				if ( empty( $seen_clusters[ $cluster ] ) && ( '' === $dev_key || empty( $seen_clusters[ $dev_key ] ) ) ) {
-					$selected[]               = $rp;
+				if ( empty( $seen_clusters[ $cluster ] ) ) {
+					$selected[]                = $rp;
 					$seen_clusters[ $cluster ] = true;
-					if ( '' !== $dev_key ) {
-						$seen_clusters[ $dev_key ] = true;
-					}
 					if ( count( $selected ) >= $limit ) {
 						break;
 					}
@@ -482,7 +477,7 @@ class KBDS_Homepage_Sections {
 		$news_limit = (int) $atts['limit'];
 		$raw_posts  = get_posts( array(
 			'post_type'      => 'post',
-			'posts_per_page' => max( 24, $news_limit * 6 ),
+			'posts_per_page' => max( 40, $news_limit * 10 ),
 			'post_status'    => 'publish',
 		) );
 
@@ -493,9 +488,26 @@ class KBDS_Homepage_Sections {
 			foreach ( $raw_posts as $rp ) {
 				$t_low = mb_strtolower( $rp->post_title, 'UTF-8' );
 				$topic = 'post_' . $rp->ID;
-				foreach ( array( 'metropoli5', 'seasons garden', 'grand sunlake', 'keepler', 'the privé', 'the prive', 'vinhomes global', 'central park', 'happy one', 'lakeside garden', 'la pura', 'lumi hanoi' ) as $kw ) {
+				$topic_map = array(
+					'metropoli5'            => 'metropoli5',
+					'seasons garden'        => 'seasons-garden',
+					'masterise nguyễn trãi' => 'seasons-garden',
+					'cao xà lá'             => 'seasons-garden',
+					'grand sunlake'         => 'grand-sunlake',
+					'keepler'               => 'keepler',
+					'the privé'             => 'the-prive',
+					'the prive'             => 'the-prive',
+					'vinhomes global'       => 'vinhomes-global',
+					'central park'          => 'central-park',
+					'happy one'             => 'happy-one',
+					'lakeside garden'       => 'lakeside-garden',
+					'la pura'               => 'la-pura',
+					'lumi'                  => 'lumi-hanoi',
+					'an bình homeland'      => 'an-binh-homeland',
+				);
+				foreach ( $topic_map as $kw => $tkey ) {
 					if ( false !== strpos( $t_low, $kw ) ) {
-						$topic = ( 'the prive' === $kw ) ? 'the privé' : $kw;
+						$topic = $tkey;
 						break;
 					}
 				}
