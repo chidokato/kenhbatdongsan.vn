@@ -23,6 +23,16 @@ class KBDS_SEO_Enhancer {
 		add_action( 'wp_head', array( __CLASS__, 'output_real_estate_schema' ), 25 );
 		add_action( 'wp_head', array( __CLASS__, 'protect_crm_leads_noindex' ), 1 );
 		add_filter( 'wp_sitemaps_post_types', array( __CLASS__, 'exclude_crm_from_core_sitemap' ) );
+
+		// Luôn cập nhật XML Sitemap theo thời gian thực (tránh cache cũ trên server) & loại bỏ UX Blocks khỏi sitemap
+		add_filter( 'rank_math/sitemap/enable_caching', '__return_false', 99 );
+		add_filter( 'rank_math/sitemap/exclude_post_type', array( __CLASS__, 'exclude_internal_types_from_sitemap' ), 99, 2 );
+
+		// Tự động ping IndexNow (Bing/Yandex/Naver...) khi xuất bản hoặc cập nhật bài viết/dự án/giỏ hàng trên live
+		add_action( 'transition_post_status', array( __CLASS__, 'ping_indexnow_on_publish' ), 20, 3 );
+
+		// Shortcode Sơ đồ website động [kbds_html_sitemap] giúp Googlebot quét toàn bộ bài viết mới
+		add_shortcode( 'kbds_html_sitemap', array( __CLASS__, 'render_html_sitemap' ) );
 	}
 
 	/**
@@ -87,8 +97,111 @@ class KBDS_SEO_Enhancer {
 	}
 
 	public static function exclude_crm_from_core_sitemap( $post_types ) {
-		unset( $post_types['bds_lead'] );
+		unset( $post_types['bds_lead'], $post_types['blocks'] );
 		return $post_types;
+	}
+
+	/**
+	 * Loại trừ các post type nội bộ (UX Blocks, CRM Lead) khỏi Rank Math XML Sitemap
+	 */
+	public static function exclude_internal_types_from_sitemap( $exclude, $post_type ) {
+		if ( in_array( $post_type, array( 'blocks', 'bds_lead', 'featured_item' ), true ) ) {
+			return true;
+		}
+		return $exclude;
+	}
+
+	/**
+	 * Tự động gửi tín hiệu IndexNow ngay khi xuất bản/cập nhật bài công khai trên domain thật
+	 */
+	public static function ping_indexnow_on_publish( $new_status, $old_status, $post ) {
+		if ( 'publish' !== $new_status || ! ( $post instanceof WP_Post ) ) {
+			return;
+		}
+		if ( ! in_array( $post->post_type, array( 'post', 'page', 'du_an', 'bat_dong_san' ), true ) ) {
+			return;
+		}
+		$home = home_url( '/' );
+		if ( false !== strpos( $home, 'localhost' ) || false !== strpos( $home, '127.0.0.1' ) ) {
+			return;
+		}
+		if ( get_transient( 'kbds_ix_ping_' . $post->ID ) ) {
+			return;
+		}
+		$inst = get_option( 'rank-math-options-instant-indexing', array() );
+		$key  = ! empty( $inst['indexnow_api_key'] ) ? trim( (string) $inst['indexnow_api_key'] ) : '';
+		if ( empty( $key ) ) {
+			return;
+		}
+		$url = get_permalink( $post->ID );
+		if ( ! $url ) {
+			return;
+		}
+		$host = wp_parse_url( $home, PHP_URL_HOST );
+		set_transient( 'kbds_ix_ping_' . $post->ID, 1, 10 * MINUTE_IN_SECONDS );
+		wp_remote_post( 'https://api.indexnow.org/indexnow', array(
+			'timeout'  => 3,
+			'blocking' => false,
+			'headers'  => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+			'body'     => wp_json_encode( array(
+				'host'        => $host,
+				'key'         => $key,
+				'keyLocation' => trailingslashit( $home ) . $key . '.txt',
+				'urlList'     => array( $url ),
+			) ),
+		) );
+	}
+
+	/**
+	 * Shortcode [kbds_html_sitemap]: liệt kê tự động toàn bộ Hub, Dự án, Giỏ hàng và Bài viết mới nhất
+	 */
+	public static function render_html_sitemap() {
+		$noindex_slugs = array(
+			'chinh-sach-bao-mat',
+			'dieu-khoan-su-dung',
+			'tuyen-bo-mien-tru-trach-nhiem',
+			'quy-che-hoat-dong',
+			'che-tai-xu-ly-vi-pham',
+			'giai-quyet-tranh-chap-khieu-nai',
+			'trang-mau',
+		);
+
+		$groups = array(
+			array(
+				'title' => '1. Các Trang Chuyên Đề (Hub Chuyển Nhượng & Cho Thuê)',
+				'args'  => array( 'post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => 100, 'orderby' => 'date', 'order' => 'DESC' ),
+			),
+			array(
+				'title' => '2. Hệ Thống Dự Án Bất Động Sản Trọng Điểm',
+				'args'  => array( 'post_type' => 'du_an', 'post_status' => 'publish', 'posts_per_page' => 100, 'orderby' => 'date', 'order' => 'DESC' ),
+			),
+			array(
+				'title' => '3. Giỏ Hàng Chuyển Nhượng & Cho Thuê Xác Thực',
+				'args'  => array( 'post_type' => 'bat_dong_san', 'post_status' => 'publish', 'posts_per_page' => 100, 'orderby' => 'date', 'order' => 'DESC' ),
+			),
+			array(
+				'title' => '4. Tin Tức, Phân Tích & Bài Vệ Tinh Chuyên Sâu',
+				'args'  => array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 200, 'orderby' => 'date', 'order' => 'DESC' ),
+			),
+		);
+
+		$out = '<div class="kbds-guide-wrap"><div class="kbds-guide-body">';
+		foreach ( $groups as $g ) {
+			$items = get_posts( $g['args'] );
+			$links = '';
+			foreach ( $items as $it ) {
+				if ( 'page' === $it->post_type && in_array( $it->post_name, $noindex_slugs, true ) ) {
+					continue;
+				}
+				$links .= '<li><a href="' . esc_url( get_permalink( $it->ID ) ) . '">' . esc_html( $it->post_title ) . '</a></li>';
+			}
+			if ( $links ) {
+				$out .= '<div class="kbds-sitemap-section"><h3>' . esc_html( $g['title'] ) . '</h3><ul class="kbds-sitemap-links">' . $links . '</ul></div>';
+			}
+		}
+		$out .= '<div class="kbds-sitemap-section"><h3>5. XML Sitemap cho Googlebot</h3><ul class="kbds-sitemap-links"><li><a href="' . esc_url( home_url( '/sitemap_index.xml' ) ) . '" target="_blank">Sơ đồ XML tổng hợp (sitemap_index.xml) →</a></li></ul></div>';
+		$out .= '</div></div>';
+		return $out;
 	}
 
 	/**
@@ -247,6 +360,7 @@ class KBDS_SEO_Enhancer {
 		}
 		$rm_sitemap['pt_post_sitemap']         = 'on';
 		$rm_sitemap['pt_page_sitemap']         = 'on';
+		$rm_sitemap['pt_blocks_sitemap']       = 'off';
 		$rm_sitemap['pt_du_an_sitemap']        = 'on';
 		$rm_sitemap['pt_bat_dong_san_sitemap'] = 'on';
 		$rm_sitemap['pt_bds_lead_sitemap']     = 'off';
@@ -255,6 +369,13 @@ class KBDS_SEO_Enhancer {
 		$rm_sitemap['tax_loai_hinh_bds_sitemap'] = 'on';
 		$rm_sitemap['tax_chu_dau_tu_sitemap']  = 'on';
 		update_option( 'rank-math-options-sitemap', $rm_sitemap );
+
+		$rm_instant = get_option( 'rank-math-options-instant-indexing', array() );
+		if ( ! is_array( $rm_instant ) ) {
+			$rm_instant = array();
+		}
+		$rm_instant['bing_post_types'] = array( 'post', 'page', 'du_an', 'bat_dong_san' );
+		update_option( 'rank-math-options-instant-indexing', $rm_instant );
 
 		// 5. Cấu hình Titles & Meta + Bật hiển thị hộp công cụ SEO (Add SEO Controls / Meta Box) cho mọi loại bài viết & chuyên mục
 		$rm_titles = get_option( 'rank-math-options-titles', array() );
