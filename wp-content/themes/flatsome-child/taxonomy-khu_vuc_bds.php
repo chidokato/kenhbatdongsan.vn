@@ -12,8 +12,15 @@ $term = get_queried_object();
 		esc_attr( $term->name ),
 		esc_attr( $term->name )
 	) );
-	echo do_shortcode( '[kbds_sec_projects limit="12" title="Hồ Sơ Dự Án Nổi Bật"]' );
-	echo do_shortcode( '[kbds_sec_listings limit="8" title="Giỏ Hàng Chuyển Nhượng & Cho Thuê Chọn Lọc"]' );
+	$kv_slug = isset( $term->slug ) ? $term->slug : '';
+	echo do_shortcode( sprintf(
+		'[kbds_sec_projects limit="12" khu_vuc="%s" title="Hồ Sơ Dự Án Nổi Bật"]',
+		esc_attr( $kv_slug )
+	) );
+	echo do_shortcode( sprintf(
+		'[kbds_sec_listings limit="12" khu_vuc="%s" title="Giỏ Hàng Chuyển Nhượng &amp; Cho Thuê Chọn Lọc"]',
+		esc_attr( $kv_slug )
+	) );
 	echo do_shortcode( '[kbds_sec_cta_lead]' );
 	?>
 </div>

@@ -214,14 +214,26 @@ class KBDS_Homepage_Sections {
 			'subtitle' => 'CAM KẾT HÌNH THẬT • GIÁ THẬT • PHÁP LÝ RÕ RÀNG',
 			'title'    => 'Giỏ Hàng Chuyển Nhượng & Suất Đẹp Chọn Lọc',
 			'desc'     => 'Danh sách các căn hộ, nhà phố, biệt thự có mức giá tốt nhất thuộc các dự án trọng điểm đã được đội ngũ Kênh BĐS kiểm duyệt.',
+			'khu_vuc'  => '',
 			'limit'    => 4,
 		), $atts );
 
-		$listings = get_posts( array(
+		$query_args = array(
 			'post_type'      => 'bat_dong_san',
 			'posts_per_page' => (int) $atts['limit'],
 			'post_status'    => 'publish',
-		) );
+		);
+		if ( ! empty( $atts['khu_vuc'] ) ) {
+			$query_args['tax_query'] = array(
+				array(
+					'taxonomy'         => 'khu_vuc_bds',
+					'field'            => 'slug',
+					'terms'            => sanitize_text_field( $atts['khu_vuc'] ),
+					'include_children' => true,
+				),
+			);
+		}
+		$listings = get_posts( $query_args );
 
 		ob_start();
 		?>

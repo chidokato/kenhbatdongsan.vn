@@ -163,20 +163,35 @@ class KBDS_Rental_Hub {
 		$raw_posts = get_posts( $query_args );
 		$listings  = array();
 
-		$kv_slug    = trim( (string) $atts['khu_vuc'] );
-		$kv_keyword = mb_strtolower( trim( (string) $atts['khu_vuc_keyword'] ), 'UTF-8' );
+		$kv_slug      = trim( (string) $atts['khu_vuc'] );
+		$kv_keyword   = mb_strtolower( trim( (string) $atts['khu_vuc_keyword'] ), 'UTF-8' );
+		$area_options = array();
 
 		foreach ( $raw_posts as $item ) {
-			$lid     = $item->ID;
-			$address = get_post_meta( $lid, '_kbds_address', true );
-			$terms   = wp_get_post_terms( $lid, 'khu_vuc_bds', array( 'fields' => 'slugs' ) );
-			$haystack = mb_strtolower( $item->post_title . ' ' . $address . ' ' . wp_strip_all_tags( $item->post_content ), 'UTF-8' );
+			$lid        = $item->ID;
+			$address    = get_post_meta( $lid, '_kbds_address', true );
+			$term_objs  = wp_get_post_terms( $lid, 'khu_vuc_bds' );
+			$terms      = array();
+			if ( is_array( $term_objs ) && ! is_wp_error( $term_objs ) ) {
+				foreach ( $term_objs as $tobj ) {
+					$terms[] = $tobj->slug;
+				}
+			}
+			$haystack   = mb_strtolower( $item->post_title . ' ' . $address . ' ' . wp_strip_all_tags( $item->post_content ), 'UTF-8' );
 
 			if ( $kv_slug || $kv_keyword ) {
-				$matched_tax = $kv_slug && is_array( $terms ) && in_array( $kv_slug, $terms, true );
+				$matched_tax = $kv_slug && in_array( $kv_slug, $terms, true );
 				$matched_kw  = $kv_keyword && false !== mb_strpos( $haystack, $kv_keyword, 0, 'UTF-8' );
 				if ( ! $matched_tax && ! $matched_kw ) {
 					continue;
+				}
+			}
+
+			if ( is_array( $term_objs ) && ! is_wp_error( $term_objs ) ) {
+				foreach ( $term_objs as $tobj ) {
+					if ( ! isset( $area_options[ $tobj->slug ] ) ) {
+						$area_options[ $tobj->slug ] = $tobj->name;
+					}
 				}
 			}
 
@@ -215,6 +230,7 @@ class KBDS_Rental_Hub {
 				'baths_raw'  => $baths_raw ?: '2',
 				'dir_raw'    => $dir_raw ?: '',
 				'dir_tokens' => $dir_tokens,
+				'area_slugs' => implode( ' ', $terms ),
 				'address'    => $address ?: 'Hà Nội',
 				'verified'   => '1' === (string) $verified,
 				'furn_type'  => $furn_type,
@@ -261,6 +277,19 @@ class KBDS_Rental_Hub {
 							<input type="checkbox" class="kbds-rh-filter-verified" checked />
 							<span class="kbds-rh-pill-badge">✔ Tin xác thực chính chủ</span>
 						</label>
+
+						<?php
+						$show_area_filter = ( '' === $kv_slug && '' === $kv_keyword && count( $area_options ) > 1 );
+						if ( $show_area_filter ) :
+							asort( $area_options );
+							?>
+							<select class="kbds-rh-select kbds-rh-filter-loc" aria-label="Khu vực">
+								<option value="all">📍 Khu vực: Tất cả</option>
+								<?php foreach ( $area_options as $a_slug => $a_name ) : ?>
+									<option value="<?php echo esc_attr( $a_slug ); ?>"><?php echo esc_html( $a_name ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						<?php endif; ?>
 
 						<select class="kbds-rh-select kbds-rh-filter-price" aria-label="Khoảng giá">
 							<?php foreach ( $price_opts as $val => $lbl ) : ?>
@@ -350,6 +379,7 @@ class KBDS_Rental_Hub {
 										data-area="<?php echo esc_attr( $row['area_num'] ); ?>"
 										data-beds="<?php echo esc_attr( $row['beds_num'] ); ?>"
 										data-dir="<?php echo esc_attr( $row['dir_tokens'] ); ?>"
+										data-areas="<?php echo esc_attr( $row['area_slugs'] ); ?>"
 										data-furn="<?php echo esc_attr( $row['furn_type'] ); ?>"
 										data-verified="<?php echo $row['verified'] ? '1' : '0'; ?>"
 										data-search="<?php echo esc_attr( $row['search_idx'] ); ?>">
@@ -380,6 +410,7 @@ class KBDS_Rental_Hub {
 									data-area="<?php echo esc_attr( $row['area_num'] ); ?>"
 									data-beds="<?php echo esc_attr( $row['beds_num'] ); ?>"
 									data-dir="<?php echo esc_attr( $row['dir_tokens'] ); ?>"
+									data-areas="<?php echo esc_attr( $row['area_slugs'] ); ?>"
 									data-furn="<?php echo esc_attr( $row['furn_type'] ); ?>"
 									data-verified="<?php echo $row['verified'] ? '1' : '0'; ?>"
 									data-search="<?php echo esc_attr( $row['search_idx'] ); ?>">
@@ -477,6 +508,18 @@ class KBDS_Rental_Hub {
 
 					<!-- CỘT PHẢI: SIDEBAR BỘ LỌC NHANH & FORM -->
 					<aside class="kbds-rh-sidebar">
+						<?php if ( ! empty( $show_area_filter ) ) : ?>
+						<div class="kbds-rh-widget">
+							<h3 class="kbds-rh-widget-title">Lọc theo khu vực</h3>
+							<ul class="kbds-rh-filter-links" data-filter-group="loc">
+								<li><a href="#" data-val="all" class="is-active">Tất cả khu vực</a></li>
+								<?php foreach ( $area_options as $a_slug => $a_name ) : ?>
+									<li><a href="#" data-val="<?php echo esc_attr( $a_slug ); ?>">📍 <?php echo esc_html( $a_name ); ?></a></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+						<?php endif; ?>
+
 						<div class="kbds-rh-widget">
 							<h3 class="kbds-rh-widget-title">Lọc theo khoảng giá</h3>
 							<ul class="kbds-rh-filter-links" data-filter-group="price">
@@ -557,6 +600,7 @@ class KBDS_Rental_Hub {
 
 			var kwInput    = root.querySelector('.kbds-rh-input-kw');
 			var btnSearch  = root.querySelector('.kbds-rh-btn-search');
+			var selLoc     = root.querySelector('.kbds-rh-filter-loc');
 			var selPrice   = root.querySelector('.kbds-rh-filter-price');
 			var selArea    = root.querySelector('.kbds-rh-filter-area');
 			var selBeds    = root.querySelector('.kbds-rh-filter-beds');
@@ -596,6 +640,7 @@ class KBDS_Rental_Hub {
 
 			function syncSidebarLinks() {
 				var map = {
+					loc:   selLoc ? selLoc.value : 'all',
 					price: selPrice.value,
 					area:  selArea.value,
 					beds:  selBeds.value,
@@ -612,6 +657,7 @@ class KBDS_Rental_Hub {
 
 			function applyFilters() {
 				var kw       = (kwInput.value || '').trim().toLowerCase();
+				var locVal   = selLoc ? selLoc.value : 'all';
 				var priceRng = selPrice.value;
 				var areaRng  = selArea.value;
 				var bedsRng  = selBeds.value;
@@ -641,6 +687,7 @@ class KBDS_Rental_Hub {
 					var p   = parseFloat(card.getAttribute('data-price')) || 0;
 					var ar  = parseFloat(card.getAttribute('data-area')) || 0;
 					var bd  = parseInt(card.getAttribute('data-beds'), 10) || 0;
+					var lc  = card.getAttribute('data-areas') || '';
 					var dr  = card.getAttribute('data-dir') || '';
 					var fn  = card.getAttribute('data-furn') || '';
 					var ver = card.getAttribute('data-verified') === '1';
@@ -648,6 +695,7 @@ class KBDS_Rental_Hub {
 
 					var ok = true;
 					if (kw && txt.indexOf(kw) === -1) ok = false;
+					if (ok && locVal !== 'all' && (' ' + lc + ' ').indexOf(' ' + locVal + ' ') === -1) ok = false;
 					if (ok && onlyVer && !ver) ok = false;
 					if (ok && !matchRange(p, priceRng, 'price')) ok = false;
 					if (ok && !matchRange(ar, areaRng, 'area')) ok = false;
@@ -664,7 +712,7 @@ class KBDS_Rental_Hub {
 				syncSidebarLinks();
 			}
 
-			[selPrice, selArea, selBeds, selDir, selFurn, chkVerify, selSort].forEach(function(el) {
+			[selLoc, selPrice, selArea, selBeds, selDir, selFurn, chkVerify, selSort].forEach(function(el) {
 				if (el) el.addEventListener('change', applyFilters);
 			});
 			if (btnSearch) btnSearch.addEventListener('click', applyFilters);
@@ -681,6 +729,7 @@ class KBDS_Rental_Hub {
 					a.addEventListener('click', function(e) {
 						e.preventDefault();
 						var val = a.getAttribute('data-val');
+						if (grp === 'loc' && selLoc) selLoc.value = val;
 						if (grp === 'price') selPrice.value = val;
 						if (grp === 'area')  selArea.value = val;
 						if (grp === 'beds')  selBeds.value = val;
@@ -693,6 +742,7 @@ class KBDS_Rental_Hub {
 			resetBtns.forEach(function(btn) {
 				btn.addEventListener('click', function() {
 					kwInput.value = '';
+					if (selLoc) selLoc.value = 'all';
 					selPrice.value = 'all';
 					selArea.value  = 'all';
 					selBeds.value  = 'all';
