@@ -101,13 +101,14 @@ class KBDS_Homepage_Sections {
 	 */
 	public static function render_section_projects( $atts ) {
 		$atts = shortcode_atts( array(
-			'subtitle' => 'TÂM ĐIỂM ĐẦU TƯ & AN CƯ',
-			'title'    => 'Dự Án Bất Động Sản Nổi Bật',
-			'desc'     => 'Tổng hợp các dự án có pháp lý minh bạch, chủ đầu tư uy tín kèm đánh giá độc lập từ đội ngũ chuyên gia Kênh BĐS.',
-			'khu_vuc'  => '',
-			'bg'       => 'light',
-			'limit'    => 4,
-			'btn_text' => 'Xem toàn bộ Dự án →',
+			'subtitle'   => 'TÂM ĐIỂM ĐẦU TƯ & AN CƯ',
+			'title'      => 'Dự Án Bất Động Sản Nổi Bật',
+			'desc'       => 'Tổng hợp các dự án có pháp lý minh bạch, chủ đầu tư uy tín kèm đánh giá độc lập từ đội ngũ chuyên gia Kênh BĐS.',
+			'khu_vuc'    => '',
+			'chu_dau_tu' => '',
+			'bg'         => 'light',
+			'limit'      => 4,
+			'btn_text'   => 'Xem toàn bộ Dự án →',
 		), $atts );
 
 		$query_args = array(
@@ -116,21 +117,37 @@ class KBDS_Homepage_Sections {
 			'post_status'    => 'publish',
 		);
 
-		$more_url = get_post_type_archive_link( 'du_an' );
+		$more_url  = get_post_type_archive_link( 'du_an' );
+		$tax_query = array();
 
 		if ( ! empty( $atts['khu_vuc'] ) ) {
-			$query_args['tax_query'] = array(
-				array(
-					'taxonomy'         => 'khu_vuc_bds',
-					'field'            => 'slug',
-					'terms'            => sanitize_text_field( $atts['khu_vuc'] ),
-					'include_children' => true,
-				),
+			$tax_query[] = array(
+				'taxonomy'         => 'khu_vuc_bds',
+				'field'            => 'slug',
+				'terms'            => sanitize_text_field( $atts['khu_vuc'] ),
+				'include_children' => true,
 			);
 			$term_link = get_term_link( $atts['khu_vuc'], 'khu_vuc_bds' );
 			if ( ! is_wp_error( $term_link ) ) {
 				$more_url = $term_link;
 			}
+		}
+
+		if ( ! empty( $atts['chu_dau_tu'] ) ) {
+			$tax_query[] = array(
+				'taxonomy'         => 'chu_dau_tu',
+				'field'            => 'slug',
+				'terms'            => sanitize_text_field( $atts['chu_dau_tu'] ),
+				'include_children' => false,
+			);
+			$more_url = get_post_type_archive_link( 'du_an' );
+		}
+
+		if ( ! empty( $tax_query ) ) {
+			if ( count( $tax_query ) > 1 ) {
+				$tax_query['relation'] = 'AND';
+			}
+			$query_args['tax_query'] = $tax_query;
 		}
 
 		$projects  = get_posts( $query_args );
@@ -154,7 +171,13 @@ class KBDS_Homepage_Sections {
 				</div>
 
 				<?php if ( empty( $projects ) ) : ?>
-					<p style="color:#64748B;font-style:italic;">Đang cập nhật các dự án mới tại khu vực này...</p>
+					<div class="kbds-empty-notice" style="background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:24px;color:#475569;">
+						<?php if ( ! empty( $atts['chu_dau_tu'] ) ) : ?>
+							Hiện danh mục dự án của chủ đầu tư này trên <strong>Kênh Bất Động Sản</strong> đang được đội ngũ biên tập chuẩn hóa hồ sơ pháp lý &amp; bảng giá mới nhất. Quý khách vui lòng liên hệ Hotline <strong>0942.655.111</strong> hoặc tham khảo các chủ đầu tư tiêu biểu bên dưới để được cung cấp tài liệu trực tiếp.
+						<?php else : ?>
+							Đang cập nhật các dự án mới tại khu vực này...
+						<?php endif; ?>
+					</div>
 				<?php else : ?>
 				<div class="kbds-grid-4">
 					<?php foreach ( $projects as $proj ) : ?>
@@ -211,11 +234,13 @@ class KBDS_Homepage_Sections {
 	 */
 	public static function render_section_listings( $atts ) {
 		$atts = shortcode_atts( array(
-			'subtitle' => 'CAM KẾT HÌNH THẬT • GIÁ THẬT • PHÁP LÝ RÕ RÀNG',
-			'title'    => 'Giỏ Hàng Chuyển Nhượng & Suất Đẹp Chọn Lọc',
-			'desc'     => 'Danh sách các căn hộ, nhà phố, biệt thự có mức giá tốt nhất thuộc các dự án trọng điểm đã được đội ngũ Kênh BĐS kiểm duyệt.',
-			'khu_vuc'  => '',
-			'limit'    => 4,
+			'subtitle'      => 'CAM KẾT HÌNH THẬT • GIÁ THẬT • PHÁP LÝ RÕ RÀNG',
+			'title'         => 'Giỏ Hàng Chuyển Nhượng & Suất Đẹp Chọn Lọc',
+			'desc'          => 'Danh sách các căn hộ, nhà phố, biệt thự có mức giá tốt nhất thuộc các dự án trọng điểm đã được đội ngũ Kênh BĐS kiểm duyệt.',
+			'khu_vuc'       => '',
+			'chu_dau_tu'    => '',
+			'hide_if_empty' => '0',
+			'limit'         => 4,
 		), $atts );
 
 		$query_args = array(
@@ -233,7 +258,39 @@ class KBDS_Homepage_Sections {
 				),
 			);
 		}
-		$listings = get_posts( $query_args );
+		if ( ! empty( $atts['chu_dau_tu'] ) ) {
+			$dev_project_ids = get_posts( array(
+				'post_type'      => 'du_an',
+				'post_status'    => 'publish',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'tax_query'      => array(
+					array(
+						'taxonomy' => 'chu_dau_tu',
+						'field'    => 'slug',
+						'terms'    => sanitize_text_field( $atts['chu_dau_tu'] ),
+					),
+				),
+			) );
+			if ( empty( $dev_project_ids ) ) {
+				$listings = array();
+			} else {
+				$query_args['meta_query'] = array(
+					array(
+						'key'     => '_kbds_parent_project_id',
+						'value'   => $dev_project_ids,
+						'compare' => 'IN',
+					),
+				);
+				$listings = get_posts( $query_args );
+			}
+		} else {
+			$listings = get_posts( $query_args );
+		}
+
+		if ( empty( $listings ) && '1' === (string) $atts['hide_if_empty'] ) {
+			return '';
+		}
 
 		ob_start();
 		?>
@@ -430,7 +487,14 @@ class KBDS_Homepage_Sections {
 		if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
 			foreach ( $terms as $idx => $t ) {
 				$logo_url = get_term_meta( $t->term_id, '_kbds_dev_logo_url', true );
+				if ( $logo_url && false !== strpos( $logo_url, 'localhost' ) && false === strpos( home_url(), 'localhost' ) ) {
+					$logo_url = '';
+				}
 				$sub_meta = get_term_meta( $t->term_id, '_kbds_dev_subtitle', true );
+				if ( '' === $sub_meta && class_exists( 'KBDS_Developer_Profiles' ) ) {
+					$prof     = KBDS_Developer_Profiles::get_profile( $t->slug, $t );
+					$sub_meta = isset( $prof['subtitle'] ) ? $prof['subtitle'] : '';
+				}
 				$st       = isset( $default_styles[ $t->slug ] ) ? $default_styles[ $t->slug ] : array(
 					'sub'    => 'REAL ESTATE PARTNER',
 					'color'  => '#0B2C4D',

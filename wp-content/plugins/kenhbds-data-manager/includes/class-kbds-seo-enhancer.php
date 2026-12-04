@@ -19,6 +19,8 @@ class KBDS_SEO_Enhancer {
 
 		add_filter( 'wp_robots', array( __CLASS__, 'force_robots_index' ), 999 );
 		add_filter( 'rank_math/frontend/robots', array( __CLASS__, 'force_rank_math_robots_index' ), 999 );
+		add_filter( 'rank_math/frontend/title', array( __CLASS__, 'filter_developer_seo_title' ), 20 );
+		add_filter( 'rank_math/frontend/description', array( __CLASS__, 'filter_developer_seo_description' ), 20 );
 
 		add_action( 'wp_head', array( __CLASS__, 'output_real_estate_schema' ), 25 );
 		add_action( 'wp_head', array( __CLASS__, 'protect_crm_leads_noindex' ), 1 );
@@ -302,7 +304,65 @@ class KBDS_SEO_Enhancer {
 
 			echo "\n<!-- Kênh Bất Động Sản - Listing JSON-LD Schema -->\n";
 			echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+		} elseif ( is_tax( 'chu_dau_tu' ) ) {
+			$term = get_queried_object();
+			if ( $term && ! is_wp_error( $term ) && class_exists( 'KBDS_Developer_Profiles' ) ) {
+				$profile = KBDS_Developer_Profiles::get_profile( $term->slug, $term );
+				$t_url   = get_term_link( $term );
+				$schema  = array(
+					'@context'    => 'https://schema.org',
+					'@type'       => 'CollectionPage',
+					'name'        => $profile['seo_title'],
+					'url'         => ! is_wp_error( $t_url ) ? $t_url : '',
+					'description' => $profile['seo_description'],
+					'about'       => array(
+						'@type'       => 'Organization',
+						'name'        => $profile['legal_name'] ?: $profile['name'],
+						'description' => wp_trim_words( $profile['description'], 45 ),
+					),
+				);
+				echo "\n<!-- Kênh Bất Động Sản - Developer Archive JSON-LD Schema -->\n";
+				echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+			}
 		}
+	}
+
+	/**
+	 * Tối ưu SEO Title cho trang Lưu trữ Chủ đầu tư
+	 */
+	public static function filter_developer_seo_title( $title ) {
+		if ( ! is_tax( 'chu_dau_tu' ) || ! class_exists( 'KBDS_Developer_Profiles' ) ) {
+			return $title;
+		}
+		$term = get_queried_object();
+		if ( ! $term || empty( $term->slug ) ) {
+			return $title;
+		}
+		$custom = get_term_meta( $term->term_id, 'rank_math_title', true );
+		if ( ! empty( $custom ) ) {
+			return $custom;
+		}
+		$profile = KBDS_Developer_Profiles::get_profile( $term->slug, $term );
+		return ! empty( $profile['seo_title'] ) ? $profile['seo_title'] : $title;
+	}
+
+	/**
+	 * Tối ưu SEO Meta Description cho trang Lưu trữ Chủ đầu tư
+	 */
+	public static function filter_developer_seo_description( $desc ) {
+		if ( ! is_tax( 'chu_dau_tu' ) || ! class_exists( 'KBDS_Developer_Profiles' ) ) {
+			return $desc;
+		}
+		$term = get_queried_object();
+		if ( ! $term || empty( $term->slug ) ) {
+			return $desc;
+		}
+		$custom = get_term_meta( $term->term_id, 'rank_math_description', true );
+		if ( ! empty( $custom ) ) {
+			return $custom;
+		}
+		$profile = KBDS_Developer_Profiles::get_profile( $term->slug, $term );
+		return ! empty( $profile['seo_description'] ) ? $profile['seo_description'] : $desc;
 	}
 
 	/**

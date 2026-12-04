@@ -1,6 +1,6 @@
 {
     "site": "kenhbatdongsan.vn",
-    "exported_at": "2026-12-04 11:40:32",
+    "exported_at": "2026-12-04 15:54:46",
     "version": "1.0",
     "theme_mods": {
         "0": false,
@@ -463,124 +463,139 @@
         ],
         "chu_dau_tu": [
             {
+                "name": "Aurora Việt Nam",
+                "slug": "aurora-viet-nam",
+                "description": "Công ty TNHH Đầu tư và Phát triển Aurora Việt Nam (Tập đoàn Aurora Việt Nam) là doanh nghiệp bất động sản thuộc Tập đoàn Hồng Phúc (Đài Loan) – tập đoàn công nghiệp đa quốc gia đã vận hành hàng loạt nhà máy quy mô lớn tại Việt Nam trước khi chính thức mở rộng đầu tư vào mảng bất động sản từ năm 2018.\n\nDự án nhà ở cao tầng tiêu biểu đánh dấu bước tiến của Aurora Việt Nam là Tổ hợp chung cư cao cấp Lakeside Garden tọa lạc ngay bên hồ Phương Lưu, liền kề trục đường Lê Hồng Phong, quận Ngô Quyền, thành phố Hải Phòng với hệ thống tiện ích khép kín bể bơi bốn mùa và pháp lý minh bạch."
+            },
+            {
                 "name": "AVA Group",
                 "slug": "ava-group",
-                "description": "Tập đoàn AVA (AVA Group \/ Tyson An Phú) - Nhà phát triển bất động sản và không gian sống chuẩn mực hàng đầu"
+                "description": "AVA Group (liên kết pháp nhân chủ đầu tư Công ty TNHH Tyson An Phú) là nhà phát triển bất động sản định hướng dòng căn hộ đô thị hiện đại mang triết lý “Touchable Home” – tập trung vào trải nghiệm sống cá nhân hóa, hoàn thiện chỉn chu và mức giá tiếp cận hợp lý.\n\nTại thị trường Bình Dương, dự án trọng điểm AVA Center tọa lạc ngay mặt tiền Thủ Khoa Huân (ngã tư Hòa Lân, Thuận Giao, TP. Thuận An) gần trục Quốc lộ 13 và KCN VSIP 1, cung cấp hơn 800 sản phẩm căn hộ 1-3PN, Officetel và shophouse cùng chuỗi hơn 36 tiện ích nội khu."
             },
             {
                 "name": "CapitaLand Development",
                 "slug": "capitaland-development",
-                "description": ""
+                "description": "CapitaLand Development (CLD) là nhánh phát triển bất động sản của Tập đoàn CapitaLand – một trong những tập đoàn bất động sản đa ngành lớn nhất châu Á có trụ sở tại Singapore và đã đầu tư bền vững tại thị trường Việt Nam từ năm 1994.\n\nXuyên suốt hơn ba thập kỷ phát triển, CapitaLand Development khẳng định vị thế thông qua các công trình đạt tiêu chuẩn xanh quốc tế, thiết kế tối ưu thông gió – ánh sáng tự nhiên và hệ thống quản lý vận hành chuẩn mực tại cả TP.HCM, Bình Dương lẫn Hà Nội.\n\nTiêu biểu tại khu Tây Hà Nội là siêu dự án Chung cư Lumi Hanoi tọa lạc ngay mặt tiền Đại lộ Thăng Long (Nam Từ Liêm), quy hoạch hệ sinh thái cảnh quan đa tầng mang đậm dấu ấn kiến trúc đương đại."
             },
             {
                 "name": "Central Construction",
                 "slug": "central-construction",
-                "description": "Công ty Cổ phần Xây dựng Central - Tổng thầu xây dựng hàng đầu Việt Nam"
+                "description": "Công ty Cổ phần Xây dựng Central (Central Construction, thành lập năm 2017) là một trong những tổng thầu xây dựng hàng đầu tại Việt Nam, đảm nhận thi công nhiều tổ hợp cao tầng, khách sạn 5 sao và đại đô thị quy mô lớn cho các chủ đầu tư danh tiếng.\n\nNgoài vai trò tổng thầu xây lắp, Central Construction còn tham gia liên minh phát triển dự án chiến lược như Khu đô thị The Win City Đức Hòa (Long An) cùng Thắng Lợi Group và Gỗ An Cường."
             },
             {
                 "name": "CityLand Group",
                 "slug": "cityland-group",
-                "description": "Công ty TNHH Đầu tư Địa ốc Thành Phố (CityLand) - Thương hiệu phát triển các khu đô thị kiểu mẫu cao cấp hàng đầu Việt Nam"
+                "description": "CityLand (Công ty TNHH Đầu tư Địa ốc Thành Phố, thành lập năm 2003) là một trong những nhà phát triển bất động sản uy tín chuyên kiến tạo các khu đô thị kiểu mẫu mang phong cách kiến trúc châu Âu tân cổ điển sang trọng.\n\nSau thành công vang dội tại TP.HCM với chuỗi đại đô thị CityLand Park Hills, Garden Hills và Center Hills, CityLand tiếp tục mở rộng ra Thủ đô Hà Nội với dự án đẳng cấp The President Park tọa lạc tại khu vực Mễ Trì (Nam Từ Liêm), quy hoạch phân khúc biệt thự và shophouse giới hạn."
+            },
+            {
+                "name": "Đất Xanh Group",
+                "slug": "dat-xanh-group",
+                "description": "Tập đoàn Đất Xanh (Dat Xanh Group, mã CK HOSE: DXG, thành lập năm 2003) là một trong những doanh nghiệp bất động sản niêm yết quy mô lớn tại Việt Nam, phát triển hệ sinh thái toàn diện từ phát triển dự án, tổng thầu\/vật liệu đến dịch vụ môi giới và quản lý vận hành.\n\nDự án căn hộ hạng sang trọng điểm của Đất Xanh tại khu Đông TP.HCM là The Privé (tọa lạc tại bán đảo 3 mặt giáp sông Nam Rạch Chiếc, An Phú, Quận 2 cũ – nay là TP. Thủ Đức), hợp tác cùng các tên tuổi lớn về kiến trúc và thi công quốc tế như CPG Consultants, Ong&amp;Ong và Hòa Bình\/Coteccons."
             },
             {
                 "name": "Ecopark",
                 "slug": "ecopark",
-                "description": ""
+                "description": "Nhà sáng lập Ecopark (khởi nguồn từ năm 2003) là biểu tượng tiên phong tại Việt Nam trong việc kiến tạo những đại đô thị xanh bền vững, đặt môi trường tự nhiên, hệ thực vật đa tầng và mặt nước sinh thái làm nền tảng giá trị cốt lõi.\n\nTừ thành công của Khu đô thị Ecopark Hưng Yên từng giành nhiều giải thưởng khu đô thị có thiết kế cảnh quan đẹp nhất thế giới, Ecopark tiếp tục nhân rộng mô hình sống xanh tại Nghệ An (Eco Central Park), phía Đông Sài Gòn (Ecovillage Saigon River) và Long An (Eco Retreat)."
             },
             {
                 "name": "Gamuda Land",
                 "slug": "gamuda-land",
-                "description": ""
+                "description": "Gamuda Land là bộ phận phát triển bất động sản trực thuộc Tập đoàn kỹ thuật và hạ tầng hàng đầu Malaysia – Gamuda Berhad (thành lập năm 1995). Gia nhập thị trường Việt Nam từ năm 2007, Gamuda Land nhanh chóng tạo dựng danh tiếng vững chắc với hai đại đô thị xanh kiểu mẫu là Gamuda City (Hà Nội) và Celadon City (TP.HCM).\n\nTriết lý quy hoạch của Gamuda Land đặt thiên nhiên và cộng đồng cư dân làm trung tâm, ưu tiên mật độ xây dựng thấp, hành lang cây xanh mặt nước lớn kết hợp cùng tiện ích chuẩn quốc tế.\n\nHiện trên Kênh Bất Động Sản, quý khách hàng có thể tra cứu trực tiếp hồ sơ các dự án nổi bật của Gamuda Land như Tổ hợp căn hộ hạng sang Eaton Park trên đại lộ Mai Chí Thọ (TP. Thủ Đức) và Chung cư Central Park thuộc quần thể Gamuda City Yên Sở (Hoàng Mai, Hà Nội)."
             },
             {
                 "name": "Gỗ An Cường",
                 "slug": "go-an-cuong",
-                "description": "Công ty Cổ phần Gỗ An Cường - Thương hiệu giải pháp gỗ và vật liệu nội thất số 1 Việt Nam"
+                "description": "Công ty Cổ phần Gỗ An Cường (HOSE: ACG, thành lập từ năm 1994) là doanh nghiệp tiên phong hàng đầu Việt Nam và khu vực trong lĩnh vực sản xuất, cung cấp vật liệu trang trí và giải pháp nội thất gỗ công nghiệp đạt chuẩn xanh quốc tế.\n\nTại hệ thống dự án trên Kênh BĐS, Gỗ An Cường góp mặt với vai trò đối tác liên minh chiến lược bảo chứng chất lượng vật liệu bàn giao và tiêu chuẩn nội thất đồng bộ tại Khu đô thị The Win City Đức Hòa (Long An)."
             },
             {
                 "name": "Handico &amp; Sunshine Group",
                 "slug": "handico-sunshine-group",
-                "description": "Liên danh Tổng công ty Đầu tư và Phát triển nhà Hà Nội (HANDICO) và Tập đoàn Sunshine Group"
+                "description": "Liên danh giữa Tổng Công ty Đầu tư và Phát triển Nhà Hà Nội (HANDICO – doanh nghiệp nhà nước chủ lực phát triển nhà ở và hạ tầng đô thị Thủ đô) và Tập đoàn Sunshine Group quy tụ thế mạnh song hành giữa quỹ đất\/kinh nghiệm pháp lý bài bản và tư duy kiến trúc Smart Living 4.0.\n\nTiêu điểm hợp tác quy mô lớn trên Kênh Bất Động Sản là Đại đô thị Handico Sunshine New Hà Nội (Bắc Thăng Long Urban City) với quy mô lên tới 465 ha tại cửa ngõ phía Bắc Thủ đô, định hướng phát triển thành thành phố tri thức – công nghệ cao gắn kết trục Nhật Tân – Nội Bài."
             },
             {
                 "name": "KDI Holdings",
                 "slug": "kdi-holdings",
-                "description": "Tập đoàn KDI Holdings - Chủ đầu tư siêu dự án quần thể biển Libera Nha Trang"
+                "description": "KDI Holdings (thành lập năm 2009) là tập đoàn kinh tế đa ngành nổi bật với các lĩnh vực bất động sản nghỉ dưỡng, nội thất cao cấp, giải trí – nghệ thuật, giáo dục STEM và nông nghiệp công nghệ cao.\n\nTại thị trường bất động sản nghỉ dưỡng Việt Nam, KDI Holdings là chủ đầu tư đứng sau siêu quần thể Libera Nha Trang \/ Vega City tại bờ biển Bãi Tiên (Bắc Nha Trang), trong đó nổi bật phân khu biệt thự biển hạng sang La Tiên Villa kết hợp phát triển chiến lược cùng Masterise Homes."
             },
             {
                 "name": "Khang Điền",
                 "slug": "khang-dien",
-                "description": ""
+                "description": "Nhà Khang Điền (HOSE: KDH, thành lập năm 2001) là thương hiệu bất động sản hàng đầu tại TP. Hồ Chí Minh, đặc biệt nổi bật ở khu Đông (TP. Thủ Đức) và khu Tây\/Nam với uy tín cao về pháp lý sạch và tiến độ ra sổ hồng cho cư dân.\n\nCác dòng sản phẩm biệt thự, nhà phố compound cao cấp (The Venica, Verosa Park, The Classia) và căn hộ tầm trung – cao cấp (Jamila, Safira, Lovera Vista, The Privia) của Khang Điền luôn được thị trường đón nhận tích cực nhờ tỷ lệ lấp đầy thực nhanh và cộng đồng dân cư văn minh."
             },
             {
                 "name": "KITA Group",
                 "slug": "kita-group",
-                "description": "Tập đoàn KITA (KITA Group \/ Kita Homes) - Nhà phát triển bất động sản uy tín với chuỗi dự án đô thị và căn hộ cao cấp hàng đầu Việt Nam"
+                "description": "KITA Group (thành lập năm 2014) là tập đoàn đầu tư đa ngành với trụ cột là phát triển bất động sản đô thị và căn hộ cao cấp, sở hữu nhiều quỹ đất sạch vị trí chiến lược tại TP. Hồ Chí Minh, Cần Thơ và Hà Nội.\n\nBên cạnh đại đô thị KITA Airport City \/ Stella Mega City rộng 150 ha tại Cần Thơ đã khẳng định uy tín về pháp lý sổ hồng từng sản phẩm, tại TP.HCM KITA Group phát triển dự án Ansana by KITA ngay mặt tiền đại lộ Võ Văn Kiệt (quận Bình Tân), bổ sung nguồn cung căn hộ cao cấp chuẩn sống xanh cho khu Tây Sài Gòn."
             },
             {
                 "name": "Masterise Homes",
                 "slug": "masterise-homes",
-                "description": ""
+                "description": "Masterise Homes (trực thuộc tập đoàn Masterise Group, tiền thân là Thảo Điền Investment thành lập năm 2007) là nhà phát triển bất động sản quốc tế tiên phong đưa chuẩn mực Bất động sản hàng hiệu (Branded Residences) và dòng căn hộ hạng sang Masteri \/ Lumière về Việt Nam.\n\nCác dự án của Masterise Homes ghi dấu ấn nhờ vị trí lõi trung tâm hoặc tọa độ kết nối chiến lược, tiêu chuẩn bàn giao kính Low-E tràn viền, sảnh đón chuẩn khách sạn 5 sao cùng sự đồng hành của các đơn vị thiết kế, kiến trúc và quản lý vận hành hàng đầu thế giới.\n\nTại Kênh Bất Động Sản, danh mục của Masterise Homes trải dài từ khu đô thị biểu tượng The Global City (TP. Thủ Đức), các phân khu Masteri Centre Point &amp; Lumière Boulevard tại Vinhomes Grand Park cho tới dự án Hanoi Seasons Garden – Masterise Nguyễn Trãi tại Hà Nội và La Tiên Villa tại Nha Trang."
             },
             {
-                "name": "mik-group",
+                "name": "MIK Group",
                 "slug": "mik-group",
-                "description": ""
+                "description": "MIK Group (Công ty Cổ phần Tập đoàn MIK Group Việt Nam, thành lập năm 2014) là một trong những nhà phát triển bất động sản uy tín hàng đầu với hai mũi nhọn chiến lược: Bất động sản nhà ở đô thị cao cấp tại Hà Nội\/TP.HCM và Tổ hợp nghỉ dưỡng chuẩn 5 sao quốc tế tại Phú Quốc.\n\nỞ phân khúc đô thị, MIK Group ghi dấu ấn đậm nét với dòng sản phẩm Imperia (Imperia Garden, Imperia Sky Garden, Imperia Smart City, Imperia Signature) và tổ hợp căn hộ hạng sang The Matrix One tại Mỹ Đình. Ở lĩnh vực nghỉ dưỡng, tập đoàn hợp tác cùng Accor Hotels, Meliá để vận hành Mövenpick Resort Waverly, Crowne Plaza Starbay và Sol by Meliá tại Phú Quốc.\n\nTrên Kênh BĐS, khách hàng có thể theo dõi thông tin phát triển của các dự án liên kết và hợp tác phát triển có sự tham gia của MIK Group."
             },
             {
                 "name": "Mitsubishi Corporation",
                 "slug": "mitsubishi-corporation",
-                "description": "Tập đoàn đa quốc gia hàng đầu Nhật Bản - Cổ đông lớn nhất nắm giữ 56% dự án Monrei Saigon"
+                "description": "Mitsubishi Corporation là một trong những tập đoàn thương mại và đầu tư đa ngành hàng đầu Nhật Bản, tham gia sâu rộng vào thị trường bất động sản Việt Nam thông qua các liên doanh phát triển đô thị quy mô lớn cùng những chủ đầu tư uy tín trong nước.\n\nTiêu biểu trong danh mục trên Kênh Bất Động Sản là dự án Tổ hợp căn hộ cao cấp phong cách thủy liệu Nhật Bản Monrei Saigon tại Bình Dương, nơi Mitsubishi Corporation đóng vai trò cổ đông chiến lược nắm giữ 56% vốn liên danh cùng Phát Đạt."
             },
             {
                 "name": "Nam Long",
                 "slug": "nam-long",
-                "description": ""
+                "description": "Nam Long Group (HOSE: NLG, thành lập từ năm 1992) là một trong những doanh nghiệp bất động sản có lịch sử phát triển lâu đời, minh bạch và tập trung vào nhu cầu ở thực tại Việt Nam.\n\nVới thế mạnh bắt tay liên doanh lâu năm cùng các tập đoàn Nhật Bản như Hankyu Hanshin Properties và Nishi Nippon Railroad, Nam Long ghi dấu ấn với các đại đô thị tích hợp quy mô lớn như Waterpoint (355 ha), Mizuki Park, Izumi City cùng chuỗi căn hộ – nhà phố EHome, Flora và Valora."
             },
             {
                 "name": "Phát Đạt",
                 "slug": "phat-dat",
-                "description": "Công ty Cổ phần Phát triển Bất động sản Phát Đạt (PDR)"
+                "description": "Công ty Cổ phần Phát triển Bất động sản Phát Đạt (HOSE: PDR, thành lập năm 2004) là một trong những nhà phát triển bất động sản niêm yết hàng đầu phía Nam, sở hữu danh mục quỹ đất chiến lược tại TP.HCM, Bình Dương, Đồng Nai, Bà Rịa – Vũng Tàu và Bình Định.\n\nTại thị trường Bình Dương – cửa ngõ Đông Bắc TP.HCM, Phát Đạt đang ghi dấu ấn mạnh mẽ với hai dự án trọng điểm được cập nhật đầy đủ trên Kênh Bất Động Sản là La Pura Bình Dương (mặt tiền Đại lộ Bình Dương) và tổ hợp thành phố thủy liệu Monrei Saigon (liên danh hợp tác cùng đối tác chiến lược Nhật Bản Mitsubishi Corporation)."
             },
             {
                 "name": "Ramoori Holdings",
                 "slug": "ramoori-holdings",
-                "description": ""
+                "description": "Ramoori Holdings là đơn vị phát triển bất động sản đứng tên kiến tạo tổ hợp căn hộ thương mại dịch vụ Lalalay Residences tọa lạc tại Khu đô thị Bắc An Khánh, giao điểm trục Đại lộ Thăng Long và đường Vành đai 3.5 phía Tây Hà Nội.\n\nVới quy mô khuôn viên 27.793 m², gồm 4 tòa tháp cao 20 tầng nổi, 3 tầng hầm và 2 khối đế thương mại cung cấp 1.492 căn hộ sở hữu lâu dài (từ Studio đến 4 phòng ngủ), dự án được triển khai cùng đội ngũ đối tác tên tuổi gồm tư vấn thiết kế kiến trúc cảnh quan STELLAR và tổng thầu xây dựng Delta Group.\n\nQuý khách hàng có thể tra cứu trực tiếp hồ sơ mặt bằng, vị trí, tiện ích và chính sách bán hàng mới nhất của Lalalay Residences trong danh mục dự án bên dưới."
             },
             {
                 "name": "Sun Group",
                 "slug": "sun-group",
-                "description": ""
+                "description": "Sun Group (thành lập tại Việt Nam năm 2007, với nhánh bất động sản Sun Property) là một trong những tập đoàn kinh tế tư nhân hàng đầu kiến tạo các quần thể du lịch nghỉ dưỡng, vui chơi giải trí (Sun World) và khu đô thị nghệ thuật mang tầm vóc quốc tế.\n\nDấu ấn bất động sản của Sun Group nổi bật với thiết kế độc bản, hệ sinh thái dịch vụ đẳng cấp đồng bộ từ cáp treo, công viên chủ đề đến khách sạn 5 sao và đại đô thị văn hóa tại Đà Nẵng, Phú Quốc, Quảng Ninh, Thanh Hóa và Hà Nam (Sun Urban City)."
             },
             {
                 "name": "Tập đoàn Geleximco",
                 "slug": "geleximco",
-                "description": "Tập đoàn Geleximco (Glexhomes) - Thương hiệu bất động sản hàng đầu với các đại dự án: An Bình City, Geleximco Lê Trọng Tấn, An Bình Plaza..."
+                "description": "Tập đoàn Geleximco (tiền thân là Công ty TNHH Xuất nhập khẩu Tổng hợp Hà Nội, thành lập năm 1993) là một trong những tập đoàn kinh tế tư nhân đa ngành hàng đầu Việt Nam hoạt động trong các lĩnh vực bất động sản (với thương hiệu Glexhomes), sản xuất công nghiệp, tài chính – ngân hàng và hạ tầng.\n\nTrong lĩnh vực bất động sản, Geleximco nổi tiếng với chuỗi khu đô thị và chung cư quy mô lớn tại Hà Nội như Khu đô thị Geleximco Lê Trọng Tấn (135 ha), An Bình City (Phạm Văn Đồng), An Bình Plaza (Mỹ Đình) và tổ hợp căn hộ hiện đại Chung cư An Bình Homeland tại Hà Đông.\n\nNhờ lợi thế quỹ đất sạch có hạ tầng đồng bộ cùng cộng đồng cư dân hình thành đông đúc, các sản phẩm của Geleximco luôn có tính thanh khoản cao cả ở nhu cầu ở thực lẫn đầu tư cho thuê."
             },
             {
                 "name": "Thắng Lợi Group",
                 "slug": "thang-loi-group",
-                "description": "Tập đoàn Thắng Lợi (Thắng Lợi Homes) - Nhà phát triển bất động sản uy tín hàng đầu khu Tây Sài Gòn &amp; Long An"
+                "description": "Thắng Lợi Group (Thắng Lợi Homes, thành lập năm 2010) là nhà phát triển bất động sản hàng đầu tại thị trường khu Tây TP.HCM và tỉnh Long An, tiên phong phát triển các khu đô thị vệ tinh kết nối trực tiếp trục công nghiệp – dân cư.\n\nTại Đức Hòa (Long An), Thắng Lợi Group liên minh cùng tổng thầu Central Construction và thương hiệu nội thất Gỗ An Cường kiến tạo Khu đô thị The Win City Đức Hòa (Bình An Đức Hòa) hướng đến không gian sống văn minh, tiện ích đầy đủ và thanh khoản thực."
+            },
+            {
+                "name": "Vạn Xuân Group",
+                "slug": "van-xuan-group",
+                "description": "Vạn Xuân Group (Công ty Cổ phần Tập đoàn Địa ốc Vạn Xuân, thành lập năm 2005) là thương hiệu phát triển bất động sản uy tín hàng đầu tại khu vực TP. Hồ Chí Minh và Bình Dương.\n\nTừ năm 2019, Vạn Xuân Group khẳng định dấu ấn với chuỗi căn hộ thương hiệu “Happy One” chú trọng không gian xanh, tiện ích trên cao và giải pháp nhà ở thông minh dành cho giới chuyên gia, gia đình trẻ như Happy One Phú Hòa, Happy One Premier, Happy One Central và mới nhất là dự án Happy One Mori tại phường Lái Thiêu, TP. Thuận An, Bình Dương."
             },
             {
                 "name": "Vietradico",
                 "slug": "vietradico",
-                "description": ""
+                "description": "Vietradico (tên đầy đủ: Công ty Cổ phần Phát triển Thương mại Việt Nam, thành lập từ năm 2003) là doanh nghiệp hoạt động lâu năm trong lĩnh vực đầu tư, phát triển và kinh doanh bất động sản nhà ở đô thị kết hợp thương mại – dịch vụ tại khu vực Hà Nội.\n\nDự án tâm điểm do Vietradico làm chủ đầu tư là Tổ hợp Metropoli5 Nam An Khánh (tên pháp lý: Tổ hợp căn hộ, văn phòng, thương mại và dịch vụ hỗn hợp HH2D An Khánh), tọa lạc ngay cửa ngõ Khu đô thị Nam An Khánh sát nút giao Đại lộ Thăng Long – Vành đai 3.5.\n\nVới quy mô 23.872 m² gồm các tòa tháp cao 40 tầng và 3 tầng hầm thông suốt, Metropoli5 hưởng lợi trực tiếp từ mạng lưới quy hoạch 3 tuyến Metro (số 5, 6, 7) và trục đại đô thị phía Tây Thủ đô."
             },
             {
                 "name": "Vimefulland",
                 "slug": "vimefulland",
-                "description": ""
+                "description": "Vimefulland là thương hiệu phát triển bất động sản thuộc Tập đoàn Dược phẩm Vimedimex (Vimedimex Group), chính thức ra mắt thị trường năm 2016 với định hướng kiến tạo dòng sản phẩm nhà ở gắn liền không gian sinh thái và tiêu chuẩn chăm sóc sức khỏe cư dân.\n\nTại thị trường Hà Nội, hệ sinh thái dự án mang thương hiệu Vimefulland hiện diện tại nhiều quỹ đất kết nối thuận tiện như Belleville Hà Nội (Nam Trung Yên), The Emerald (Mỹ Đình), Iris Garden (30 Trần Hữu Dực), The Eden Rose (Thanh Trì), Athena Fulland (Nguyễn Xiển), The Lotus Center (Võ Chí Công) và nổi bật trên hệ thống Kênh Bất Động Sản là dự án Chung cư Jade Square tại khu đô thị Bắc Cổ Nhuế – Chèm, quận Bắc Từ Liêm.\n\nQuý khách hàng quan tâm bảng giá gốc, pháp lý triển khai, mặt bằng căn hộ cũng như giỏ hàng chuyển nhượng – cho thuê thuộc các dự án của Vimefulland có thể theo dõi hồ sơ chi tiết ngay bên dưới hoặc liên hệ trực tiếp chuyên viên Kênh BĐS để nhận tài liệu thẩm định thực tế."
             },
             {
                 "name": "Vinhomes",
                 "slug": "vinhomes",
-                "description": ""
+                "description": "Vinhomes (thuộc Tập đoàn Vingroup, mã chứng khoán HOSE: VHM) là thương hiệu phát triển bất động sản quy mô lớn và có độ phủ hàng đầu tại Việt Nam, tiên phong kiến tạo mô hình đại đô thị thông minh – sinh thái “All-in-One”.\n\nĐiểm khác biệt cốt lõi của Vinhomes nằm ở tốc độ thi công hạ tầng nhanh, quy hoạch bài bản mật độ tiện ích công viên – biển hồ lớn và khả năng kết nối trực tiếp với hệ sinh thái dịch vụ Vingroup gồm Vincom Mega Mall, hệ thống giáo dục Vinschool, bệnh viện đa khoa quốc tế Vinmec và xe buýt điện VinBus.\n\nTrên Kênh Bất Động Sản, hệ thống đang cập nhật đầy đủ hồ sơ từ các đại đô thị (Vinhomes Grand Park, Ocean Park 3, Vinhomes Global Centre, Vinhomes King Park) đến từng phân khu chuyên sâu (The Rainbow, The Origami, The Beverly, The Beverly Solari, Glory Heights, The Opus One) kèm giỏ hàng chuyển nhượng và cho thuê xác thực."
             },
             {
                 "name": "WTO (Vietracimex)",
                 "slug": "wto-vietracimex",
-                "description": "Tổng công ty Cổ phần Thương mại Xây dựng (WTO - tiền thân là Vietracimex)"
+                "description": "Tổng Công ty Cổ phần Thương mại Xây dựng (WTO – tiền thân là Vietracimex, khởi nguồn từ năm 1961 trực thuộc Bộ Giao thông Vận tải và đổi tên thương hiệu quốc tế WTO từ tháng 4\/2019) là tập đoàn đa ngành uy tín với trọng tâm là Bất động sản, Năng lượng sạch và Sản xuất công nghiệp.\n\nTrong lĩnh vực bất động sản, WTO kiến tạo chuỗi dự án mang thương hiệu Hinode theo tiêu chuẩn tinh hoa Nhật Bản như tổ hợp căn hộ hạng sang Hinode City (201 Minh Khai), đại đô thị Hinode Royal Park (Kim Chung – Di Trạch 146 ha) và tổ hợp căn hộ – văn phòng Hinode Solera (Hinode Suite) tại mặt tiền số 28 Phạm Hùng đối diện công viên hồ Cầu Giấy 32 ha."
             }
         ],
         "loai_giao_dich": [
@@ -2918,7 +2933,11 @@
                     "index"
                 ]
             },
-            "terms": []
+            "terms": {
+                "chu_dau_tu": [
+                    "dat-xanh-group"
+                ]
+            }
         },
         {
             "ID": 627,
@@ -3086,7 +3105,11 @@
                 "rank_math_focus_keyword": "Vinhomes Global Centre, Vinhomes Global Centre Hà Nội, Vinhomes 9200ha Ngọc Hồi",
                 "rank_math_seo_score": "96"
             },
-            "terms": []
+            "terms": {
+                "chu_dau_tu": [
+                    "vinhomes"
+                ]
+            }
         },
         {
             "ID": 603,
@@ -3215,7 +3238,11 @@
                 "rank_math_focus_keyword": "Central Park Gamuda City, Chung cư Central Park Gamuda, Gamuda Central Park",
                 "rank_math_seo_score": "95"
             },
-            "terms": []
+            "terms": {
+                "chu_dau_tu": [
+                    "gamuda-land"
+                ]
+            }
         },
         {
             "ID": 525,
@@ -3248,7 +3275,11 @@
                 "_kbds_pros_cons": "+ Tọa lạc sát bờ hồ Phương Lưu 24ha trung tâm Ngô Quyền\n+ Cầu kính trên không tầng 19 độc bản ngắm toàn cảnh thành phố\n+ Đã cất nóc, tiến độ thực tế bảo chứng an tâm bàn giao 2026\n+ Mức giá từ 45 - 55 tr\/m² cạnh tranh vượt bậc",
                 "_kbds_hotline": "0942655111"
             },
-            "terms": []
+            "terms": {
+                "chu_dau_tu": [
+                    "aurora-viet-nam"
+                ]
+            }
         },
         {
             "ID": 526,
@@ -3304,7 +3335,11 @@
                 "rank_math_seo_score": "95",
                 "rank_math_pillar_content": "on"
             },
-            "terms": []
+            "terms": {
+                "chu_dau_tu": [
+                    "van-xuan-group"
+                ]
+            }
         },
         {
             "ID": 524,
@@ -3384,7 +3419,11 @@
                 "rank_math_seo_score": "96",
                 "rank_math_pillar_content": "on"
             },
-            "terms": []
+            "terms": {
+                "chu_dau_tu": [
+                    "phat-dat"
+                ]
+            }
         },
         {
             "ID": 522,

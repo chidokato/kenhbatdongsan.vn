@@ -16,6 +16,7 @@ define( 'KBDS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KBDS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-url-normalizer.php';
+require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-developer-profiles.php';
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-post-types.php';
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-backup-manager.php';
 require_once KBDS_PLUGIN_DIR . 'includes/class-kbds-shortcodes.php';
