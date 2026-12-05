@@ -328,9 +328,20 @@ class KBDS_SEO_Enhancer {
 	}
 
 	/**
-	 * Tối ưu SEO Title cho trang Lưu trữ Chủ đầu tư
+	 * Tối ưu SEO Title cho trang Lưu trữ Chủ đầu tư & Loại giao dịch
 	 */
 	public static function filter_developer_seo_title( $title ) {
+		if ( is_tax( 'loai_giao_dich' ) ) {
+			$term = get_queried_object();
+			$map  = array(
+				'chuyen-nhuong' => 'Bán Căn Hộ Chung Cư & Chuyển Nhượng Giá Tốt 2026 | Kênh BĐS',
+				'cho-thue'      => 'Cho Thuê Căn Hộ Chung Cư & Bất Động Sản Giá Tốt 2026 | Kênh BĐS',
+			);
+			if ( $term && ! empty( $term->slug ) && isset( $map[ $term->slug ] ) ) {
+				return $map[ $term->slug ];
+			}
+			return $title;
+		}
 		if ( ! is_tax( 'chu_dau_tu' ) || ! class_exists( 'KBDS_Developer_Profiles' ) ) {
 			return $title;
 		}
@@ -347,9 +358,20 @@ class KBDS_SEO_Enhancer {
 	}
 
 	/**
-	 * Tối ưu SEO Meta Description cho trang Lưu trữ Chủ đầu tư
+	 * Tối ưu SEO Meta Description cho trang Lưu trữ Chủ đầu tư & Loại giao dịch
 	 */
 	public static function filter_developer_seo_description( $desc ) {
+		if ( is_tax( 'loai_giao_dich' ) ) {
+			$term = get_queried_object();
+			$map  = array(
+				'chuyen-nhuong' => 'Tổng hợp giỏ hàng bán căn hộ chung cư, chuyển nhượng suất ngoại giao, cắt lỗ giá tốt từ các dự án trọng điểm Hà Nội & TP.HCM. Thông tin thật, pháp lý minh bạch.',
+				'cho-thue'      => 'Danh sách căn hộ chung cư, nhà phố, biệt thự cho thuê chính chủ, đồ cơ bản & full nội thất tại Hà Nội, TP.HCM. Cập nhật giá thuê thực tế và hình ảnh thật 100%.',
+			);
+			if ( $term && ! empty( $term->slug ) && isset( $map[ $term->slug ] ) ) {
+				return $map[ $term->slug ];
+			}
+			return $desc;
+		}
 		if ( ! is_tax( 'chu_dau_tu' ) || ! class_exists( 'KBDS_Developer_Profiles' ) ) {
 			return $desc;
 		}
