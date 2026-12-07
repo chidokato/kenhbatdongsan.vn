@@ -12,7 +12,7 @@ description: >-
 - Kiểm tra dự án đã tồn tại trong DB (`post_type = 'du_an'`) hoặc qua REST API `wp-json/wp/v2/du_an` chưa.
 - Dùng `search_web` và ảnh/tài liệu người dùng cung cấp để xác minh chính xác:
   - Tên thương mại & tên pháp lý, **Chủ đầu tư** (trùng hoặc bổ sung vào taxonomy `chu_dau_tu` và `KBDS_Developer_Profiles`).
-  - Địa chỉ (cả địa danh hành chính mới & tên cũ quen tìm kiếm), quy mô (ha, số tòa, số căn), cơ cấu sản phẩm, bảng giá tham khảo, chính sách thanh toán, pháp lý và tiến độ thực tế.
+  - Địa chỉ hành chính mới theo **mô hình 2 cấp (`Phường / Xã / Đặc khu – Tỉnh / Thành phố`)** do Việt Nam đã bỏ cấp Quận/Huyện; chỉ ghi chú ngắn *(khu vực ... trước đây)* nếu cần đối chiếu bản đồ/quy hoạch cũ. Quy mô (ha, số tòa, số căn), cơ cấu sản phẩm, bảng giá tham khảo, chính sách thanh toán, pháp lý và tiến độ thực tế.
   - Tuyệt đối không bịa đặt số liệu chưa kiểm chứng.
 
 ## 2. Quy tắc URL, Phân tầng Từ khóa SEO (Rank Math) & Taxonomy
@@ -26,7 +26,7 @@ description: >-
     Bổ sung thêm `bán căn hộ chung cư [Tên]`, `chuyển nhượng [Tên]` để phân biệt với dự án sơ cấp CĐT.
 - **Gắn đủ 4 Taxonomy bắt buộc**:
   1. `chu_dau_tu` (không để trống; cập nhật hồ sơ CĐT trong `class-kbds-developer-profiles.php` nếu là CĐT mới).
-  2. `khu_vuc_bds` (gắn cả cấp Tỉnh/TP cha lẫn Quận/Huyện con nếu có để lọc được trên cả 2 cấp).
+  2. `khu_vuc_bds` (gắn Tỉnh/Thành phố cha như `ha-noi`, `tp-hcm` + khu vực con / phường tương ứng nếu có trên hệ thống; tuyệt đối không viết địa chỉ chính theo kiểu `Quận/Huyện` cũ).
   3. `loai_hinh_bds` (`can-ho-chung-cu`, `khu-do-thi-biet-thu`, `nha-pho-shophouse`, v.v.).
   4. `trang_thai_du_an` (`dang-mo-ban`, `sap-mo-ban`, `da-ban-giao`).
 - **Meta bắt buộc (`_kbds_*`)**: `_kbds_project_code`, `_kbds_price_from`, `_kbds_price_min_num` (triệu/m² để lọc), `_kbds_address`, `_kbds_total_area`, `_kbds_scale`, `_kbds_legal_status`, `_kbds_handover_time`, `_kbds_bank_support`, `_kbds_review_score`, `_kbds_pros_cons`.

@@ -29,9 +29,10 @@ description: >-
   - Tập trung: **`cho thuê chung cư [Tên]`**, **`cho thuê căn hộ [Tên]`**, **`thuê căn hộ [1PN/2PN/3PN] [Tên]`**, gắn khoảng giá thực tế (triệu/tháng) vào SEO Title & Meta Description.
 - **URL bài viết mới**: Không đóng khung `-2026` vào URL slug (chỉ cập nhật năm trong Title/Description/H1).
 
-## 3. Quy tắc Bắt Buộc Về Khu Vực & Ánh Xạ `_kbds_parent_project_id`
-- **Tích đủ cả Khu vực cha & Khu vực con (`khu_vuc_bds`)**:
-  - Ví dụ dự án tại Hà Đông gắn cả `ha-noi` + `ha-dong`; tại Thanh Xuân gắn cả `ha-noi` + `thanh-xuan` — đảm bảo khi khách hàng lọc ở trang `/khu-vuc/.../` hoặc trong `[kbds_rental_hub]` đều ra đúng toàn bộ quỹ căn.
+## 3. Quy tắc Bắt Buộc Về Khu Vực (Hành Chính 2 Cấp) & Ánh Xạ `_kbds_parent_project_id`
+- **Địa chỉ trong bài viết & Schema**: Viết chuẩn hành chính 2 cấp **Phường/Xã – Tỉnh/Thành phố** (không dùng cấp Quận/Huyện đã bãi bỏ; có thể mở ngoặc ghi ngắn *(khu vực ... trước đây)* nếu khách còn quen tìm từ khóa cũ).
+- **Tích đủ `khu_vuc_bds` cha & khu vực con hiện có trên hệ thống**:
+  - Gắn Tỉnh/Thành phố (`ha-noi`, `tp-hcm`...) và khu vực con tương ứng để bộ lọc `[kbds_rental_hub]` và `/khu-vuc/.../` lọc ra đúng toàn bộ quỹ căn.
 - **Gắn đúng `loai_giao_dich`** (`chuyen-nhuong` hoặc `cho-thue`) và `loai_hinh_bds`.
 - **Ánh xạ ID dự án cha khi sync lên Live (CỰC KỲ QUAN TRỌNG)**:
   - Tuyệt đối **không** copy trực tiếp ID `_kbds_parent_project_id` của Localhost sang Live (vì ID auto-increment giữa 2 DB khác nhau sẽ làm thẻ giỏ hàng hiển thị nhầm tiêu đề bài blog khác).
