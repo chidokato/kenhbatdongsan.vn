@@ -43,6 +43,11 @@ get_header();
 		<?php endif; ?>
 
 		<?php
+		// Khối E-E-A-T, FAQ fallback & Dự án cùng khu vực
+		if ( shortcode_exists( 'kbds_project_eeat_and_related' ) ) {
+			echo do_shortcode( sprintf( '[kbds_project_eeat_and_related project_id="%d" limit="4"]', get_the_ID() ) );
+		}
+
 		// Tự động hiển thị Section Tin Tức Dự Án trên mỗi trang dự án
 		if ( class_exists( 'KBDS_Shortcodes' ) && ! has_shortcode( $raw_content, 'kbds_project_news' ) && false === strpos( $raw_content, 'id="tin-tuc-du-an"' ) ) {
 			echo KBDS_Shortcodes::shortcode_project_news( array(

@@ -3833,6 +3833,194 @@ body.admin-bar {
     }
 }
 
+/*******************************************************************
+ * PROJECT ARCHIVE FILTER BAR & E-E-A-T / FAQ FALLBACK BOXES
+ *******************************************************************/
+.kbds-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--kbds-border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 26px;
+    box-shadow: var(--kbds-shadow-sm);
+}
+.kbds-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1 1 180px;
+    min-width: 160px;
+}
+.kbds-filter-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--kbds-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+.kbds-filter-field select {
+    height: 42px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: var(--kbds-navy);
+    font-size: 14px;
+    font-weight: 600;
+}
+.kbds-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+.kbds-filter-btn {
+    height: 42px;
+    margin: 0;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--kbds-navy);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.kbds-filter-btn:hover {
+    background: var(--kbds-navy-light);
+}
+.kbds-filter-reset {
+    display: inline-flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+    color: var(--kbds-text-muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.kbds-filter-reset:hover {
+    border-color: var(--kbds-navy);
+    color: var(--kbds-navy);
+}
+.kbds-eeat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--kbds-border);
+    border-left: 4px solid var(--kbds-gold);
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: var(--kbds-shadow-sm);
+}
+.kbds-eeat-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0B2C4D 0%, #164675 100%);
+    color: #FDE047;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+.kbds-eeat-body {
+    flex: 1;
+    min-width: 0;
+}
+.kbds-eeat-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: 8px;
+}
+.kbds-eeat-badge {
+    display: inline-block;
+    background: #ECFDF5;
+    color: #065F46;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+.kbds-eeat-updated {
+    font-size: 13px;
+    color: var(--kbds-text-muted);
+}
+.kbds-eeat-title {
+    margin: 0 0 6px !important;
+    font-size: 19px;
+    color: var(--kbds-navy);
+}
+.kbds-eeat-desc {
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    color: var(--kbds-text-main);
+    line-height: 1.65;
+}
+.kbds-eeat-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+.kbds-eeat-links a {
+    color: var(--kbds-navy);
+    text-decoration: none;
+}
+.kbds-eeat-links a:hover {
+    color: var(--kbds-gold-hover);
+}
+.kbds-faq-fallback-grid {
+    display: grid;
+    gap: 14px;
+}
+.kbds-faq-fallback-item {
+    background: #FFFFFF;
+    border: 1px solid var(--kbds-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+}
+.kbds-faq-fallback-item h3 {
+    margin: 0 0 8px !important;
+    font-size: 17px;
+    color: var(--kbds-navy);
+    font-family: 'Be Vietnam Pro', sans-serif !important;
+    font-weight: 700 !important;
+}
+.kbds-faq-fallback-item p {
+    margin: 0;
+    font-size: 14.8px;
+    color: var(--kbds-text-main);
+    line-height: 1.65;
+}
+@media (max-width: 680px) {
+    .kbds-eeat-card {
+        flex-direction: column;
+        padding: 20px 18px;
+    }
+    .kbds-filter-actions {
+        width: 100%;
+    }
+    .kbds-filter-btn {
+        flex: 1;
+    }
+}
+
+
 
 
 

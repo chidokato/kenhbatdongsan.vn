@@ -28,6 +28,7 @@ class KBDS_Homepage_Sections {
 		add_shortcode( 'kbds_sec_tools', array( __CLASS__, 'render_section_tools' ) );
 		add_shortcode( 'kbds_sec_cta_lead', array( __CLASS__, 'render_section_cta_lead' ) );
 		add_shortcode( 'kbds_sec_footer', array( __CLASS__, 'render_section_footer' ) );
+		add_shortcode( 'kbds_project_eeat_and_related', array( __CLASS__, 'render_project_eeat_and_related' ) );
 	}
 
 	/**
@@ -101,15 +102,24 @@ class KBDS_Homepage_Sections {
 	 */
 	public static function render_section_projects( $atts ) {
 		$atts = shortcode_atts( array(
-			'subtitle'   => 'TÂM ĐIỂM ĐẦU TƯ & AN CƯ',
-			'title'      => 'Dự Án Bất Động Sản Nổi Bật',
-			'desc'       => 'Tổng hợp các dự án có pháp lý minh bạch, chủ đầu tư uy tín kèm đánh giá độc lập từ đội ngũ chuyên gia Kênh BĐS.',
-			'khu_vuc'    => '',
-			'chu_dau_tu' => '',
-			'bg'         => 'light',
-			'limit'      => 4,
-			'btn_text'   => 'Xem toàn bộ Dự án →',
+			'subtitle'    => 'TÂM ĐIỂM ĐẦU TƯ & AN CƯ',
+			'title'       => 'Dự Án Bất Động Sản Nổi Bật',
+			'desc'        => 'Tổng hợp các dự án có pháp lý minh bạch, chủ đầu tư uy tín kèm đánh giá độc lập từ đội ngũ chuyên gia Kênh BĐS.',
+			'khu_vuc'     => '',
+			'chu_dau_tu'  => '',
+			'loai_hinh'   => '',
+			'exclude_id'  => 0,
+			'show_filter' => '0',
+			'bg'          => 'light',
+			'limit'       => 4,
+			'btn_text'    => 'Xem toàn bộ Dự án →',
 		), $atts );
+
+		$show_filter = ( '1' === (string) $atts['show_filter'] );
+		$f_st        = $show_filter && isset( $_GET['st'] ) ? sanitize_key( wp_unslash( $_GET['st'] ) ) : '';
+		$f_lh        = $show_filter && isset( $_GET['lh'] ) ? sanitize_key( wp_unslash( $_GET['lh'] ) ) : '';
+		$f_kv        = $show_filter && isset( $_GET['kv'] ) ? sanitize_key( wp_unslash( $_GET['kv'] ) ) : '';
+		$f_gia       = $show_filter && isset( $_GET['gia'] ) ? sanitize_key( wp_unslash( $_GET['gia'] ) ) : '';
 
 		$query_args = array(
 			'post_type'      => 'du_an',
@@ -117,19 +127,26 @@ class KBDS_Homepage_Sections {
 			'post_status'    => 'publish',
 		);
 
+		if ( (int) $atts['exclude_id'] > 0 ) {
+			$query_args['post__not_in'] = array( (int) $atts['exclude_id'] );
+		}
+
 		$more_url  = get_post_type_archive_link( 'du_an' );
 		$tax_query = array();
 
-		if ( ! empty( $atts['khu_vuc'] ) ) {
+		$active_kv = ! empty( $atts['khu_vuc'] ) ? sanitize_text_field( $atts['khu_vuc'] ) : $f_kv;
+		if ( ! empty( $active_kv ) ) {
 			$tax_query[] = array(
 				'taxonomy'         => 'khu_vuc_bds',
 				'field'            => 'slug',
-				'terms'            => sanitize_text_field( $atts['khu_vuc'] ),
+				'terms'            => $active_kv,
 				'include_children' => true,
 			);
-			$term_link = get_term_link( $atts['khu_vuc'], 'khu_vuc_bds' );
-			if ( ! is_wp_error( $term_link ) ) {
-				$more_url = $term_link;
+			if ( ! empty( $atts['khu_vuc'] ) ) {
+				$term_link = get_term_link( $atts['khu_vuc'], 'khu_vuc_bds' );
+				if ( ! is_wp_error( $term_link ) ) {
+					$more_url = $term_link;
+				}
 			}
 		}
 
@@ -143,6 +160,24 @@ class KBDS_Homepage_Sections {
 			$more_url = get_post_type_archive_link( 'du_an' );
 		}
 
+		$active_lh = ! empty( $atts['loai_hinh'] ) ? sanitize_text_field( $atts['loai_hinh'] ) : $f_lh;
+		if ( ! empty( $active_lh ) ) {
+			$tax_query[] = array(
+				'taxonomy'         => 'loai_hinh_bds',
+				'field'            => 'slug',
+				'terms'            => $active_lh,
+				'include_children' => false,
+			);
+		}
+
+		if ( ! empty( $f_st ) ) {
+			$tax_query[] = array(
+				'taxonomy' => 'trang_thai_du_an',
+				'field'    => 'slug',
+				'terms'    => $f_st,
+			);
+		}
+
 		if ( ! empty( $tax_query ) ) {
 			if ( count( $tax_query ) > 1 ) {
 				$tax_query['relation'] = 'AND';
@@ -150,8 +185,39 @@ class KBDS_Homepage_Sections {
 			$query_args['tax_query'] = $tax_query;
 		}
 
+		if ( ! empty( $f_gia ) ) {
+			if ( 'duoi-60' === $f_gia ) {
+				$query_args['meta_query'] = array(
+					array(
+						'key'     => '_kbds_price_min_num',
+						'value'   => 60,
+						'type'    => 'NUMERIC',
+						'compare' => '<=',
+					),
+				);
+			} elseif ( '60-100' === $f_gia ) {
+				$query_args['meta_query'] = array(
+					array(
+						'key'     => '_kbds_price_min_num',
+						'value'   => array( 60, 100 ),
+						'type'    => 'NUMERIC',
+						'compare' => 'BETWEEN',
+					),
+				);
+			} elseif ( 'tren-100' === $f_gia ) {
+				$query_args['meta_query'] = array(
+					array(
+						'key'     => '_kbds_price_min_num',
+						'value'   => 100,
+						'type'    => 'NUMERIC',
+						'compare' => '>=',
+					),
+				);
+			}
+		}
+
 		$limit      = (int) $atts['limit'];
-		$diversify  = ( empty( $atts['chu_dau_tu'] ) && $limit > 0 && $limit <= 6 );
+		$diversify  = ( empty( $atts['chu_dau_tu'] ) && empty( $atts['loai_hinh'] ) && empty( $f_st ) && empty( $f_lh ) && empty( $f_gia ) && $limit > 0 && $limit <= 6 );
 		$query_args['posts_per_page'] = $diversify ? ( $limit * 4 ) : $limit;
 
 		$raw_projects = get_posts( $query_args );
@@ -203,6 +269,63 @@ class KBDS_Homepage_Sections {
 						<?php echo esc_html( $atts['btn_text'] ); ?>
 					</a>
 				</div>
+
+				<?php if ( $show_filter ) : ?>
+					<?php
+					$statuses    = get_terms( array( 'taxonomy' => 'trang_thai_du_an', 'hide_empty' => false ) );
+					$prop_types  = get_terms( array( 'taxonomy' => 'loai_hinh_bds', 'hide_empty' => true ) );
+					$area_terms  = get_terms( array( 'taxonomy' => 'khu_vuc_bds', 'hide_empty' => true ) );
+					$reset_url   = remove_query_arg( array( 'st', 'lh', 'kv', 'gia' ) );
+					?>
+					<form method="get" class="kbds-filter-bar">
+						<div class="kbds-filter-field">
+							<label for="kbds-f-st">Trạng thái</label>
+							<select name="st" id="kbds-f-st">
+								<option value="">Tất cả trạng thái</option>
+								<?php if ( ! is_wp_error( $statuses ) ) : foreach ( $statuses as $st_t ) : ?>
+									<option value="<?php echo esc_attr( $st_t->slug ); ?>" <?php selected( $f_st, $st_t->slug ); ?>><?php echo esc_html( $st_t->name ); ?></option>
+								<?php endforeach; endif; ?>
+							</select>
+						</div>
+						<?php if ( empty( $atts['loai_hinh'] ) ) : ?>
+							<div class="kbds-filter-field">
+								<label for="kbds-f-lh">Loại hình BĐS</label>
+								<select name="lh" id="kbds-f-lh">
+									<option value="">Tất cả loại hình</option>
+									<?php if ( ! is_wp_error( $prop_types ) ) : foreach ( $prop_types as $pt_t ) : ?>
+										<option value="<?php echo esc_attr( $pt_t->slug ); ?>" <?php selected( $f_lh, $pt_t->slug ); ?>><?php echo esc_html( $pt_t->name ); ?></option>
+									<?php endforeach; endif; ?>
+								</select>
+							</div>
+						<?php endif; ?>
+						<?php if ( empty( $atts['khu_vuc'] ) ) : ?>
+							<div class="kbds-filter-field">
+								<label for="kbds-f-kv">Khu vực</label>
+								<select name="kv" id="kbds-f-kv">
+									<option value="">Tất cả khu vực</option>
+									<?php if ( ! is_wp_error( $area_terms ) ) : foreach ( $area_terms as $kv_t ) : ?>
+										<option value="<?php echo esc_attr( $kv_t->slug ); ?>" <?php selected( $f_kv, $kv_t->slug ); ?>><?php echo esc_html( $kv_t->name ); ?></option>
+									<?php endforeach; endif; ?>
+								</select>
+							</div>
+						<?php endif; ?>
+						<div class="kbds-filter-field">
+							<label for="kbds-f-gia">Đơn giá tham khảo</label>
+							<select name="gia" id="kbds-f-gia">
+								<option value="">Mọi mức giá</option>
+								<option value="duoi-60" <?php selected( $f_gia, 'duoi-60' ); ?>>Dưới 60 Triệu/m²</option>
+								<option value="60-100" <?php selected( $f_gia, '60-100' ); ?>>60 – 100 Triệu/m²</option>
+								<option value="tren-100" <?php selected( $f_gia, 'tren-100' ); ?>>Trên 100 Triệu/m²</option>
+							</select>
+						</div>
+						<div class="kbds-filter-actions">
+							<button type="submit" class="kbds-filter-btn">Lọc dự án</button>
+							<?php if ( $f_st || $f_lh || $f_kv || $f_gia ) : ?>
+								<a href="<?php echo esc_url( $reset_url ); ?>" class="kbds-filter-reset">Đặt lại</a>
+							<?php endif; ?>
+						</div>
+					</form>
+				<?php endif; ?>
 
 				<?php if ( empty( $projects ) ) : ?>
 					<div class="kbds-empty-notice" style="background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:24px;color:#475569;">
@@ -912,6 +1035,102 @@ class KBDS_Homepage_Sections {
 			</div>
 		</div>
 		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * KHỐI E-E-A-T, FAQ FALLBACK (KHỚP SCHEMA) & DỰ ÁN CÙNG KHU VỰC CUỐI TRANG DỰ ÁN
+	 */
+	public static function render_project_eeat_and_related( $atts ) {
+		$atts = shortcode_atts( array(
+			'project_id' => get_the_ID(),
+			'limit'      => 4,
+		), $atts );
+
+		$pid = (int) $atts['project_id'];
+		if ( $pid <= 0 || 'du_an' !== get_post_type( $pid ) ) {
+			return '';
+		}
+
+		$post        = get_post( $pid );
+		$raw_content = $post ? (string) $post->post_content : '';
+		$has_faq_dom = ( false !== stripos( $raw_content, 'id="hoi-dap"' )
+			|| false !== stripos( $raw_content, '<details' )
+			|| false !== stripos( $raw_content, 'Câu Hỏi Thường Gặp' ) );
+
+		$kv_terms = wp_get_post_terms( $pid, 'khu_vuc_bds' );
+		$kv_slug  = ( ! is_wp_error( $kv_terms ) && ! empty( $kv_terms ) ) ? $kv_terms[0]->slug : '';
+		$kv_name  = ( ! is_wp_error( $kv_terms ) && ! empty( $kv_terms ) ) ? $kv_terms[0]->name : 'Khu vực lân cận';
+
+		$modified_date = get_the_modified_date( 'd/m/Y', $pid );
+		$faqs          = ( ! $has_faq_dom && class_exists( 'KBDS_SEO_Enhancer' ) )
+			? KBDS_SEO_Enhancer::extract_project_faqs( $pid )
+			: array();
+
+		ob_start();
+		?>
+		<?php if ( ! empty( $faqs ) ) : ?>
+			<section class="kbds-section kbds-sec-light kbds-project-faq-fallback" id="hoi-dap">
+				<div class="kbds-container">
+					<div class="kbds-sec-header">
+						<div>
+							<span class="kbds-sec-tag">GIẢI ĐÁP THÔNG TIN DỰ ÁN</span>
+							<h2 class="kbds-sec-title">Câu Hỏi Thường Gặp Về <?php echo esc_html( get_the_title( $pid ) ); ?></h2>
+						</div>
+					</div>
+					<div class="kbds-faq-fallback-grid">
+						<?php foreach ( $faqs as $f ) : ?>
+							<div class="kbds-faq-fallback-item">
+								<h3><?php echo esc_html( $f['q'] ); ?></h3>
+								<p><?php echo esc_html( $f['a'] ); ?></p>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</section>
+		<?php endif; ?>
+
+		<section class="kbds-section kbds-sec-ivory kbds-eeat-section">
+			<div class="kbds-container">
+				<div class="kbds-eeat-card">
+					<div class="kbds-eeat-avatar" aria-hidden="true">🛡️</div>
+					<div class="kbds-eeat-body">
+						<div class="kbds-eeat-meta-row">
+							<span class="kbds-eeat-badge">✔ Hồ sơ kiểm chứng E-E-A-T</span>
+							<span class="kbds-eeat-updated">Cập nhật lần cuối: <strong><?php echo esc_html( $modified_date ); ?></strong></span>
+						</div>
+						<h3 class="kbds-eeat-title">Ban Nghiên Cứu &amp; Thẩm Định Dự Án – Kênh Bất Động Sản</h3>
+						<p class="kbds-eeat-desc">Nội dung quy hoạch, pháp lý 1/500, mặt bằng và khoảng giá tham khảo trên trang được biên tập bởi đội ngũ chuyên viên <strong>Công ty Cổ phần Bất Động Sản Indochine</strong> (ĐKKD 0317401603). Số liệu thực tế có thể điều chỉnh theo từng đợt mở bán và giỏ hàng chuyển nhượng.</p>
+						<div class="kbds-eeat-links">
+							<a href="<?php echo esc_url( home_url( '/gioi-thieu/' ) ); ?>">Về Ban biên tập &amp; Quy trình thẩm định →</a>
+							<a href="tel:0942655111">Hotline xác thực giỏ hàng: 0942.655.111</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<?php
+		if ( '' !== $kv_slug ) {
+			echo self::render_section_projects( array(
+				'subtitle'   => 'KHÁM PHÁ THÊM DỰ ÁN CÙNG KHU VỰC',
+				'title'      => sprintf( 'Dự Án BĐS Tiêu Biểu Khác Tại %s', $kv_name ),
+				'desc'       => 'So sánh thêm mặt bằng giá, vị trí hạ tầng và tiến độ các dự án cùng khu vực để đưa ra lựa chọn phù hợp nhất.',
+				'khu_vuc'    => $kv_slug,
+				'exclude_id' => $pid,
+				'bg'         => 'light',
+				'limit'      => (int) $atts['limit'],
+				'btn_text'   => sprintf( 'Xem tất cả tại %s →', $kv_name ),
+			) );
+		} else {
+			echo self::render_section_projects( array(
+				'subtitle'   => 'CÁC DỰ ÁN KHÁC TRÊN HỆ THỐNG',
+				'title'      => 'Dự Án Bất Động Sản Nổi Bật Khác',
+				'desc'       => 'Tham khảo thêm hồ sơ pháp lý và bảng giá các dự án trọng điểm khác trên Kênh Bất Động Sản.',
+				'exclude_id' => $pid,
+				'bg'         => 'light',
+				'limit'      => (int) $atts['limit'],
+			) );
+		}
 		return ob_get_clean();
 	}
 }

@@ -14,7 +14,7 @@ $term = get_queried_object();
 	) );
 	$kv_slug = isset( $term->slug ) ? $term->slug : '';
 	echo do_shortcode( sprintf(
-		'[kbds_sec_projects limit="12" khu_vuc="%s" title="Hồ Sơ Dự Án Nổi Bật"]',
+		'[kbds_sec_projects limit="24" show_filter="1" khu_vuc="%s" title="Hồ Sơ Dự Án Nổi Bật"]',
 		esc_attr( $kv_slug )
 	) );
 	echo do_shortcode( sprintf(
