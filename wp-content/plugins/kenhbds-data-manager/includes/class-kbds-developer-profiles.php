@@ -366,6 +366,19 @@ class KBDS_Developer_Profiles {
 				'seo_title'       => 'Chủ Đầu Tư Khang Điền (KDH) – Hồ Sơ Pháp Lý & Dự Án Tại TP.HCM | Kênh BĐS',
 				'seo_description' => 'Tìm hiểu chủ đầu tư Khang Điền (HOSE: KDH): uy tín pháp lý sổ hồng chuẩn chỉnh từ 2001 và các dự án nổi bật The Classia, The Privia, Verosa Park.',
 			),
+			'tong-cong-ty-xay-dung-thanh-hoa' => array(
+				'name'            => 'Tổng công ty Xây dựng Thanh Hóa',
+				'subtitle'        => 'THANH HOA CONSTRUCTION CORPORATION • EST. 1961',
+				'legal_name'      => 'Tổng công ty Xây dựng Thanh Hóa – CTCP (cùng pháp nhân dự án số 9 Phạm Hùng: Công ty CP Cơ điện lạnh Eresson)',
+				'founded'         => '1961 (Cổ phần hóa năm 2006)',
+				'headquarters'    => 'Số 05 Phan Chu Trinh / Lô ĐH2 KĐT Hoàng Long, TP. Thanh Hóa & văn phòng phát triển dự án tại Hà Nội',
+				'focus'           => 'Xây dựng hạ tầng công nghiệp – dân dụng, tổ hợp văn phòng – khách sạn – căn hộ cao cấp tại Hà Nội và Thanh Hóa',
+				'flagship'        => 'Grand Era (Grand Era Residence / Grand Era Building – Số 9 Phạm Hùng, phường Từ Liêm, TP. Hà Nội)',
+				'reputation'      => 'Doanh nghiệp xây lắp – đầu tư phát triển lâu đời thành lập từ năm 1961, mở rộng đầu tư các tổ hợp bất động sản hỗn hợp vị trí mặt tiền huyết mạch tại Hà Nội.',
+				'description'     => "Tổng công ty Xây dựng Thanh Hóa – CTCP có tiền thân là Công ty Kiến trúc địa phương được thành lập từ ngày 04/12/1961 và chuyển đổi sang mô hình công ty cổ phần từ năm 2006, sở hữu bề dày hơn 6 thập kỷ trong lĩnh vực thi công xây lắp và đầu tư công trình dân dụng – công nghiệp.\n\nTại thị trường Thủ đô Hà Nội, doanh nghiệp gắn liền với chiến lược đầu tư phát triển tổ hợp hỗn hợp văn phòng, thương mại dịch vụ, căn hộ khách sạn và nhà ở cao cấp Grand Era tại khu đất vàng số 9 Phạm Hùng, phường Từ Liêm (mặt tiền Vành đai 3), hợp tác thiết kế kiến trúc cùng TTA Partners (TTAS).\n\nTrên cổng thông tin Kênh Bất Động Sản, hồ sơ dự án thuộc Tổng công ty Xây dựng Thanh Hóa được cập nhật đầy đủ về mặt bằng căn hộ điển hình, tiến độ pháp lý chuyển đổi đất – cấp phép và bảng giá dự kiến mới nhất từ giai đoạn sắp mở bán.",
+				'seo_title'       => 'Chủ Đầu Tư Tổng Công Ty Xây Dựng Thanh Hóa – Hồ Sơ & Dự Án Grand Era Số 9 Phạm Hùng | Kênh BĐS',
+				'seo_description' => 'Thông tin chủ đầu tư Tổng công ty Xây dựng Thanh Hóa – CTCP (thành lập 1961): lịch sử phát triển, pháp lý dự án tổ hợp Grand Era số 9 Phạm Hùng, phường Từ Liêm, TP. Hà Nội.',
+			),
 		);
 	}
 

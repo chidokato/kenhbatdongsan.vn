@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_update_php", "label": "update.php", "file_type": "code", "source_file": "wp-admin/update.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/update.php", "table": {"upgrader": "Plugin_Upgrader", "file_upload": "File_Upload_Upgrader"}}}

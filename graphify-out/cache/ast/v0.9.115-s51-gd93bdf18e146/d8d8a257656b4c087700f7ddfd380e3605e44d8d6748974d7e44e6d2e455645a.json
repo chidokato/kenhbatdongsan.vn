@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_load_scripts_php", "label": "load-scripts.php", "file_type": "code", "source_file": "wp-admin/load-scripts.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/load-scripts.php", "table": {"wp_scripts": "WP_Scripts"}}}

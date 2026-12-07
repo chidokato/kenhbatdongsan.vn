@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_mail_php", "label": "wp-mail.php", "file_type": "code", "source_file": "wp-mail.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-mail.php", "table": {"pop3": "POP3", "user": "WP_User"}}}

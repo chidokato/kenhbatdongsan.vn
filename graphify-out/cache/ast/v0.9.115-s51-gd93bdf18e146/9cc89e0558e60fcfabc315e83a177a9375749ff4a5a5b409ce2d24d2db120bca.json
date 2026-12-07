@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_load_styles_php", "label": "load-styles.php", "file_type": "code", "source_file": "wp-admin/load-styles.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/load-styles.php", "table": {"wp_styles": "WP_Styles"}}}

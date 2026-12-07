@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_widgets_form_blocks_php", "label": "widgets-form-blocks.php", "file_type": "code", "source_file": "wp-admin/widgets-form-blocks.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/widgets-form-blocks.php", "table": {"block_editor_context": "WP_Block_Editor_Context"}}}

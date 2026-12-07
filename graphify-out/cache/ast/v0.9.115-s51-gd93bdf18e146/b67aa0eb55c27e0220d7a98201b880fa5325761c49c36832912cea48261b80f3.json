@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_options_general_php", "label": "options-general.php", "file_type": "code", "source_file": "wp-admin/options-general.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/options-general.php", "table": {"now": "DateTime"}}}

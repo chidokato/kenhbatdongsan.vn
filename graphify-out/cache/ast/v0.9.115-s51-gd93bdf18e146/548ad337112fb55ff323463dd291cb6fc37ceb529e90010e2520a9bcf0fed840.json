@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_user_new_php", "label": "user-new.php", "file_type": "code", "source_file": "wp-admin/user-new.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/user-new.php", "table": {"add_user_errors": "WP_Error"}}}

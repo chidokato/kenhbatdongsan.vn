@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_includes_ms_settings_php", "label": "ms-settings.php", "file_type": "code", "source_file": "wp-includes/ms-settings.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-includes/ms-settings.php", "table": {"current_site": "WP_Network", "current_blog": "WP_Site"}}}

@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_wp_admin_customize_php", "label": "customize.php", "file_type": "code", "source_file": "wp-admin/customize.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/wp-admin/customize.php", "table": {"wp_scripts": "WP_Scripts"}}}
