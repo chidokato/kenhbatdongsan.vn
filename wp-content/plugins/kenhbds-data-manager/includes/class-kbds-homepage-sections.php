@@ -1110,27 +1110,46 @@ class KBDS_Homepage_Sections {
 			</div>
 		</section>
 		<?php
+		$related_args = array(
+			'subtitle'   => 'CÁC DỰ ÁN KHÁC TRÊN HỆ THỐNG',
+			'title'      => 'Dự Án Bất Động Sản Nổi Bật Khác',
+			'desc'       => 'Tham khảo thêm hồ sơ pháp lý và bảng giá các dự án trọng điểm khác trên Kênh Bất Động Sản.',
+			'exclude_id' => $pid,
+			'bg'         => 'light',
+			'limit'      => (int) $atts['limit'],
+		);
+
 		if ( '' !== $kv_slug ) {
-			echo self::render_section_projects( array(
-				'subtitle'   => 'KHÁM PHÁ THÊM DỰ ÁN CÙNG KHU VỰC',
-				'title'      => sprintf( 'Dự Án BĐS Tiêu Biểu Khác Tại %s', $kv_name ),
-				'desc'       => 'So sánh thêm mặt bằng giá, vị trí hạ tầng và tiến độ các dự án cùng khu vực để đưa ra lựa chọn phù hợp nhất.',
-				'khu_vuc'    => $kv_slug,
-				'exclude_id' => $pid,
-				'bg'         => 'light',
-				'limit'      => (int) $atts['limit'],
-				'btn_text'   => sprintf( 'Xem tất cả tại %s →', $kv_name ),
+			$has_same_area = get_posts( array(
+				'post_type'      => 'du_an',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'post__not_in'   => array( $pid ),
+				'tax_query'      => array(
+					array(
+						'taxonomy'         => 'khu_vuc_bds',
+						'field'            => 'slug',
+						'terms'            => $kv_slug,
+						'include_children' => true,
+					),
+				),
 			) );
-		} else {
-			echo self::render_section_projects( array(
-				'subtitle'   => 'CÁC DỰ ÁN KHÁC TRÊN HỆ THỐNG',
-				'title'      => 'Dự Án Bất Động Sản Nổi Bật Khác',
-				'desc'       => 'Tham khảo thêm hồ sơ pháp lý và bảng giá các dự án trọng điểm khác trên Kênh Bất Động Sản.',
-				'exclude_id' => $pid,
-				'bg'         => 'light',
-				'limit'      => (int) $atts['limit'],
-			) );
+			if ( ! empty( $has_same_area ) ) {
+				$related_args = array(
+					'subtitle'   => 'KHÁM PHÁ THÊM DỰ ÁN CÙNG KHU VỰC',
+					'title'      => sprintf( 'Dự Án BĐS Tiêu Biểu Khác Tại %s', $kv_name ),
+					'desc'       => 'So sánh thêm mặt bằng giá, vị trí hạ tầng và tiến độ các dự án cùng khu vực để đưa ra lựa chọn phù hợp nhất.',
+					'khu_vuc'    => $kv_slug,
+					'exclude_id' => $pid,
+					'bg'         => 'light',
+					'limit'      => (int) $atts['limit'],
+					'btn_text'   => sprintf( 'Xem tất cả tại %s →', $kv_name ),
+				);
+			}
 		}
+
+		echo self::render_section_projects( $related_args );
 		return ob_get_clean();
 	}
 }
