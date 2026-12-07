@@ -2,7 +2,7 @@
 name: seo-du-an-bds
 description: >-
   Quy trình chuẩn SEO End-to-End để tạo mới hoặc hoàn thiện hồ sơ trang tổng Dự án bất động sản (`du_an`)
-  và cụm bài phân tích vệ tinh trên kenhbatdongsan.vn. Sử dụng khi người dùng yêu cầu viết trang tổng dự án mới,
+  kèm bộ 8 bài post vệ tinh phân tích trên kenhbatdongsan.vn. Sử dụng khi người dùng yêu cầu viết trang tổng dự án mới,
   hoàn thiện hồ sơ dự án BĐS, tạo landing page dự án đang mở bán/thấp tầng/nghỉ dưỡng, hoặc lên bộ bài vệ tinh review & quy hoạch dự án.
 ---
 
@@ -48,9 +48,18 @@ description: >-
 - Đặt tên file chứa từ khóa dự án, điền đủ thẻ `alt`, gắn `_thumbnail_id` WebP, và upload lên Live Media Library (`/wp-json/wp/v2/media`).
 - Dùng URL canonical `https://kenhbatdongsan.vn/...` (không để lọt URL `http://localhost`).
 
-## 5. Bài Vệ Tinh Phân Tích Dự Án (`post`) & Chống Ăn Thịt Từ Khóa
+## 5. Bộ 8 Bài Post Vệ Tinh Phân Tích Dự Án (`post`) & Chống Ăn Thịt Từ Khóa
+- **Số lượng tiêu chuẩn:** Mỗi khi xây dựng hoặc hoàn thiện 1 trang dự án (`du_an`), hoàn thiện đồng bộ thêm **8 bài post vệ tinh** (`post_type = 'post'`) phủ đủ các góc tìm kiếm:
+  1. Vị trí & Kết nối hạ tầng / Quy hoạch quanh dự án (`quy-hoach-ha-tang`).
+  2. Mặt bằng tổng thể & Layout thiết kế sản phẩm (`review-du-an`).
+  3. Bảng giá tham khảo & Chính sách thanh toán / Hỗ trợ lãi suất (`review-du-an` / `thi-truong-tai-chinh`).
+  4. Pháp lý dự án & Tiến độ thi công thực tế (`cam-nang-phap-ly` / `review-du-an`).
+  5. Hệ thống tiện ích nội – ngoại khu & Môi trường sống (`review-du-an`).
+  6. Phân tích tiềm năng đầu tư, tăng giá & bài toán dòng tiền (`thi-truong-tai-chinh`).
+  7. So sánh khách quan với 1–2 dự án lân cận cùng phân khúc (`review-du-an`).
+  8. Đánh giá tổng hợp Ưu – Nhược điểm & Đối tượng khách hàng phù hợp (`review-du-an`).
 - Không đặt slug kiểu `/tong-quan-.../` hoặc gắn `-2026` cố định ở URL bài mới.
-- Phân bổ chuyên mục hợp lý (`review-du-an`, `quy-hoach-ha-tang`, `thi-truong-tai-chinh`, `cam-nang-phap-ly`).
+- Có thể xuất bản trước 3–4 bài và hẹn lịch (`future`) các bài còn lại trong 2–3 ngày để nhịp xuất bản tự nhiên.
 - Mỗi bài viết **bắt buộc có 1–2 internal link** trỏ về `/du-an/<slug>/` của dự án mẹ và gắn `[kbds_quick_lead_card]` / `[kbds_lead_form]`.
 
 ## 6. Đồng bộ & Kiểm Chứng Bắt Buộc Sau Khi Xuất Bản

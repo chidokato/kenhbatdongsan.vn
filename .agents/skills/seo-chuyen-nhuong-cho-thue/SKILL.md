@@ -3,7 +3,7 @@ name: seo-chuyen-nhuong-cho-thue
 description: >-
   Quy trình chuẩn SEO chuyên sâu cho mảng Chuyển nhượng và Cho thuê căn hộ/BĐS trên kenhbatdongsan.vn:
   dựng Hub [kbds_rental_hub], đăng giỏ hàng bat_dong_san, ánh xạ chuẩn _kbds_parent_project_id giữa Local và Live,
-  và triển khai cụm bài vệ tinh kéo traffic chuyển đổi. Sử dụng khi người dùng yêu cầu viết bài/trang chuyển nhượng,
+  và triển khai cụm 5–8 bài post vệ tinh kéo traffic chuyển đổi. Sử dụng khi người dùng yêu cầu viết bài/trang chuyển nhượng,
   cho thuê, quỹ căn, cắt lỗ, ký gửi hoặc lập kế hoạch bài vệ tinh chuyển nhượng/cho thuê cho một dự án hay khu vực.
 ---
 
@@ -18,9 +18,9 @@ description: >-
 2. **Tầng 2 — Giỏ Hàng Chi Tiết (`post_type = 'bat_dong_san'`)**:
    - Tạo mỗi nhóm diện tích/loại căn (1PN, 2PN, 2PN+1, 3PN, căn góc) một tin xác thực với đủ meta:
      `_kbds_listing_code`, `_kbds_listing_price`, `_kbds_price_billion`, `_kbds_area_m2`, `_kbds_bedrooms`, `_kbds_bathrooms`, `_kbds_direction`, `_kbds_listing_legal`, `_kbds_is_verified = '1'`, `_kbds_parent_project_id`.
-3. **Tầng 3 — Cụm 6–10 Bài Viết Vệ Tinh (`post_type = 'post'`)**:
-   - Gắn chuyên mục `chuyen-nhuong-cho-thue` (+ chuyên mục phụ như `cam-nang-phap-ly`, `review-du-an`).
-   - Bao phủ các góc tìm kiếm chuyển đổi cao: *Bảng giá chi tiết 1PN–3PN, Review ở thực & phí dịch vụ, So sánh đồ cơ bản vs full nội thất, So sánh dự án lân cận cùng tầm giá, Mặt bằng & chọn mã căn/trục đẹp, Thủ tục sang tên HĐMB/sổ hồng, Thuê cho chuyên gia/xuất hóa đơn VAT, Checklist nhận nhà & hợp đồng đặt cọc*.
+3. **Tầng 3 — Cụm 5–8 Bài Post Vệ Tinh (`post_type = 'post'`)**:
+   - Mỗi khi xây dựng 1 trang chuyển nhượng (hoặc cho thuê), viết đồng bộ **5–8 bài post vệ tinh** gắn chuyên mục `chuyen-nhuong-cho-thue` (+ chuyên mục phụ như `cam-nang-phap-ly`, `review-du-an`).
+   - Bao phủ các góc tìm kiếm chuyển đổi cao: *Bảng giá chuyển nhượng/thuê chi tiết 1PN–3PN, Review ở thực & phí dịch vụ, So sánh đồ cơ bản vs full nội thất, So sánh dự án lân cận cùng tầm giá, Mặt bằng & chọn mã căn/trục đẹp, Thủ tục sang tên HĐMB/sổ hồng & thuế phí, Thuê cho chuyên gia/xuất VAT, Checklist nhận nhà & hợp đồng đặt cọc*.
 
 ## 2. Quy tắc Từ Khóa SEO Phân Biệt (Không Giẫm Chân Dự Án Sơ Cấp)
 - **Mảng Chuyển nhượng (Hub + Giỏ hàng)**:
@@ -42,7 +42,7 @@ description: >-
   - Link chính đầu tiên & nút CTA trỏ về **trang Hub Chuyển nhượng / Cho thuê** tương ứng.
   - Nếu dự án đã có trang tổng `/du-an/<slug>/`, chèn thêm 1 link ngữ cảnh phụ về `/du-an/<slug>/` để kết nối toàn bộ cụm mà không làm mất lực SEO của Hub. Nếu dự án chưa có `/du-an/.../` riêng, chỉ trỏ về Hub và trang Khu vực.
 - **Ảnh thực tế & WebP**: Nén ảnh người dùng gửi sang `.webp` trong `wp-content/uploads/YYYY/MM/` giữ tỷ lệ gốc sắc nét, điền đủ `alt` mô tả căn hộ/dự án, gắn `_thumbnail_id` WebP cho mọi Hub, Listing và Satellite Post.
-- **Lịch đăng bài vệ tinh**: Nếu xuất bản chuỗi 6–10 bài, hẹn giờ (`future`) rải đều 2–3 ngày (cách nhau vài giờ/bài) thay vì đăng dồn cùng một lúc.
+- **Lịch đăng bài vệ tinh**: Với chuỗi **5–8 bài vệ tinh**, xuất bản trước 2–3 bài cốt lõi và hẹn giờ (`future`) các bài còn lại rải đều 2–3 ngày (cách nhau vài giờ/bài) thay vì đăng dồn toàn bộ trong một thời điểm.
 
 ## 5. Đồng Bộ & Kiểm Chứng Sau Xuất Bản
 1. Đồng bộ Hub (`wp/v2/pages`), Giỏ hàng (`wp/v2/bat_dong_san`), Bài vệ tinh (`wp/v2/posts`), làm mới `kenhbds-content-latest.json` và chạy `php tools/submit-indexnow.php`.
