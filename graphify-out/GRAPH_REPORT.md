@@ -1,47 +1,47 @@
-# Graph Report - kenhbds  (2026-12-07)
+# Graph Report - kenhbds  (2026-12-08)
 
 ## Corpus Check
-- 4801 files · ~5,896,886 words
+- 4801 files · ~5,906,080 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1223 file(s) not represented in the graph (top: .css 940, .woff2 73, .scss 63)
 
 ## Summary
-- 52066 nodes · 121553 edges · 3708 communities (1609 shown, 2099 thin omitted)
+- 52069 nodes · 121556 edges · 3714 communities (1616 shown, 2098 thin omitted)
 - Extraction: 73% EXTRACTED · 27% INFERRED · 0% AMBIGUOUS · INFERRED: 33385 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b50033dc`
+- Built from commit: `aa126862`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - fluent-mail-admin-app.js
 - rank_math
-- wp_json_encode
+- wp_enqueue_script
 - Hooker
 - _deprecated_function
 - Helper
-- esc_html
+- esc_url
 - get_the_ID
-- current_user_can
+- absint
 - esc_html__
-- apply_filters
+- wp_widget_control
 - Ajax
-- wp_remote_retrieve_body
+- is_wp_error
 - inc.plugin-compatibility.php
 - wp_kses_post
 - .strlen
 - .get_default_schema_type
 - .fread
 - t
-- wp-includes/media.php
+- str_contains
 - .date_i18n
-- .do_filter
+- Image_Parser
 - script-loader.php
 - chunk.lottie.js
-- add_filter
-- rest-api.php
+- .get_from_options
+- WP_Ability
 - content.js
 - register_block_type_from_metadata
 - OptionAbstract
@@ -51,8 +51,8 @@
 - setup
 - SEO_Analyzer
 - .get_accessible_post_types
-- Featured_Item_Post_Type
-- Abstract_Ability
+- _deprecated_argument
+- sanitize_text_field
 - PromptBuilder
 - Ft
 - .get_permalink
@@ -67,34 +67,34 @@
 - ut
 - Functions/helpers.php
 - WP_Theme_JSON
-- UriInterface
+- CommonClassesStrategy.php
 - GenerativeAiResult
 - .getParam
 - content-ai.js
-- Subscriber_Interface
+- ExceptionAbstract
 - AbstractEnum
 - gutenberg.js
 - ParagonIE_Sodium_Core_Curve25519
 - kses.php
 - wp-includes/embed.php
-- StreamInterface
+- InvalidArgumentException
 - Settings
 - get_theme_mod
 - RequestInterface
 - D
-- PluginData
-- WP_List_Table
+- PluginInfo
+- GenerativeAiResult
 - Token
 - divi.js
 - n
 - elementor.js
-- InvalidArgumentException
+- ActionScheduler_DBStore
 - Kirki_Field
 - ActionScheduler
 - .chrToInt
 - SimplePie
 - schema-template.js
-- SupportedDirectoriesOption
+- .get_template
 - esprima.js
 - SplFixedArray
 - hf
@@ -103,14 +103,14 @@
 - t
 - wp-tinymce.js
 - AbstractDataTransferObject
-- Debug
-- wp-includes/functions.php
+- includes/upgrade.php
+- WP_Admin_Bar
 - ActionScheduler_Abstract_Schema
 - CMB2_Type_Taxonomy_Base
 - .rendered
 - CHANGELOG.md
-- MediaStatusViewer
-- wp-includes/icons.php
+- RewritesErrorsDetector
+- WP_Icons_Registry
 - .count
 - Sanitize
 - compat.php
@@ -127,33 +127,33 @@
 - ActionScheduler_Store
 - ActionScheduler_Action
 - t
-- WP_REST_Widgets_Controller
+- wp-includes/widgets.php
 - espree.min.js
 - 5237
 - Kirki_Control_Base
 - AIOSEO
-- Application
+- Yoast_Blocks
 - Fn
 - js/ai-visibility.js
 - PHPMailer
 - $
 - SimpleEmailService
-- MiniCart
+- .remove_action
 - trailingslashit
 - ParagonIE_Sodium_Core32_Curve25519
 - settings.js
-- Request
+- Console
 - vendors.js
 - Request
 - ftp_base
 - Walker
 - underscore.min.js
-- includes/misc.php
-- wp-includes/template.php
+- wp_json_encode
+- wp_get_post_terms
 - inlite/theme.js
 - wpdb
-- AIOSEO
-- .get_meta
+- WP_REST_Controller
+- wp_clear_scheduled_hook
 - Http
 - WP_Customize_Media_Control
 - NoticeInterface
@@ -162,7 +162,7 @@
 - modern/theme.js
 - Yn
 - t
-- .hChaCha20
+- ParagonIE_Sodium_Core_SecretStream_State
 - DB
 - Classic_Editor
 - Response
@@ -189,31 +189,31 @@
 - i
 - WP_Scripts
 - TagFilterNode
-- .strlen
+- getid3_id3v2
 - CMB2
 - CMB2_Types
 - run
 - PageIntegrator
-- WP_Links_List_Table
+- get_bookmark
 - SMTP
 - CMB2_REST
 - y_
 - WPMedia_ConsumerStrategies_CurlConsumer
-- Translations
+- PO
 - mn
 - get_template_part
 - CoreTrait
-- WP_Rewrite
+- wp_register_script
 - tinymce.min.js
 - C
 - mediaelement-and-player.js
 - ParagonIE_Sodium_Core_AES_Block
 - moxie.js
 - WP_Widget
-- WXR_Parser_Regex
+- block-patterns.php
 - n
-- ezTOC_Option
-- WP_Recovery_Mode_Cookie_Service
+- Exception
+- Your_Site
 - Enclosure
 - Status
 - paste/plugin.js
@@ -230,10 +230,10 @@
 - WP_Filesystem_FTPext
 - H
 - text
-- MethodInterface
+- PluginData
 - Xt
 - helper-functions.php
-- includes/plugin.php
+- kenhbds-data-manager.php
 - WP_Seo
 - preformatted/block.json
 - WP_HTML_Open_Elements
@@ -249,21 +249,21 @@
 - post-author-biography/block.json
 - term-count/block.json
 - Reports.js
-- Application
-- AbstractApiBasedModel
+- Converter
+- er
 - letterSpacing
 - comment-content/block.json
 - moxie.min.js
 - wp_strip_all_tags
-- WP_Site_Health
+- WP_Debug_Data
 - Handler
 - analyzer.js
 - admin/js/blocks.js
-- Envato_Theme_Setup_Wizard
+- WP_Interactivity_API
 - r
 - nt
 - CMB2_Hookup
-- Admin_Helper
+- .action
 - mcp-oauth/composer.json
 - flatsome.js
 - select2.full.js
@@ -291,12 +291,12 @@
 - mediaelement.js
 - WooCommerce
 - tCe
-- Session
+- InvalidArgument
 - x
 - Snoopy
 - redirections.js
 - role-manager.js
-- PO
+- addPropertyDecorator
 - set_theme_mod
 - comment-template/block.json
 - post-comments-count/block.json
@@ -304,7 +304,8 @@
 - Parser
 - Services_JSON
 - WordPress
-- get_post_thumbnail_id
+- AbstractApiBasedModelMetadataDirectory
+- TagFilterNodes
 - Advanced_Editor_Tools
 - m
 - r
@@ -336,26 +337,25 @@
 - Kirki
 - el
 - wp-mixpanel/composer.json
-- SEOPress
 - button
 - WP_Error
-- ParagonIE_Sodium_Core_AEGIS_State128L
+- cache.php
 - calendar/block.json
 - home-link/block.json
 - navigation-overlay-close/block.json
-- get_the_author_meta
+- Walker_Nav_Menu
 - ActionScheduler_wpPostStore
 - webfontloader.js
 - comments-pagination-numbers/block.json
 - query-pagination-numbers/block.json
 - tab-panel/block.json
-- functions.facebook.php
+- Flatsome_Base_Registration
 - generalSettings.js
 - wizard.js
 - CMB2_Field_Display
 - grapes.json
 - IXR_Server
-- wp_json_encode
+- wp_update_nav_menu_item
 - JSXParser
 - .var_export
 - render_block_core_search
@@ -380,12 +380,12 @@
 - modern/theme.min.js
 - ux_builder_is_active
 - WP_REST_Sidebars_Controller
-- .is_enabled
+- Tracking
 - Links.js
 - editor-expand.js
 - ActionScheduler_QueueRunner
 - SimpleEmailServiceMessage
-- Plugin_Importer
+- wp-includes/plugin.php
 - connectors.php
 - attributes
 - page-list-item/block.json
@@ -406,11 +406,11 @@
 - r
 - Collection
 - ClassLoader
-- .run
+- ActionScheduler_Abstract_QueueRunner
 - admin.min.js
 - ContentProcessor
 - Error_Log
-- Exception
+- Api
 - select2.js
 - text
 - query-no-results/block.json
@@ -418,7 +418,7 @@
 - autosaveLocal
 - jquery.min.js
 - jquery.imgareaselect.js
-- Bootstrap
+- .get_posts
 - IRI
 - ref_wordpress_element
 - Flatsome_Cache
@@ -428,7 +428,7 @@
 - Hv
 - Module
 - content-ai-media.js
-- FormOption
+- WP_Roles
 - selectWoo.js
 - Option
 - fontStyle
@@ -442,14 +442,15 @@
 - link
 - TGM_Plugin_Activation
 - WP_Filesystem_Direct
-- actions/actions.php
+- register_setting
 - t
 - o
+- .handle_request
 - Kirki_Fonts
-- get_option
+- wp_get_theme
 - supports
 - social-link/block.json
-- is_customize_preview
+- Kirki_Modules_Webfonts_Embed
 - 6666
 - colorpicker.js
 - colorpicker.min.js
@@ -457,21 +458,21 @@
 - .validate_bearer_token
 - twentytwentyfive/functions.php
 - CimdResolver
-- Admin
+- Notification_Center
 - ClassLoader
 - Kirki_Output
 - 03-annotation.json
 - link
 - fontSize
-- CronExpression
+- Controller
 - more/block.json
 - ParagonIE_Sodium_Core32_Int32
 - plupload.js
 - WP_Translation_Controller
 - package.json
-- _deprecated_constructor
+- ._debug
 - vg
-- ux_builder_editor_data
+- .do_action
 - ClassLoader
 - r
 - addPropertyDecorator
@@ -500,7 +501,7 @@
 - ref_wordpress_components
 - Fn
 - WP_Locale
-- WP_PHPMailer
+- WP_Date_Query
 - Tracking
 - faq/assets/js/index.js
 - _setPrototypeOf
@@ -509,7 +510,7 @@
 - MultipleSelection
 - SelectAdapter
 - Utils
-- Fix_Runner
+- WP_Meta_Query
 - Kirki_Color
 - WP_Block_Parser
 - text
@@ -523,8 +524,8 @@
 - Date
 - Parser
 - js/customize-controls.js
-- .post
-- ariColor
+- Stats
+- export_wp
 - n
 - Query_Builder
 - r
@@ -542,16 +543,16 @@
 - apply_filters_deprecated
 - htmlhint.js
 - O
-- MO
+- ActionScheduler_ListTable
 - SwitchEditors
 - Bootstrap.php
 - options
 - n
 - e
-- getid3_matroska
-- OptionInterface
+- WPMedia_Mixpanel
+- MethodFactory
 - N
-- breakpoints.php
+- function-global.php
 - Kirki_Field_Select
 - elements
 - WP_Speculation_Rules
@@ -560,12 +561,12 @@
 - Requests
 - v
 - eo
-- FormTemplate
+- WP_Recovery_Mode
 - google-api-client/composer.json
 - T
 - titleSettings.js
 - Where
-- ristretto255.php
+- schema.php
 - ActivateTrialModal.js
 - wp-background-processing/composer.json
 - table/plugin.js
@@ -574,8 +575,8 @@
 - .trigger
 - .trigger
 - MultipleSelection
-- Product_WooCommerce
-- Handler
+- Date
+- ExcludedDirectoriesOption
 - text
 - colors/01-evening.json
 - fontWeight
@@ -597,12 +598,12 @@
 - WP_Async_Request
 - purify.js
 - WP_Importer
-- UnknownFormOptionKeyException
+- wp-includes/ms-deprecated.php
 - assets/js/admin-bar.js
 - Gr
 - src/block.json
 - phpuseragentparser/composer.json
-- FormValue
+- WP_Block_Bindings_Registry
 - v
 - SelectAdapter
 - .apply
@@ -633,7 +634,7 @@
 - Utils
 - .trigger
 - Utils
-- WP_AI_Client_Prompt_Builder
+- WP_Sitemaps_Taxonomies
 - blocks
 - fontWeight
 - fontWeight
@@ -649,7 +650,7 @@
 - admin/js/common.js
 - y
 - require-dev
-- .get_value
+- Kirki_Field_Typography
 - v
 - initiateExpression
 - .apply
@@ -665,7 +666,7 @@
 - supports
 - ElementOptions
 - Elements
-- Analytics_Common
+- .render_rental_hub
 - text
 - blocks
 - settings
@@ -700,21 +701,21 @@
 - attributes
 - attributes
 - query
-- BaseHandler
+- .postSend
 - 7216
 - patchEditor
 - ce
 - st
 - Kirki_Field_Radio
-- .postSend
+- WPMedia_Producers_MixpanelBaseProducer
 - ar
-- User_Screen
+- .get_values
 - o
 - TranscriptViewer.js
 - di
 - fj
-- PassthruLoader
-- AssetsPrinterService
+- Admin
+- WPMedia_Producers_MixpanelEvents
 - InstalledVersions
 - _unsupportedIterableToArray
 - select2.full.min.js
@@ -744,19 +745,19 @@
 - AddBrandModal.js
 - ezTOCInit
 - LoaderIntegrator
-- WP_Privacy_Requests_Table
+- Flatsome_WUpdates_Registration
 - purify.min.js
-- src/Application.php
+- WP_Tax_Query
 - Flatsome_Envato_Admin
-- WC_Product_Data_Fields
-- _typeof
+- RawTextResponse
+- .display_default_error_template
 - Api
 - InstalledVersions
 - .init
 - .Analyze
 - infinite-scroll.pkgd.min.js
 - selectWoo.min.js
-- class-brands-controller.php
+- Brands_Controller
 - Options
 - ArrayToString
 - core/button
@@ -779,16 +780,16 @@
 - customize-controls.min.js
 - WP_Locale_Switcher
 - table/plugin.min.js
-- FormOptions
+- FormTemplate
 - V
 - dn
 - jquery.maskedinput-1.4.1.js
-- MySQL
+- Memcached
 - envato-setup.js
 - a
 - Kirki_Field_Checkbox
 - WP_Internal_Pointers
-- WP_Block
+- .get_instance
 - elements
 - blocks
 - fontFamily
@@ -817,7 +818,7 @@
 - Exception
 - clipboard.min.js
 - heartbeat.min.js
-- WP_Posts_List_Table
+- Flatsome_Instagram
 - settings
 - OAuth
 - common.min.js
@@ -832,7 +833,7 @@
 - Translate
 - t
 - ActionScheduler_DateTime
-- Handler
+- .send_request
 - .is_singular
 - GTag
 - _classCheckPrivateStaticAccess
@@ -882,10 +883,10 @@
 - Image
 - WP_Metadata_Lazyloader
 - core/button
-- .getInitializer
+- FL_LazyLoad_Images
 - McpObservabilityHandler.php
 - .getLoader
-- WP_Customize_Code_Editor_Control
+- cache-compat.php
 - privacy-tools.js
 - user-profile.js
 - t
@@ -893,7 +894,7 @@
 - hu
 - Gi
 - importExport.js
-- WP_Widget_Factory
+- WP_Paused_Extensions_Storage
 - RequestData
 - isotope.pkgd.min.js
 - wp_render_layout_support_flag
@@ -969,11 +970,11 @@
 - sack
 - keys
 - Registry
-- Manager
+- wp_remote_post
 - border
 - WP_Customize_Control
 - dt
-- .handle_admin_actions
+- File
 - ux_builder
 - r
 - w
@@ -1076,10 +1077,10 @@
 - wpeditimage/plugin.js
 - MCTabs
 - wp-emoji-loader.js
-- CronExpression_DayOfMonthField
+- Memcache
 - Caption
 - Kirki_L10n
-- post-formats.php
+- WP_REST_Search_Handler
 - editor.min.js
 - UserAgent
 - lu
@@ -1088,14 +1089,14 @@
 - b
 - bi
 - EventHandler
-- .getInitializer
+- WP_Sitemaps
 - woocommerce/assets/js/woocommerce.js
-- .postSend
+- Handler
 - searchreplace/plugin.js
-- View
+- .get_option
 - WP_Textdomain_Registry
 - w
-- Frontend
+- structure-admin.php
 - _typeof
 - _getDecoratorsApi
 - n
@@ -1194,7 +1195,7 @@
 - effect.js
 - wp-emoji-release.min.js
 - Category
-- WP_Sitemaps_Provider
+- WP_Sitemaps_Registry
 - site-health.js
 - ux
 - WP_User_Search
@@ -1204,7 +1205,7 @@
 - eh
 - Select
 - or
-- get_user_option
+- ezTOC_Widget
 - et
 - f
 - G
@@ -1273,7 +1274,7 @@
 - __experimentalBorder
 - spacing
 - supports
-- 5218
+- ezTOC_WidgetSticky
 - CronExpression_FieldInterface
 - IXR_Date
 - 5618
@@ -1289,7 +1290,7 @@
 - Image
 - privacy-tools.min.js
 - user-profile.min.js
-- Get_SEO_Scores
+- render_block_core_social_link
 - QueryObject
 - DomUniverse
 - an
@@ -1298,8 +1299,8 @@
 - ga
 - scripts
 - Clauses
-- Status
-- .remove_action
+- Requests
+- WP_Font_Utils
 - toc/assets/js/index.js
 - versionControl.js
 - j
@@ -1312,7 +1313,7 @@
 - seedRandom
 - seedRandom
 - flatsome-swatches-frontend.js
-- Get_Post_Links
+- rewrite.php
 - WP_Block_Templates_Registry
 - flatsome-instant-page.js
 - WP_Theme
@@ -1352,14 +1353,14 @@
 - supports
 - supports
 - supports
-- wp-includes/widgets.php
-- Redis
+- Flatsome_UX_Blocks_Widget
+- robots-template.php
 - xc
 - o
 - compile
 - isObject
 - Rating
-- CronExpression_YearField
+- WP_Sitemaps_Provider
 - ContextualBindingBuilder
 - backbone.min.js
 - site-health.min.js
@@ -1369,7 +1370,7 @@
 - ez-toc-sticky.js
 - ez-toc-sticky.min.js
 - init
-- DB
+- CMB2_Rest_Read_Permissions_Notice
 - so
 - Kirki_CSS_To_File
 - ma
@@ -1379,21 +1380,21 @@
 - acf.js
 - Bb
 - databaseTools.js
-- wp_load_translations_early
-- Plural_Forms
+- BaseAdapter
+- custom-css.php
 - .Analyze
 - st
 - .constructor
 - smof-min.js
 - smof.js
-- CallableNameFilter
+- class-wp-theme-json.php
 - BaseAdapter
 - Um
 - ca
 - modules.yml
-- OnChangeHandler
+- ParagonIE_Sodium_Core_SipHash
 - E
-- wp-includes/taxonomy.php
+- current_user_can
 - button
 - color
 - settings
@@ -1463,7 +1464,7 @@
 - __experimentalDefaultControls
 - content
 - background
-- Get_AI_Visibility_Overview
+- WP_Widget_Archives
 - 202
 - 3684
 - 8460
@@ -1480,11 +1481,11 @@
 - get
 - n
 - Text_Diff_Engine_native
-- register_activation_hook
+- WP_Widget_Block
 - code-editor.js
 - theme-plugin-editor.min.js
-- .do_action
-- formatting.php
+- WP_Background_Process
+- .count
 - rt
 - V
 - pi
@@ -1509,7 +1510,7 @@
 - Et
 - H
 - manifest.json
-- .post_value
+- WP_Widget_Categories
 - f
 - startDragMode
 - KBDS_Remote_Sync
@@ -1604,13 +1605,13 @@
 - It
 - wpEmoji
 - vo
-- Get_AI_Visibility_Brand_Queries
-- Json_Manager
-- esc_url
+- Kirki_Control_Dimensions
+- WP_Sitemaps_Stylesheet
+- load_plugin_textdomain
 - spacingScale
 - customize-nav-menus.min.js
 - customize-widgets.js
-- TGMPA_Utils
+- ExceptionHandler
 - nr
 - zt
 - oo
@@ -1620,9 +1621,9 @@
 - allow-plugins
 - Escape
 - OrderBy
-- .__construct
+- rank_math_1_0_84_check_collations
 - systemStatus.js
-- WP_Customize_Partial
+- rank_math_remove_data
 - searchreplace/plugin.min.js
 - E
 - It
@@ -1632,7 +1633,7 @@
 - HSVtoRGB
 - jo
 - e
-- WP_Customize_Nav_Menus_Panel
+- Kirki_Modules_Selective_Refresh
 - flatsome-variation-images-admin.js
 - BaseAdapter
 - advanced/assets/js/index.js
@@ -1939,46 +1940,48 @@
 - we
 - s
 - updateValues
-- Get_AI_Visibility_Brand_Insights
-- Get_404_Logs
-- Fix_Site_SEO
-- AIOSEO_TOC_Converter
-- action-scheduler/deprecated/functions.php
-- BaseAdapter
+- Flatsome_Envato
+- categories.php
+- 4089
+- AIOSEO_Blocks
+- SimplePie_Autoloader
+- get_sitemap_url
 - ActionScheduler_ListTable
-- HSVtoRGB
-- render_block_core_archives
-- block_core_page_list_render_nested_page_list
+- WP_Sitemaps_Posts
+- class-custom-image-header.php
+- WPMedia_Base_MixpanelBase
 - WP_Customize_Widgets
 - IXR_Message
 - WP_MatchesMapRegex
 - interfaceUpdate
-- $e
+- I
 - vn
 - Gzdecode
-- Transaction
-- Get_Post_SEO_Meta
-- .strtoupper
+- HidePlaceholder
+- blocks/tabs.php
+- WP_Query
 - cn
 - de
-- Kirki_Setting_Site_Option
+- get_category_children
 - flatsome_option
-- Kirki_Setting_User_Meta
-- post-type-ux-blocks.php
+- 115
 - WP_Customize_Image_Control
 - unscale
 - Kirki_Field_Image
 - flatsome_add_fallbacks
 - wp_simplepie_autoload
-- verify_file_signature
+- ParagonIE_Sodium_Core32_Int64
 - _g
 - Ao
-- block_core_home_link_build_li_wrapper_attributes
+- 3874
 - getFixed
 - px
-- HidePlaceholder
+- ParagonIE_Sodium_Core_Curve25519_H
 - hW
-- .log
+- __await
+- Data
+- Swatches_Admin_Product
+- WP_HTML_Attribute_Token
 - Ee
 - nn
 - tn
@@ -1996,141 +1999,137 @@
 10. `Helper` - 318 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `3.0.5` --references--> `wp_add_inline_style()`  [INFERRED]
-  wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/functions.wp-styles.php
 - `3.0.20` --references--> `set_url_scheme()`  [INFERRED]
   wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/link-template.php
+- `3.0.5` --references--> `wp_add_inline_style()`  [INFERRED]
+  wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/functions.wp-styles.php
 - `3.0.21` --references--> `WP_Customize_Code_Editor_Control`  [INFERRED]
   wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/customize/class-wp-customize-code-editor-control.php
-- `3.0.12` --references--> `is_customize_preview()`  [INFERRED]
-  wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/theme.php
 - `3.0.10` --references--> `wp_json_encode()`  [INFERRED]
   wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/functions.php
+- `3.0.12` --references--> `is_customize_preview()`  [INFERRED]
+  wp-content/themes/flatsome/inc/admin/kirki/CHANGELOG.md → wp-includes/theme.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (3708 total, 2099 thin omitted)
+## Communities (3714 total, 2098 thin omitted)
 
 ### Community 0 - "fluent-mail-admin-app.js"
 Cohesion: 0.00
 Nodes (295): _3e(), _5(), _7(), _9(), A2(), A8(), aAe(), Ad() (+287 more)
 
 ### Community 1 - "rank_math"
-Cohesion: 0.02
-Nodes (28): Divi_Admin, Divi, Admin_Bar_Menu, Admin_Header, Post_Filters, Metabox, Post_Screen, Screen (+20 more)
+Cohesion: 0.04
+Nodes (10): Divi_Admin, Divi, Post_Screen, ACF, {closure#1}(), {closure#2}(), rank_math(), wp_set_script_translations() (+2 more)
 
-### Community 2 - "wp_json_encode"
-Cohesion: 0.02
-Nodes (92): wp_ajax_menu_get_metabox(), wp_ajax_rest_nonce(), options_general_add_js(), options_reading_blog_charset(), compression_test(), _wp_block_editor_posts_page_notice(), ezTOC_Admin, eztoc_add_deactivation_feedback_modal() (+84 more)
+### Community 2 - "wp_enqueue_script"
+Cohesion: 0.03
+Nodes (22): Plugin_Upgrader_Skin, eztoc_add_deactivation_feedback_modal(), eztoc_enqueue_bfcm_assets(), eztoc_enqueue_makebetter_email_js(), eztoc_is_plugins_page(), CMB2_JS, Gutenberg, Kirki_Modules_CSS_Vars (+14 more)
 
 ### Community 3 - "Hooker"
 Cohesion: 0.01
-Nodes (51): Elementor, Loco_I18n_Inline, CMB2_Fields, Lock_Modified_Date, Page, Auto_Updater, Compatibility, Defaults (+43 more)
+Nodes (45): Subscriber, Subscriber, Abilities, Subscriber, Subscriber_Interface, Subscriber, Subscriber, Subscriber (+37 more)
 
 ### Community 4 - "_deprecated_function"
 Cohesion: 0.02
-Nodes (204): flatsome_instagram_scrape_html(), the_author_meta(), addslashes_gpc(), _admin_bar_bump_cb(), attribute_escape(), block_core_file_ensure_interactivity_dependency(), block_core_image_ensure_interactivity_dependency(), block_core_navigation_submenu_build_css_colors() (+196 more)
+Nodes (230): display_theme(), get_the_author_meta(), the_author_meta(), _flatten_blocks(), wp_list_bookmarks(), add_custom_background(), add_custom_image_header(), addslashes_gpc() (+222 more)
 
 ### Community 5 - "Helper"
 Cohesion: 0.01
-Nodes (43): VioconException, {closure#1}(), Assets, Database, Search_Console, Helper, KB, Post (+35 more)
+Nodes (45): {closure#1}(), Options, Page, Register_Options_Page, Database, Search_Console, {closure#1}(), Helper (+37 more)
 
-### Community 6 - "esc_html"
-Cohesion: 0.02
-Nodes (149): export_date_options(), Walker_Nav_Menu_Checklist, _wp_credits_add_profile_link(), _wp_credits_build_object_link(), wp_credits_section_list(), wp_credits_section_title(), wp_dashboard_browser_nag(), _wp_dashboard_control_callback() (+141 more)
+### Community 6 - "esc_url"
+Cohesion: 0.01
+Nodes (387): lala_img(), create_project_banner(), get_cta_box(), lala_figure(), _wp_ajax_add_hierarchical_term(), wp_ajax_query_themes(), get_default_link_to_edit(), wp_get_link_cats() (+379 more)
 
 ### Community 7 - "get_the_ID"
 Cohesion: 0.02
-Nodes (62): ezTOC, ezTOC_Post, br2(), br2nl(), eztoc_get_figure_insert_position(), insertElementByImgTag(), insertElementByPTag(), mb_find_replace() (+54 more)
+Nodes (62): {closure#1}(), ezTOC, eztoc_activate(), Debug, ezTOC_Option, ezTOC_Post, br2(), br2nl() (+54 more)
 
-### Community 8 - "current_user_can"
-Cohesion: 0.01
-Nodes (176): wp_ajax_activate_plugin(), wp_ajax_add_link_category(), wp_ajax_add_meta(), wp_ajax_add_user(), wp_ajax_ajax_tag_search(), wp_ajax_autocomplete_user(), wp_ajax_dashboard_widgets(), wp_ajax_date_format() (+168 more)
+### Community 8 - "absint"
+Cohesion: 0.02
+Nodes (170): wp_ajax_activate_plugin(), wp_ajax_add_link_category(), wp_ajax_add_menu_item(), wp_ajax_add_meta(), wp_ajax_add_tag(), wp_ajax_add_user(), wp_ajax_ajax_tag_search(), wp_ajax_autocomplete_user() (+162 more)
 
 ### Community 9 - "esc_html__"
 Cohesion: 0.02
-Nodes (28): wp_add_dashboard_widget(), {closure#7}(), Dashboard_Widget, Option_Center, Register_Options_Page, Choices, Manager, Table (+20 more)
+Nodes (32): eztoc_settings_sticky_func_nonpro(), {closure#2}(), Get_Sitemap_Status, Admin_Bar_Menu, Admin_Menu, Dashboard_Widget, List_Table, Choices (+24 more)
 
-### Community 10 - "apply_filters"
-Cohesion: 0.02
-Nodes (95): wp_ajax_query_themes(), wp_link_manager_disabled_message(), Plugin_Upgrader_Skin, WP_Media_List_Table, WP_MS_Users_List_Table, WP_Plugins_List_Table, WP_Theme_Install_List_Table, wp_dashboard_php_nag() (+87 more)
+### Community 10 - "wp_widget_control"
+Cohesion: 0.16
+Nodes (8): next_widget_id_number(), wp_list_widget_controls(), wp_list_widget_controls_dynamic_sidebar(), wp_list_widgets(), wp_widget_control(), WP_Widget_Form_Customize_Control, wp_sidebar_description(), wp_widget_description()
 
 ### Community 11 - "Ajax"
-Cohesion: 0.04
-Nodes (11): Ask_Review, Import_Export, Pro_Notice, Setup_Wizard, Detector, Import, Common, Admin (+3 more)
+Cohesion: 0.03
+Nodes (15): Admin_Init, Ask_Review, CMB2_Fields, Import_Export, Pro_Notice, Setup_Wizard, Detector, Metabox (+7 more)
 
-### Community 12 - "wp_remote_retrieve_body"
-Cohesion: 0.02
-Nodes (128): wp_ajax_get_community_events(), Automatic_Upgrader_Skin, Language_Pack_Upgrader, WP_Automatic_Updater, WP_Community_Events, WP_Debug_Data, WP_Site_Health_Auto_Updates, wp_credits() (+120 more)
+### Community 12 - "is_wp_error"
+Cohesion: 0.01
+Nodes (180): Automatic_Upgrader_Skin, Core_Upgrader, Language_Pack_Upgrader, Language_Pack_Upgrader_Skin, Plugin_Upgrader, Theme_Upgrader, WP_Community_Events, WP_Site_Health_Auto_Updates (+172 more)
 
 ### Community 13 - "inc.plugin-compatibility.php"
 Cohesion: 0.03
-Nodes (45): {closure#18}(), {closure#19}(), {closure#22}(), {closure#23}(), eztoc_adinserter_block_has_toc_shortcode(), ezTOC_Elementor, eztoc_flbuilder_layout_data(), ezTOC_gdlr_core() (+37 more)
+Nodes (50): {closure#19}(), {closure#22}(), {closure#23}(), eztoc_adinserter_block_has_toc_shortcode(), ezTOC_Elementor, eztoc_flbuilder_layout_data(), ezTOC_gdlr_core(), eztoc_gdlr_core_fetch_content() (+42 more)
 
 ### Community 14 - "wp_kses_post"
 Cohesion: 0.02
-Nodes (139): get_pending_comments_num(), wp_dashboard_recent_posts(), ezTOC_Sitemap, eztoc_vc_toggle_modified(), {closure#1}(), ux_builder_element_style_tag(), DoShortcode, Flatsome_Relay (+131 more)
+Nodes (154): ezTOC_Sitemap, eztoc_vc_toggle_modified(), {closure#1}(), {closure#2}(), {closure#1}(), ux_builder_element_style_tag(), Flatsome_Relay, flatsome_breadcrumb() (+146 more)
 
 ### Community 15 - ".strlen"
 Cohesion: 0.02
-Nodes (148): wp_fast_hash(), sodium_add(), sodium_bin2base64(), sodium_bin2hex(), sodium_compare(), sodium_crypto_aead_aes256gcm_decrypt(), sodium_crypto_aead_aes256gcm_encrypt(), sodium_crypto_aead_aes256gcm_is_available() (+140 more)
+Nodes (164): sodium_bin2hex(), sodium_compare(), sodium_crypto_aead_aes256gcm_decrypt(), sodium_crypto_aead_aes256gcm_encrypt(), sodium_crypto_aead_aes256gcm_is_available(), sodium_crypto_aead_chacha20poly1305_decrypt(), sodium_crypto_aead_chacha20poly1305_encrypt(), sodium_crypto_aead_chacha20poly1305_ietf_decrypt() (+156 more)
 
 ### Community 16 - ".get_default_schema_type"
-Cohesion: 0.05
-Nodes (8): Schema, Export, Admin, {closure#1}(), {closure#2}(), DB, Opengraph, Singular
+Cohesion: 0.06
+Nodes (9): Schema, Admin, DB, Snippet, Article, PrimaryImage, Singular, Website (+1 more)
 
 ### Community 17 - ".fread"
-Cohesion: 0.06
-Nodes (7): getid3_exception, getid3_handler, getid3_flac, getid3_mp3, getid3_ogg, getid3_apetag, getid3_lyrics3
+Cohesion: 0.05
+Nodes (8): getID3, getid3_exception, getid3_handler, getid3_flac, getid3_mp3, getid3_ogg, getid3_apetag, getid3_lyrics3
 
 ### Community 18 - "t"
 Cohesion: 0.02
 Nodes (121): a9(), AVe(), n(), b2e(), b4(), B7(), B_e(), beforeUnmount() (+113 more)
 
-### Community 19 - "wp-includes/media.php"
+### Community 19 - "str_contains"
 Cohesion: 0.01
-Nodes (208): call_remote_api(), kbds_remote_media_id(), kbds_remote_term_ids(), wp_ajax_crop_image(), wp_ajax_image_editor(), wp_ajax_imgedit_preview(), wp_ajax_media_create_image_subsizes(), wp_ajax_save_attachment_compat() (+200 more)
+Nodes (296): call_remote_api(), kbds_remote_media_id(), kbds_remote_term_ids(), wp_ajax_crop_image(), wp_ajax_upload_attachment(), File_Upload_Upgrader, download_url(), wp_handle_sideload() (+288 more)
 
 ### Community 20 - ".date_i18n"
 Cohesion: 0.05
-Nodes (7): Content_Analysis_Data, Advanced_Variables, Base, Basic_Variables, Cache, Post_Variables, Term_Variables
-
-### Community 21 - ".do_filter"
-Cohesion: 0.02
-Nodes (12): Thumbnail_Overlay, Sitemap_WPCLI, Table, Email_Reports, Api, Block_Parser, Snippet_Shortcode, Website (+4 more)
+Nodes (7): Advanced_Variables, Author_Variables, Base, Basic_Variables, Cache, Post_Variables, Term_Variables
 
 ### Community 22 - "script-loader.php"
-Cohesion: 0.03
-Nodes (93): _add_plugin_file_editor_to_tools(), _add_themes_utility_last(), setup_config_display_header(), flatsome_add_icons_css(), flatsome_countdown_shortcode_scripts(), wp_enqueue_admin_bar_bump_styles(), wp_enqueue_admin_bar_header_styles(), wp_render_custom_css_support_styles() (+85 more)
+Cohesion: 0.04
+Nodes (85): _add_plugin_file_editor_to_tools(), _add_themes_utility_last(), setup_config_display_header(), eztoc_woodmart_gallery_fix(), of_style_only(), ux_shortcode_css(), wp_enqueue_admin_bar_bump_styles(), wp_enqueue_admin_bar_header_styles() (+77 more)
 
 ### Community 23 - "chunk.lottie.js"
 Cohesion: 0.01
-Nodes (69): addDecorator(), _awaitAsyncGenerator(), _AwaitValue(), CanvasRenderer(), CanvasRendererBase(), _checkPrivateRedeclaration(), checkReady(), _classPrivateFieldInitSpec() (+61 more)
+Nodes (62): addBrightnessToRGB(), addDecorator(), addHueToRGB(), addSaturationToRGB(), _awaitAsyncGenerator(), _AwaitValue(), CanvasRenderer(), CanvasRendererBase() (+54 more)
 
-### Community 24 - "add_filter"
+### Community 24 - ".get_from_options"
 Cohesion: 0.03
-Nodes (25): Language_Pack_Upgrader_Skin, Plugin_Installer_Skin, Plugin_Upgrader, Theme_Installer_Skin, Theme_Upgrader_Skin, Theme_Upgrader, WP_Site_Icon, WP_Upgrader_Skin (+17 more)
+Nodes (12): Archive, Author, Blog, Error_404, Misc, Search, Shop, Singular (+4 more)
 
-### Community 25 - "rest-api.php"
-Cohesion: 0.02
-Nodes (82): eztoc_check_for_wp_json_request(), WP_Ability, wp_get_ability(), wp_has_ability(), _load_remote_block_patterns(), _load_remote_featured_patterns(), register_block_pattern(), register_block_pattern_category() (+74 more)
+### Community 25 - "WP_Ability"
+Cohesion: 0.10
+Nodes (5): WP_Ability, wp_get_ability(), wp_has_ability(), WP_Filter_Sentinel, WP_REST_Abilities_V1_Run_Controller
 
 ### Community 26 - "content.js"
 Cohesion: 0.01
-Nodes (64): addDecorator(), __asyncValues(), r(), _awaitAsyncGenerator(), _AwaitValue(), boxIntersect(), CanvasRenderer(), CanvasRendererBase() (+56 more)
+Nodes (61): addDecorator(), _awaitAsyncGenerator(), _AwaitValue(), boxIntersect(), CanvasRenderer(), CanvasRendererBase(), _checkPrivateRedeclaration(), checkReady() (+53 more)
 
 ### Community 27 - "register_block_type_from_metadata"
 Cohesion: 0.01
-Nodes (109): _unzip_file_ziparchive(), add_cssclass(), add_menu_classes(), extract_from_markers(), _get_plugin_from_callback(), _wp_menu_output(), Kirki_Controls, Kirki_Modules_Custom_Sections (+101 more)
+Nodes (90): register_block_core_accordion(), register_block_core_archives(), get_block_core_avatar_border_attributes(), register_block_core_avatar(), register_block_core_block(), register_block_core_breadcrumbs(), register_block_core_button(), register_block_core_comment_author_name() (+82 more)
 
 ### Community 28 - "OptionAbstract"
-Cohesion: 0.02
-Nodes (18): CloudflareSettingsIncorrectNotice, EnvDetector, AutoConversionOption, CloudflareApiTokenOption, CloudflareZoneIdOption, ExcludedDirectoriesOption, ExtraFeaturesOption, HtaccessRewriteFlagRedirectOption (+10 more)
+Cohesion: 0.01
+Nodes (21): SettingsIncorrectDetector, CloudflareSettingsIncorrectNotice, SettingsIncorrectNotice, EnvDetector, AutoConversionOption, CloudflareApiTokenOption, CloudflareZoneIdOption, ConversionMethodOption (+13 more)
 
 ### Community 30 - "includes/deprecated.php"
 Cohesion: 0.03
-Nodes (56): add_contextual_help(), codepress_footer_js(), codepress_get_lang(), current_theme_info(), delete_users_add_js(), documentation_link(), dropdown_categories(), dropdown_link_categories() (+48 more)
+Nodes (58): add_contextual_help(), codepress_footer_js(), codepress_get_lang(), current_theme_info(), delete_users_add_js(), documentation_link(), dropdown_categories(), favorite_actions() (+50 more)
 
 ### Community 31 - "stats.js"
 Cohesion: 0.01
@@ -2141,148 +2140,144 @@ Cohesion: 0.03
 Nodes (149): wt(), a1(), Bn(), c7(), l(), cce(), cg(), ci() (+141 more)
 
 ### Community 33 - "SEO_Analyzer"
-Cohesion: 0.06
-Nodes (8): Audit_Result, {closure#1}(), Audit_Runner, Audit_Site_SEO, Finding, Fix_Hint_Map, Result, SEO_Analyzer
+Cohesion: 0.07
+Nodes (7): Audit_Result, {closure#1}(), Audit_Runner, Finding, Fix_Hint_Map, Result, SEO_Analyzer
 
 ### Community 34 - ".get_accessible_post_types"
-Cohesion: 0.04
-Nodes (8): Redirections, Schema_Markup, Your_Site, Installer, Database_Tools, Links, rank_math_1_0_250_update_llms_post_types(), _deprecated_hook()
+Cohesion: 0.05
+Nodes (5): Redirections, Watcher, Installer, Database_Tools, Update_Score
 
-### Community 35 - "Featured_Item_Post_Type"
-Cohesion: 0.14
-Nodes (5): ux_builder_register_post_types(), Featured_Item_Post_Type, get_term_parents(), ux_featured_items_permalinks(), flatsome_woocommerce_setup()
-
-### Community 36 - "Abstract_Ability"
+### Community 35 - "_deprecated_argument"
 Cohesion: 0.04
-Nodes (14): Abstract_Ability, Get_Llms_Txt, Get_Robots_Txt, Get_Settings, Get_System_Status, Set_Breadcrumb_Settings, Set_Global_Seo_Settings, Set_Homepage_Seo (+6 more)
+Nodes (26): _crop_image_resource(), _flip_image_resource(), image_edit_apply_changes(), _image_get_preview_ratio(), _rotate_image_resource(), stream_preview_image(), wp_save_image_file(), wp_stream_image() (+18 more)
+
+### Community 36 - "sanitize_text_field"
+Cohesion: 0.02
+Nodes (36): eztoc_pointers, eztoc_send_feedback(), {closure#1}(), wp_mail(), Abstract_Ability, Get_Llms_Txt, Get_Robots_Txt, Get_Settings (+28 more)
 
 ### Community 37 - "PromptBuilder"
-Cohesion: 0.03
-Nodes (11): PromptBuilder, TokenLimitReachedException, MediaOrientationEnum, ModalityEnum, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}() (+3 more)
+Cohesion: 0.04
+Nodes (5): PromptBuilder, MediaOrientationEnum, {closure#2}(), ModelConfig, WebSearch
 
 ### Community 38 - "Ft"
 Cohesion: 0.02
 Nodes (98): _2e(), An(), Ate(), aV(), Axe(), bke(), c2e(), n() (+90 more)
 
 ### Community 39 - ".get_permalink"
-Cohesion: 0.04
-Nodes (8): Options, Rewrite, Sitepress, Instant_Indexing, Watcher, Posts, Permalink_Watcher, Product_Redirection
+Cohesion: 0.03
+Nodes (9): Notices, Ready, Api, Post_Type, Sitepress, Instant_Indexing, Metabox, Watcher (+1 more)
 
 ### Community 40 - "WP_HTML_Tag_Processor"
 Cohesion: 0.04
-Nodes (86): Flatsome_Icon, wp_render_background_support(), wp_render_block_style_variation_class_name(), wp_render_block_visibility_support(), wp_render_custom_css_class_name(), wp_render_dimensions_support(), wp_render_elements_class_name(), wp_restore_group_inner_container() (+78 more)
+Nodes (89): Flatsome_Icon, wp_render_background_support(), wp_render_block_style_variation_class_name(), wp_render_block_visibility_support(), wp_apply_colors_support(), wp_render_custom_css_class_name(), wp_render_dimensions_support(), wp_render_elements_class_name() (+81 more)
 
 ### Community 41 - "RemoteMethod"
-Cohesion: 0.02
-Nodes (33): CrashedFilesOperator, AvifFormat, FormatAbstract, WebpFormat, LargerFilesOperator, GdMethod, ImagickMethod, LibraryMethodAbstract (+25 more)
+Cohesion: 0.03
+Nodes (17): CrashedFilesOperator, DirectoryFilesFinder, LargerFilesOperator, LibraryMethodAbstract, LibraryMethodInterface, MethodAbstract, MethodInterface, RemoteMethod (+9 more)
 
 ### Community 42 - "ProviderRegistry"
-Cohesion: 0.04
-Nodes (17): wp_ai_client_prompt(), AiClient, CachesDataInterface, WithArrayTransformationInterface, WithJsonSchemaInterface, WithDataCachingTrait, AbstractApiBasedModelMetadataDirectory, {closure#1}() (+9 more)
+Cohesion: 0.06
+Nodes (10): WP_AI_Client_Event_Dispatcher, WP_AI_Client_Prompt_Builder, wp_ai_client_prompt(), AiClient, ProviderWithOperationsHandlerInterface, HttpTransporterInterface, WithHttpTransporterInterface, WithHttpTransporterTrait (+2 more)
 
 ### Community 43 - ".strlen"
 Cohesion: 0.03
-Nodes (35): {closure#1}(), sodiumCompatAutoloader(), {closure#1}(), sodium_crypto_secretstream_xchacha20poly1305_pull(), sodium_crypto_secretstream_xchacha20poly1305_push(), sodium_crypto_secretstream_xchacha20poly1305_rekey(), sodium_memzero(), ChaCha20 (+27 more)
+Nodes (34): {closure#1}(), sodiumCompatAutoloader(), {closure#1}(), sodium_crypto_secretstream_xchacha20poly1305_pull(), sodium_crypto_secretstream_xchacha20poly1305_push(), sodium_crypto_secretstream_xchacha20poly1305_rekey(), ChaCha20, Ctx (+26 more)
 
 ### Community 44 - "OutputPathGenerator"
 Cohesion: 0.08
 Nodes (4): {closure#1}(), HtaccessBypassingLoader, HtaccessLoader, PathsGenerator
 
 ### Community 45 - "_doing_it_wrong"
-Cohesion: 0.02
-Nodes (63): WP_Abilities_Registry, WP_Ability_Categories_Registry, WP_Ability_Category, wp_get_abilities(), _wp_get_abilities_match_meta(), wp_get_ability_categories(), wp_get_ability_category(), wp_has_ability_category() (+55 more)
+Cohesion: 0.03
+Nodes (61): WP_Abilities_Registry, WP_Ability_Categories_Registry, WP_Ability_Category, wp_get_abilities(), _wp_get_abilities_match_meta(), wp_get_ability_categories(), wp_get_ability_category(), wp_has_ability_category() (+53 more)
 
 ### Community 46 - "getid3_lib"
 Cohesion: 0.04
-Nodes (3): getid3_lib, getid3_riff, getid3_id3v2
+Nodes (3): getid3_lib, getid3_matroska, getid3_riff
 
 ### Community 47 - "Arr"
-Cohesion: 0.04
-Nodes (14): {closure#1}(), ValidatorTrait, ValidatorTrait, ValidatorTrait, ValidatorTrait, ValidatorTrait, ValidatorTrait, ValidatorTrait (+6 more)
+Cohesion: 0.02
+Nodes (29): App, {closure#2}(), {closure#5}(), {closure#7}(), {closure#8}(), DashboardController, {closure#1}(), VioconException (+21 more)
 
 ### Community 48 - "ut"
-Cohesion: 0.10
-Nodes (57): V(), X(), al(), ao(), as(), p(), v(), bo() (+49 more)
+Cohesion: 0.18
+Nodes (31): V(), X(), as(), g(), p(), bo(), dt(), eo() (+23 more)
 
 ### Community 49 - "Functions/helpers.php"
-Cohesion: 0.05
-Nodes (16): {closure#1}(), fluentMail(), fluentMailAssetUrl(), fluentMailDefaultConnection(), fluentMailEncryptDecrypt(), fluentMailgetConnection(), fluentMailGetProvider(), fluentMailGetSettings() (+8 more)
+Cohesion: 0.06
+Nodes (18): {closure#1}(), fluentMail(), fluentMailAssetUrl(), fluentMailCurrentUserCanManage(), fluentMailDefaultConnection(), fluentMailEncryptDecrypt(), fluentMailgetConnection(), fluentMailGetProvider() (+10 more)
 
 ### Community 50 - "WP_Theme_JSON"
-Cohesion: 0.03
-Nodes (31): _wp_expand_nav_menu_post_data(), wp_enqueue_block_style_variation_styles(), wp_get_block_style_variation_name_from_class(), wp_render_block_style_variation_support_styles(), wp_resolve_block_style_variation_ref_values(), _wp_add_block_level_preset_styles(), _wp_get_presets_class_name(), get_block_metadata_i18n_schema() (+23 more)
-
-### Community 51 - "UriInterface"
-Cohesion: 0.03
-Nodes (4): HttplugFactory, RequestTrait, Uri, UriInterface
+Cohesion: 0.04
+Nodes (26): wp_enqueue_block_style_variation_styles(), wp_get_block_style_variation_name_from_class(), wp_register_block_style_variations_from_theme_json_partials(), wp_render_block_style_variation_support_styles(), wp_resolve_block_style_variation_ref_values(), _wp_add_block_level_preset_styles(), _wp_get_presets_class_name(), register_block_style() (+18 more)
 
 ### Community 52 - "GenerativeAiResult"
-Cohesion: 0.02
-Nodes (31): AfterGenerateResultEvent, BeforeGenerateResultEvent, AbstractProvider, AbstractApiProvider, ApiBasedModelInterface, GenerateTextApiBasedProviderAvailability, ListModelsApiBasedProviderAvailability, ModelMetadataDirectoryInterface (+23 more)
+Cohesion: 0.04
+Nodes (16): AbstractProvider, AbstractApiProvider, GenerateTextApiBasedProviderAvailability, ListModelsApiBasedProviderAvailability, ModelMetadataDirectoryInterface, ProviderAvailabilityInterface, ProviderInterface, ProviderMetadata (+8 more)
 
 ### Community 53 - ".getParam"
-Cohesion: 0.04
-Nodes (9): fluentMailDebugLog(), Handler, Handler, Handler, Handler, ValidatorTrait, Handler, Handler (+1 more)
+Cohesion: 0.02
+Nodes (18): fluentMailDebugLog(), BaseHandler, Handler, Handler, Handler, Handler, Handler, Handler (+10 more)
 
 ### Community 54 - "content-ai.js"
 Cohesion: 0.03
 Nodes (59): draw(), Wn(), aa(), bo(), br(), Cr(), Do(), Dr() (+51 more)
 
-### Community 55 - "Subscriber_Interface"
-Cohesion: 0.03
-Nodes (15): Subscriber, Subscriber, Abilities, Subscriber, Subscriber_Interface, Subscriber, Subscriber, Subscriber (+7 more)
+### Community 55 - "ExceptionAbstract"
+Cohesion: 0.04
+Nodes (15): FormatAbstract, GdMethod, ImagickMethod, LibsWithoutWebpSupportDetector, LibsWithoutWebpSupportNotice, ConversionErrorException, ExceptionAbstract, ExtensionUnsupportedException (+7 more)
 
 ### Community 56 - "AbstractEnum"
-Cohesion: 0.04
-Nodes (10): AbstractEnum, ToolTypeEnum, {closure#4}(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), RequiredOption (+2 more)
+Cohesion: 0.03
+Nodes (13): AbstractEnum, ModalityEnum, ToolTypeEnum, {closure#1}(), {closure#3}(), {closure#4}(), {closure#2}(), {closure#4}() (+5 more)
 
 ### Community 57 - "gutenberg.js"
 Cohesion: 0.05
 Nodes (13): go(), ho(), In(), jn(), ko(), mn(), mo(), to() (+5 more)
 
 ### Community 58 - "ParagonIE_Sodium_Core_Curve25519"
-Cohesion: 0.05
-Nodes (20): sodium_crypto_core_ristretto255_scalar_invert(), Curve25519, Fe, Cached, P1p1, P2, P3, Precomp (+12 more)
+Cohesion: 0.04
+Nodes (21): sodium_add(), sodium_increment(), Curve25519, Fe, Cached, P1p1, P2, P3 (+13 more)
 
 ### Community 59 - "kses.php"
-Cohesion: 0.08
-Nodes (29): get_block_core_post_featured_image_border_attributes(), get_block_core_post_featured_image_overlay_element_markup(), register_block_core_post_featured_image(), wp_filter_oembed_iframe_title_attribute(), wp_targeted_link_rel_callback(), wp_allowed_protocols(), safecss_filter_attr(), valid_unicode() (+21 more)
+Cohesion: 0.07
+Nodes (29): wp_filter_oembed_iframe_title_attribute(), wp_targeted_link_rel_callback(), wp_allowed_protocols(), WP_HTML_Decoder, safecss_filter_attr(), valid_unicode(), wp_kses_allowed_html(), wp_kses_attr() (+21 more)
 
 ### Community 60 - "wp-includes/embed.php"
-Cohesion: 0.06
-Nodes (21): WP_oEmbed, _oembed_create_xml(), _oembed_rest_pre_serve_request(), print_embed_sharing_button(), the_excerpt_embed(), wp_embed_excerpt_attachment(), wp_embed_excerpt_more(), wp_embed_handler_audio() (+13 more)
+Cohesion: 0.04
+Nodes (29): register_importer(), wp_import_cleanup(), envato_content_import, wordpress_importer_init(), WP_Import, WP_oEmbed_Controller, WP_oEmbed, get_oembed_endpoint_url() (+21 more)
 
-### Community 61 - "StreamInterface"
-Cohesion: 0.03
-Nodes (8): MessageTrait, Request, StreamTrait, UploadedFile, MessageInterface, StreamInterface, UploadedFileInterface, Psr7Response
+### Community 61 - "InvalidArgumentException"
+Cohesion: 0.02
+Nodes (14): AiClientExceptionInterface, InvalidArgumentException, MessageTrait, Request, RequestTrait, ServerRequest, UploadedFile, Uri (+6 more)
 
 ### Community 62 - "Settings"
-Cohesion: 0.05
-Nodes (12): fluentMailSiteTitle(), Controller, DiscordController, PushoverController, SettingsController, SlackController, TelegramController, Settings (+4 more)
+Cohesion: 0.06
+Nodes (12): Controller, DiscordController, LoggerController, PushoverController, SettingsController, SlackController, TelegramController, Settings (+4 more)
 
 ### Community 63 - "get_theme_mod"
 Cohesion: 0.01
-Nodes (173): flatsome_kirki_modules(), flatsome_parse_font_family(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}() (+165 more)
+Nodes (193): flatsome_admin_bar_helper(), {closure#1}(), flatsome_kirki_modules(), flatsome_parse_font_family(), {closure#2}(), {closure#3}(), {closure#1}(), {closure#2}() (+185 more)
 
 ### Community 64 - "RequestInterface"
-Cohesion: 0.04
-Nodes (25): WP_AI_Client_Discovery_Strategy, WP_AI_Client_HTTP_Client, AbstractClientDiscoveryStrategy, {closure#1}(), ClientWithOptionsInterface, RequestOptions, NetworkException, HttpTransporter (+17 more)
+Cohesion: 0.03
+Nodes (31): WP_AI_Client_Discovery_Strategy, WP_AI_Client_HTTP_Client, WithJsonSchemaInterface, AbstractApiBasedModel, ApiBasedModelInterface, AbstractClientDiscoveryStrategy, {closure#1}(), ClientWithOptionsInterface (+23 more)
 
 ### Community 65 - "D"
 Cohesion: 0.06
 Nodes (106): a3e(), AFe(), aK(), AOe(), B(), b4e(), B8e(), bE() (+98 more)
 
-### Community 66 - "PluginData"
-Cohesion: 0.02
-Nodes (39): ConvertAttachmentAction, ConvertPathsAction, DeleteFileHandler, CronEventGenerator, CronSchedulesGenerator, DirectoryFactory, FilesStatsEndpoint, PathsEndpoint (+31 more)
+### Community 66 - "PluginInfo"
+Cohesion: 0.03
+Nodes (27): ConvertAttachmentAction, ConvertPathsAction, DeleteFileHandler, CronSchedulesGenerator, CronStatusViewer, UploadsWebpcDirectory, ExcludedPathsOperator, HookableInterface (+19 more)
 
-### Community 67 - "WP_List_Table"
-Cohesion: 0.02
-Nodes (13): WP_Application_Passwords_List_Table, WP_Comments_List_Table, WP_List_Table, WP_MS_Sites_List_Table, WP_MS_Themes_List_Table, WP_Post_Comments_List_Table, WP_Terms_List_Table, WP_Themes_List_Table (+5 more)
+### Community 67 - "GenerativeAiResult"
+Cohesion: 0.05
+Nodes (17): AfterGenerateResultEvent, BeforeGenerateResultEvent, ModelInterface, {closure#1}(), {closure#3}(), {closure#1}(), {closure#2}(), {closure#3}() (+9 more)
 
 ### Community 68 - "Token"
-Cohesion: 0.05
-Nodes (4): Token, AccessTokenOption, ImageResizeOption, WebpConverterConstants
+Cohesion: 0.06
+Nodes (4): AttachmentPathsGenerator, Token, MediaStatusViewer, ImageResizeOption
 
 ### Community 69 - "divi.js"
 Cohesion: 0.02
@@ -2290,51 +2285,47 @@ Nodes (42): ae(), be(), C(), ce(), cn(), de(), _e(), Ea() (+34 more)
 
 ### Community 70 - "n"
 Cohesion: 0.03
-Nodes (85): 115(), n(), r(), t(), 149(), n(), r(), 1660() (+77 more)
+Nodes (81): 149(), n(), r(), 1660(), n(), 1764(), 1802(), 2154() (+73 more)
 
 ### Community 71 - "elementor.js"
 Cohesion: 0.03
 Nodes (45): et(), gt(), ae(), at(), Au(), bu(), Cu(), dr() (+37 more)
 
-### Community 72 - "InvalidArgumentException"
-Cohesion: 0.04
-Nodes (5): ActionScheduler_DBStore, AiClientExceptionInterface, InvalidArgumentException, ServerRequest, ServerRequestInterface
-
 ### Community 73 - "Kirki_Field"
 Cohesion: 0.03
-Nodes (16): 2.2.0, 2.2.7, Kirki_Field, Kirki_Field_Background, Kirki_Field_Code, Kirki_Field_Color_Palette, Kirki_Field_Dashicons, Kirki_Field_Date (+8 more)
+Nodes (15): 2.2.0, 2.2.7, Kirki_Field, Kirki_Field_Background, Kirki_Field_Code, Kirki_Field_Color_Palette, Kirki_Field_Dashicons, Kirki_Field_Date (+7 more)
 
 ### Community 74 - "ActionScheduler"
-Cohesion: 0.05
-Nodes (8): ActionScheduler, {closure#1}(), ActionScheduler_DataController, ActionScheduler_RecurringActionScheduler, ActionScheduler_WPCommentCleaner, Controller, Scheduler, Migration_Command
+Cohesion: 0.04
+Nodes (20): ActionScheduler, {closure#1}(), ActionScheduler_RecurringActionScheduler, ActionScheduler_WPCommentCleaner, Scheduler, Migration_Command, wc_get_scheduled_actions(), wc_next_scheduled_action() (+12 more)
 
 ### Community 75 - ".chrToInt"
-Cohesion: 0.08
-Nodes (3): Ed25519, ParagonIE_Sodium_Core32_Ed25519, ParagonIE_Sodium_Core_Ed25519
+Cohesion: 0.07
+Nodes (10): HSalsa20, Salsa20, Xsalsa20, File, ParagonIE_Sodium_Core32_Ed25519, ParagonIE_Sodium_Core32_Salsa20, ParagonIE_Sodium_Core_HSalsa20, ParagonIE_Sodium_Core_Salsa20 (+2 more)
 
 ### Community 77 - "schema-template.js"
 Cohesion: 0.03
 Nodes (62): G(), A(), Ae(), an(), at(), b(), be(), ce() (+54 more)
 
-### Community 78 - "SupportedDirectoriesOption"
+### Community 78 - ".get_template"
 Cohesion: 0.04
-Nodes (7): SettingsIncorrectDetector, BypassingApacheNotice, SettingsIncorrectNotice, ImagesQualityOption, LoaderTypeOption, SupportedDirectoriesOption, AdvancedSettingsPage
+Nodes (23): flatsome_customizer_live_preview(), flatsome_enqueue_customizer_stylesheet(), Flatsome_Customizer_Reset, Flatsome, Flatsome_Theme_JSON, flatsome_ajax_add_to_cart_script(), flatsome_cart_refresh_script(), flatsome_cookie_notice_scripts() (+15 more)
 
 ### Community 79 - "esprima.js"
 Cohesion: 0.02
 Nodes (7): getQualifiedElementName(), octalValue(), parse(), parseModule(), parseScript(), Reader(), Tokenizer()
 
 ### Community 80 - "SplFixedArray"
-Cohesion: 0.04
-Nodes (6): BLAKE2b, ParagonIE_Sodium_Core32_BLAKE2b, ParagonIE_Sodium_Core32_Int64, ParagonIE_Sodium_Core32_SipHash, ParagonIE_Sodium_Core_BLAKE2b, SplFixedArray
+Cohesion: 0.06
+Nodes (4): BLAKE2b, ParagonIE_Sodium_Core32_BLAKE2b, ParagonIE_Sodium_Core_BLAKE2b, SplFixedArray
 
 ### Community 81 - "hf"
 Cohesion: 0.03
 Nodes (76): Ap, as(), B0(), bf(), CE, concat(), d9(), Dp() (+68 more)
 
 ### Community 83 - "WP_HTML_Processor"
-Cohesion: 0.07
-Nodes (7): WP_HTML_Doctype_Info, {closure#1}(), {closure#2}(), WP_HTML_Processor, WP_HTML_Span, WP_HTML_Stack_Event, WP_HTML_Unsupported_Exception
+Cohesion: 0.08
+Nodes (6): WP_HTML_Doctype_Info, {closure#1}(), {closure#2}(), WP_HTML_Processor, WP_HTML_Span, WP_HTML_Stack_Event
 
 ### Community 84 - "t"
 Cohesion: 0.06
@@ -2345,60 +2336,56 @@ Cohesion: 0.07
 Nodes (78): a(), e(), n(), s(), t(), Ae(), al(), bb() (+70 more)
 
 ### Community 86 - "AbstractDataTransferObject"
-Cohesion: 0.04
-Nodes (20): WP_AI_Client_Ability_Function_Resolver, MessageBuilder, AbstractDataTransferObject, {closure#1}(), {closure#2}(), Message, MessagePart, ModelMessage (+12 more)
+Cohesion: 0.03
+Nodes (21): WP_AI_Client_Ability_Function_Resolver, MessageBuilder, AbstractDataTransferObject, WithArrayTransformationInterface, {closure#1}(), {closure#2}(), Message, MessagePart (+13 more)
 
-### Community 87 - "Debug"
-Cohesion: 0.17
-Nodes (3): {closure#1}(), eztoc_activate(), Debug
-
-### Community 88 - "wp-includes/functions.php"
-Cohesion: 0.01
-Nodes (166): resume_plugin(), _enable_content_editor_for_navigation_post_type(), resume_theme(), _get_admin_bar_pref(), is_admin_bar_showing(), show_admin_bar(), wp_admin_bar_add_secondary_groups(), wp_admin_bar_appearance_menu() (+158 more)
+### Community 87 - "includes/upgrade.php"
+Cohesion: 0.07
+Nodes (57): add_clean_index(), deslash(), drop_index(), get_alloptions_110(), __get_option(), make_db_current_silent(), make_site_theme(), make_site_theme_from_default() (+49 more)
 
 ### Community 89 - "ActionScheduler_Abstract_Schema"
-Cohesion: 0.09
-Nodes (3): ActionScheduler_Abstract_Schema, ActionScheduler_LoggerSchema, ActionScheduler_StoreSchema
+Cohesion: 0.07
+Nodes (5): ActionScheduler_Abstract_Schema, ActionScheduler_DataController, Controller, ActionScheduler_LoggerSchema, ActionScheduler_StoreSchema
 
 ### Community 90 - "CMB2_Type_Taxonomy_Base"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (7): CMB2_Type_Taxonomy_Base, CMB2_Type_Taxonomy_Multicheck, CMB2_Type_Taxonomy_Multicheck_Hierarchical, CMB2_Type_Taxonomy_Radio, CMB2_Type_Taxonomy_Radio_Hierarchical, CMB2_Type_Taxonomy_Select, CMB2_Type_Taxonomy_Select_Hierarchical
 
 ### Community 91 - ".rendered"
 Cohesion: 0.04
-Nodes (19): CMB2_Type_Base, CMB2_Type_Checkbox, CMB2_Type_Counter_Base, CMB2_Type_File, CMB2_Type_Multi_Base, CMB2_Type_Multicheck, CMB2_Type_Oembed, CMB2_Type_Picker_Base (+11 more)
+Nodes (23): CMB2_Type_Base, CMB2_Type_Checkbox, CMB2_Type_Colorpicker, CMB2_Type_Counter_Base, CMB2_Type_File_Base, CMB2_Type_File, CMB2_Type_File_List, CMB2_Type_Multi_Base (+15 more)
 
 ### Community 92 - "CHANGELOG.md"
 Cohesion: 0.02
 Nodes (102): 0.2, 0.3, 0.4, 0.5, 0.5.1, 0.6.0, 0.6.1, 0.6.2 (+94 more)
 
-### Community 93 - "MediaStatusViewer"
-Cohesion: 0.04
-Nodes (10): AttachmentPathsGenerator, {closure#1}(), CloudflareZonesEndpoint, EndpointAbstract, RegenerateAttachmentEndpoint, {closure#1}(), {closure#3}(), MediaStatusViewer (+2 more)
+### Community 93 - "RewritesErrorsDetector"
+Cohesion: 0.06
+Nodes (10): RewritesErrorsDetector, PassthruNotWorkingNotice, RewritesCachedNotice, RewritesNotExecutedNotice, RewritesNotWorkingNotice, RewritesUploadsBlockedNotice, DebugCurl, {closure#5}() (+2 more)
 
-### Community 94 - "wp-includes/icons.php"
-Cohesion: 0.38
-Nodes (6): _wp_register_default_icon_collections(), _wp_register_default_icons(), wp_register_icon(), wp_register_icon_collection(), wp_unregister_icon(), wp_unregister_icon_collection()
+### Community 94 - "WP_Icons_Registry"
+Cohesion: 0.13
+Nodes (8): WP_Icon_Collections_Registry, WP_Icons_Registry, _wp_register_default_icon_collections(), _wp_register_default_icons(), wp_register_icon(), wp_register_icon_collection(), wp_unregister_icon(), wp_unregister_icon_collection()
 
 ### Community 96 - "Sanitize"
-Cohesion: 0.05
-Nodes (12): WP_SimplePie_Sanitize_KSES, SimplePie_Exception, SimplePie_Locator, SimplePie_Sanitize, BaseDataCache, DataCache, Exception, Client (+4 more)
+Cohesion: 0.06
+Nodes (7): WP_SimplePie_Sanitize_KSES, SimplePie_Exception, SimplePie_Sanitize, BaseDataCache, DataCache, Exception, Sanitize
 
 ### Community 97 - "compat.php"
-Cohesion: 0.07
-Nodes (34): block_core_social_link_get_color_classes(), block_core_social_link_get_color_styles(), block_core_social_link_get_icon(), block_core_social_link_get_name(), block_core_social_link_services(), register_block_core_social_link(), render_block_core_social_link(), array_all() (+26 more)
+Cohesion: 0.14
+Nodes (20): clamp(), {closure#1}(), {closure#2}(), _is_utf8_charset(), mb_chr(), _mb_chr(), mb_ord(), _mb_ord() (+12 more)
 
 ### Community 98 - "t"
-Cohesion: 0.04
-Nodes (62): a(), addPropertyDecorator(), _applyDecoratedDescriptor(), __asyncDelegator(), i(), _asyncGeneratorDelegate(), n(), asyncGeneratorStep() (+54 more)
+Cohesion: 0.06
+Nodes (54): a(), _applyDecoratedDescriptor(), _asyncGeneratorDelegate(), n(), asyncGeneratorStep(), _asyncToGenerator(), o(), s() (+46 more)
 
 ### Community 99 - "NoticeInterface"
-Cohesion: 0.03
-Nodes (24): CloudflareStatusDetector, CurlLibraryDetector, DetectorInterface, PathsErrorsDetector, RewritesErrorsDetector, UnsupportedServerDetector, ErrorDetectorAggregator, AccessTokenInvalidNotice (+16 more)
+Cohesion: 0.05
+Nodes (15): CurlLibraryDetector, DetectorInterface, LibsNotInstalledDetector, PathsErrorsDetector, UnsupportedServerDetector, ErrorDetectorAggregator, ApiLimitExceededNotice, CurlFunctionDisabledNotice (+7 more)
 
 ### Community 100 - "Logger"
-Cohesion: 0.07
-Nodes (5): {closure#1}(), LoggerController, Logger, Model, CliHandler
+Cohesion: 0.08
+Nodes (4): {closure#1}(), Logger, Model, CliHandler
 
 ### Community 101 - "PclZip"
 Cohesion: 0.14
@@ -2414,19 +2401,19 @@ Nodes (60): addCombinator(), ajaxConvert(), ajaxHandleResponses(), Animation(), 
 
 ### Community 104 - "get_post"
 Cohesion: 0.01
-Nodes (396): ensure_satellite_post(), wp_ajax_delete_comment(), wp_ajax_inline_save(), wp_ajax_query_attachments(), wp_ajax_save_attachment(), wp_ajax_set_post_thumbnail(), WP_Privacy_Policy_Content, register_and_do_post_meta_boxes() (+388 more)
+Nodes (278): ensure_satellite_post(), wp_ajax_delete_comment(), wp_ajax_dismiss_wp_pointer(), wp_ajax_inline_save(), edit_comment(), post_revisions_meta_box(), wp_refresh_post_lock(), add_meta() (+270 more)
 
 ### Community 106 - "Ability_Interface"
-Cohesion: 0.11
-Nodes (4): Get_Top_Keywords, Analyze_Post_Content, Ability_Interface, Get_Post_Schema
+Cohesion: 0.03
+Nodes (15): Get_AI_Visibility_Brand_Insights, Get_AI_Visibility_Brand_Queries, {closure#1}(), Get_AI_Visibility_Overview, Analyze_Post_Content, Get_SEO_Scores, Ability_Interface, Get_Post_Links (+7 more)
 
 ### Community 107 - "jquery.Jcrop.min.js"
 Cohesion: 0.11
 Nodes (17): createBorders(), createDragbars(), createHandles(), cssClass(), detectSupport(), doNudge(), dragDiv(), hasTouchSupport() (+9 more)
 
 ### Community 108 - "ActionScheduler_Store"
-Cohesion: 0.04
-Nodes (9): ActionScheduler_Abstract_QueueRunner, ActionScheduler_Store, ActionScheduler_AsyncRequest_QueueRunner, ActionScheduler_Compatibility, ActionScheduler_FatalErrorMonitor, ActionScheduler_QueueCleaner, ActionScheduler_QueueRunner, ActionScheduler_WPCLI_QueueRunner (+1 more)
+Cohesion: 0.05
+Nodes (7): ActionScheduler_Store, ActionScheduler_AsyncRequest_QueueRunner, ActionScheduler_FatalErrorMonitor, ActionScheduler_QueueCleaner, BatchFetcher, ActionScheduler_WPCLI_Clean_Command, as_get_datetime_object()
 
 ### Community 109 - "ActionScheduler_Action"
 Cohesion: 0.05
@@ -2436,9 +2423,9 @@ Nodes (9): ActionScheduler_Action, ActionScheduler_CanceledAction, ActionSchedul
 Cohesion: 0.03
 Nodes (209): a_(), a2e(), a(), afterBlur(), Ag(), age(), Ah(), ai() (+201 more)
 
-### Community 111 - "WP_REST_Widgets_Controller"
-Cohesion: 0.18
-Nodes (6): {closure#1}(), WP_REST_Widgets_Controller, wp_assign_widget_to_sidebar(), wp_find_widgets_sidebar(), wp_get_sidebars_widgets(), wp_parse_widget_id()
+### Community 111 - "wp-includes/widgets.php"
+Cohesion: 0.07
+Nodes (28): register_block_core_legacy_widget(), render_block_core_legacy_widget(), {closure#1}(), WP_REST_Widgets_Controller, _get_widget_id_base(), is_active_sidebar(), is_dynamic_sidebar(), _register_widget_form_callback() (+20 more)
 
 ### Community 112 - "espree.min.js"
 Cohesion: 0.07
@@ -2446,15 +2433,19 @@ Nodes (19): ct(), de(), e, _e, fe(), ge, Gt(), Ie (+11 more)
 
 ### Community 113 - "5237"
 Cohesion: 0.08
-Nodes (57): 5237(), bi(), bn(), Bs(), ci(), cs(), de(), di() (+49 more)
+Nodes (48): 5237(), aa(), al(), ao(), bn(), Ce(), cl(), u() (+40 more)
 
 ### Community 114 - "Kirki_Control_Base"
 Cohesion: 0.03
-Nodes (27): 3.0.12, Kirki_Control_Background, Kirki_Control_Base, Kirki_Control_Checkbox, Kirki_Control_Color, Kirki_Control_Color_Palette, Kirki_Control_Custom, Kirki_Control_Dashicons (+19 more)
+Nodes (26): 3.0.12, Kirki_Control_Background, Kirki_Control_Base, Kirki_Control_Checkbox, Kirki_Control_Color, Kirki_Control_Color_Palette, Kirki_Control_Custom, Kirki_Control_Dashicons (+18 more)
 
-### Community 116 - "Application"
+### Community 115 - "AIOSEO"
+Cohesion: 0.03
+Nodes (13): AIOSEO, Plugin_Importer, SEOPress, Status, Yoast, Schema_Markup, Sitemap, Admin (+5 more)
+
+### Community 116 - "Yoast_Blocks"
 Cohesion: 0.05
-Nodes (7): App, DashboardController, Documentation, Manager, {closure#1}(), fluentSmtpInit(), Application
+Nodes (8): Comments, HTML, Yoast_Blocks, Yoast_FAQ_Converter, Yoast_HowTo_Converter, Yoast_Local_Converter, Yoast_TOC_Converter, Add_Attributes
 
 ### Community 117 - "Fn"
 Cohesion: 0.04
@@ -2466,23 +2457,23 @@ Nodes (70): aa(), ae(), Ai(), ba(), Br(), bt(), c(), cr() (+62 more)
 
 ### Community 119 - "PHPMailer"
 Cohesion: 0.05
-Nodes (3): fluentMailSend(), Exception, PHPMailer
+Nodes (3): fluentMailSend(), WP_PHPMailer, PHPMailer
 
 ### Community 120 - "$"
 Cohesion: 0.05
 Nodes (44): $, A(), at(), b, f(), v(), C(), Ct (+36 more)
 
 ### Community 121 - "SimpleEmailService"
-Cohesion: 0.07
-Nodes (3): fluentMailSesConnection(), SimpleEmailService, SimpleEmailServiceRequest
-
-### Community 122 - "MiniCart"
 Cohesion: 0.05
-Nodes (7): Flatsome, Flatsome_Theme_JSON, Brands, BuyNow, {closure#2}(), MiniCart, Shipping
+Nodes (6): fluentMailSesConnection(), {closure#2}(), Handler, SimpleEmailService, SimpleEmailServiceRequest, ValidatorTrait
+
+### Community 122 - ".remove_action"
+Cohesion: 0.02
+Nodes (26): eztoc_poka_after_main(), eztoc_poka_before_main(), Rewrite, Kirki_Modules_Loading, flatsome_lightbox_button(), flatsome_quickview(), flatsome_get_attachment_image_no_srcset(), flatsome_box_item_toggle_start() (+18 more)
 
 ### Community 123 - "trailingslashit"
 Cohesion: 0.01
-Nodes (318): export_wp(), wxr_authors_list(), wxr_cat_name(), wxr_category_description(), wxr_cdata(), wxr_nav_menu_terms(), wxr_post_taxonomy(), wxr_site_url() (+310 more)
+Nodes (388): export_date_options(), wp_ajax_get_tagcloud(), Plugin_Installer_Skin, Theme_Installer_Skin, Theme_Upgrader_Skin, wp_check_locked_posts(), get_sample_permalink_html(), {closure#7}() (+380 more)
 
 ### Community 126 - "ParagonIE_Sodium_Core32_Curve25519"
 Cohesion: 0.09
@@ -2492,9 +2483,9 @@ Nodes (9): ParagonIE_Sodium_Core32_Curve25519_Fe, ParagonIE_Sodium_Core32_Curve2
 Cohesion: 0.05
 Nodes (66): a(), Ae(), at(), b(), be(), bt(), Ce(), ct() (+58 more)
 
-### Community 128 - "Request"
-Cohesion: 0.09
-Nodes (3): Data_Encryption, Request, Url_Inspection
+### Community 128 - "Console"
+Cohesion: 0.03
+Nodes (16): Get_System_Status, Data_Encryption, Analytics, Schedule, Url_Inspection, Watcher, Analytics, Api (+8 more)
 
 ### Community 129 - "vendors.js"
 Cohesion: 0.04
@@ -2502,31 +2493,39 @@ Nodes (51): Ae(), Ao(), be(), bi(), Ce(), cr(), de(), di() (+43 more)
 
 ### Community 130 - "Request"
 Cohesion: 0.04
-Nodes (9): HeadersCollection, Request, Response, HttpMethodEnum, ClientException, RedirectException, ServerException, ErrorMessageExtractor (+1 more)
+Nodes (11): HeadersCollection, Response, HttpMethodEnum, ClientException, RedirectException, ResponseException, ServerException, ErrorMessageExtractor (+3 more)
 
 ### Community 131 - "ftp_base"
 Cohesion: 0.07
 Nodes (4): ftp, ftp_base, ftp_pure, ftp_sockets
 
 ### Community 132 - "Walker"
-Cohesion: 0.05
-Nodes (12): Walker_Category_Checklist, Walker_Nav_Menu_Edit, dev7_add_meta_box(), flatsome_custom_meta_boxes(), flatsome_wp_version_check(), FlatsomeNavDropdown, FlatsomeNavSidebar, Walker_Category (+4 more)
+Cohesion: 0.09
+Nodes (4): Walker_Category_Checklist, Walker_Category, Walker_Page, Walker
 
 ### Community 133 - "underscore.min.js"
 Cohesion: 0.06
 Nodes (57): d(), f(), g(), i(), m(), n(), o(), r() (+49 more)
 
-### Community 134 - "includes/misc.php"
-Cohesion: 0.05
-Nodes (28): dashboard_php_nag_class(), wp_dashboard_events_news(), wp_dashboard_primary(), wp_dashboard_primary_output(), wp_dashboard_recent_comments(), wp_dashboard_rss_control(), wp_dashboard_rss_output(), wp_dashboard_setup() (+20 more)
+### Community 134 - "wp_json_encode"
+Cohesion: 0.06
+Nodes (33): options_general_add_js(), options_reading_blog_charset(), get_block_editor_server_block_settings(), the_block_editor_meta_boxes(), ux_builder_enqueue_editor_assets(), ux_builder_deps(), flatsome_update_check_request_args(), block_editor_rest_api_preload() (+25 more)
 
-### Community 135 - "wp-includes/template.php"
-Cohesion: 0.10
-Nodes (31): do_feed_atom(), do_feed_rdf(), do_feed_rss(), do_feed_rss2(), get_footer(), get_header(), get_sidebar(), get_404_template() (+23 more)
+### Community 135 - "wp_get_post_terms"
+Cohesion: 0.07
+Nodes (13): 1. Thu thập & kiểm chứng thông tin thực tế, 2. Quy tắc URL, Phân tầng Từ khóa SEO (Rank Math) & Taxonomy, 3. Cấu trúc Landing Page Chuẩn CRO & Schema (`du_an`), 4. Chuẩn Hình Ảnh WebP & Không Lỗi URL, 5. Bộ 8 Bài Post Vệ Tinh Phân Tích Dự Án (`post`) & Chống Ăn Thịt Từ Khóa, 6. Đồng bộ & Kiểm Chứng Bắt Buộc Sau Khi Xuất Bản, SEO Dự Án Bất Động Sản (`kenhbatdongsan.vn`), KBDS_Developer_Profiles (+5 more)
 
 ### Community 136 - "inlite/theme.js"
 Cohesion: 0.03
 Nodes (36): addScroll(), addScrollAxis(), bindDocumentClickHandler(), bindDocumentScrollHandler(), boldMatches(), checkFullscreenWindows(), ClassList(), collect() (+28 more)
+
+### Community 138 - "WP_REST_Controller"
+Cohesion: 0.08
+Nodes (6): wp_get_json_schema_allowed_keywords(), wp_prepare_json_schema_for_client(), _wp_prepare_json_schema_for_client_with_allowed_keywords(), WP_REST_Controller, rest_get_allowed_schema_keywords(), rest_get_endpoint_args_for_schema()
+
+### Community 139 - "wp_clear_scheduled_hook"
+Cohesion: 0.11
+Nodes (23): upgrade_431(), upgrade_590(), Activator, Deactivator, kbds_activate_plugin(), rank_math_1_0_201_1_remove_prompt_event(), _get_cron_array(), _set_cron_array() (+15 more)
 
 ### Community 140 - "Http"
 Cohesion: 0.04
@@ -2534,15 +2533,19 @@ Nodes (34): Http, Status304, Status305, Status306, Status400, Status401, Status4
 
 ### Community 141 - "WP_Customize_Media_Control"
 Cohesion: 0.09
-Nodes (7): Kirki_Control_Cropped_Image, Kirki_Control_Upload, WP_Customize_Background_Image_Control, WP_Customize_Cropped_Image_Control, WP_Customize_Media_Control, WP_Customize_Site_Icon_Control, WP_Customize_Upload_Control
+Nodes (6): Kirki_Control_Cropped_Image, WP_Customize_Background_Image_Control, WP_Customize_Cropped_Image_Control, WP_Customize_Header_Image_Control, WP_Customize_Media_Control, WP_Customize_Site_Icon_Control
 
 ### Community 142 - "NoticeInterface"
-Cohesion: 0.03
-Nodes (17): BlackFridayNotice, CloudflareNotice, NoticeAbstract, NoticeIntegrator, NoticeInterface, ThanksNotice, TokenInactiveNotice, UpgradeNotice (+9 more)
+Cohesion: 0.04
+Nodes (11): MethodIntegrator, CloudflareNotice, NoticeAbstract, NoticeInterface, ThanksNotice, UpgradeNotice, WelcomeNotice, {closure#6}() (+3 more)
 
 ### Community 143 - "ActionScheduler_Abstract_Schedule"
 Cohesion: 0.06
-Nodes (6): ActionScheduler_Abstract_RecurringSchedule, ActionScheduler_Abstract_Schedule, ActionScheduler_CanceledSchedule, ActionScheduler_CronSchedule, ActionScheduler_SimpleSchedule, ActionScheduler_Schedule_Deprecated
+Nodes (5): ActionScheduler_Abstract_RecurringSchedule, ActionScheduler_Abstract_Schedule, ActionScheduler_CanceledSchedule, ActionScheduler_CronSchedule, ActionScheduler_Schedule_Deprecated
+
+### Community 144 - "Redirector"
+Cohesion: 0.07
+Nodes (22): Redirector, get_404_template(), get_archive_template(), get_attachment_template(), get_author_template(), get_category_template(), get_date_template(), get_embed_template() (+14 more)
 
 ### Community 145 - "modern/theme.js"
 Cohesion: 0.04
@@ -2553,60 +2556,52 @@ Cohesion: 0.06
 Nodes (13): addListeners(), bO(), CO(), compare(), constructor(), doOnChange(), fromString(), gotoSubIndex() (+5 more)
 
 ### Community 147 - "t"
-Cohesion: 0.06
-Nodes (46): a(), c(), e(), i(), r(), t(), _asyncGeneratorDelegate(), n() (+38 more)
-
-### Community 148 - ".hChaCha20"
-Cohesion: 0.06
-Nodes (11): sodium_crypto_secretstream_xchacha20poly1305_init_pull(), sodium_crypto_secretstream_xchacha20poly1305_init_push(), Ctx, IetfCtx, HChaCha20, XChaCha20, ParagonIE_Sodium_Core_ChaCha20_Ctx, ParagonIE_Sodium_Core_ChaCha20_IetfCtx (+3 more)
-
-### Community 149 - "DB"
 Cohesion: 0.07
-Nodes (3): Post_Columns, DB, Terms
-
-### Community 151 - "Classic_Editor"
-Cohesion: 0.07
-Nodes (7): Classic_Editor, ux_builder_rest_api_wrap_html_blocks(), ux_copy_post_translation(), capital_P_dangit(), wp_filter_kses(), wp_kses_data(), current_filter()
+Nodes (48): a(), c(), e(), i(), r(), t(), _asyncGeneratorDelegate(), n() (+40 more)
 
 ### Community 152 - "Response"
-Cohesion: 0.07
-Nodes (4): Psr16, Psr18Client, RawTextResponse, Response
+Cohesion: 0.06
+Nodes (10): SimplePie_Locator, CallableNameFilter, NameFilter, Psr16, Client, ClientException, FileClient, Psr18Client (+2 more)
 
 ### Community 153 - "b"
 Cohesion: 0.07
 Nodes (37): a(), At(), b(), C(), ct(), d(), dr(), dt() (+29 more)
 
+### Community 154 - ".get_post_meta"
+Cohesion: 0.03
+Nodes (7): Content_Analysis_Data, WP_Schema_Pro, JsonLD, Snippet_Shortcode, Replacer, wp_kses_post_deep(), in_the_loop()
+
 ### Community 155 - ".request"
-Cohesion: 0.08
-Nodes (6): WP_Http_Curl, WP_Http_Encoding, WP_HTTP_Proxy, WP_HTTP_Fsockopen, WP_Http_Streams, WP_Http
+Cohesion: 0.07
+Nodes (8): WP_Http_Cookie, WP_Http_Curl, WP_Http_Encoding, WP_HTTP_Proxy, WP_HTTP_Fsockopen, WP_Http_Streams, WP_Http, wp_remote_request()
 
 ### Community 158 - "WP_REST_Meta_Fields"
 Cohesion: 0.07
-Nodes (7): WP_REST_Comment_Meta_Fields, {closure#1}(), WP_REST_Meta_Fields, WP_REST_Post_Meta_Fields, WP_REST_Term_Meta_Fields, WP_REST_User_Meta_Fields, register_rest_field()
+Nodes (6): WP_REST_Comment_Meta_Fields, {closure#1}(), WP_REST_Meta_Fields, WP_REST_Post_Meta_Fields, WP_REST_Term_Meta_Fields, WP_REST_User_Meta_Fields
 
 ### Community 159 - "ActionScheduler_Logger"
-Cohesion: 0.04
-Nodes (10): ActionScheduler_Logger, ActionMigrator, ActionScheduler_DBStoreMigrator, BatchFetcher, Config, DryRun_ActionMigrator, DryRun_LogMigrator, LogMigrator (+2 more)
+Cohesion: 0.05
+Nodes (8): ActionScheduler_Logger, ActionMigrator, Config, DryRun_ActionMigrator, DryRun_LogMigrator, LogMigrator, Runner, ProgressBar
 
 ### Community 160 - "ClassDiscovery"
 Cohesion: 0.06
-Nodes (12): HttpTransporterFactory, ClassDiscovery, ClassInstantiationFailedException, DiscoveryFailedException, Exception, NoCandidateFoundException, PuliUnavailableException, StrategyUnavailableException (+4 more)
+Nodes (13): HttpTransporterFactory, ClassDiscovery, ClassInstantiationFailedException, DiscoveryFailedException, Exception, NoCandidateFoundException, NotFoundException, PuliUnavailableException (+5 more)
 
 ### Community 161 - "modules.js"
 Cohesion: 0.06
 Nodes (51): a(), b(), ct(), d(), dt(), $e(), Fe(), ft() (+43 more)
 
 ### Community 163 - ".is_writable"
-Cohesion: 0.14
-Nodes (4): Cache, OutputDirectoryGenerator, DebugFilesRemover, OutputFilesRemover
+Cohesion: 0.08
+Nodes (6): Cache, {closure#1}(), PassthruLoader, DebugFilesRemover, OutputFilesRemover, UninstallHandler
 
 ### Community 164 - "Container"
 Cohesion: 0.03
 Nodes (5): BindingResolutionException, {closure#4}(), Container, ContainerContract, Reflection
 
 ### Community 165 - "InvalidArgumentException"
-Cohesion: 0.04
-Nodes (9): RuntimeException, File, FileTypeEnum, MimeType, {closure#1}(), {closure#2}(), {closure#3}(), {closure#1}() (+1 more)
+Cohesion: 0.03
+Nodes (11): RuntimeException, TokenLimitReachedException, File, FileTypeEnum, MimeType, {closure#1}(), {closure#2}(), {closure#3}() (+3 more)
 
 ### Community 166 - "t"
 Cohesion: 0.09
@@ -2616,61 +2611,53 @@ Nodes (53): A(), bn(), at(), bt(), ct(), dt(), Et(), F() (+45 more)
 Cohesion: 0.05
 Nodes (60): core/code, core/post-author-name, core/post-terms, core/post-title, core/pullquote, core/quote, core/site-title, color (+52 more)
 
-### Community 169 - "CMB2_REST_Controller"
-Cohesion: 0.07
-Nodes (3): CMB2_REST_Controller_Boxes, CMB2_REST_Controller, CMB2_REST_Controller_Fields
-
 ### Community 170 - ".file_exists"
-Cohesion: 0.05
-Nodes (25): WP_Filesystem_ftpsockets, get_home_path(), _unzip_file_pclzip(), wp_tempnam(), iis7_add_rewrite_rule(), iis7_delete_rewrite_rule(), iis7_save_url_rewrite_rules(), insert_with_markers() (+17 more)
+Cohesion: 0.04
+Nodes (24): WP_Filesystem_ftpsockets, wp_tempnam(), wp_add_id3_tag_data(), wp_get_media_creation_timestamp(), wp_read_audio_metadata(), wp_read_video_metadata(), iis7_add_rewrite_rule(), iis7_delete_rewrite_rule() (+16 more)
 
 ### Community 172 - "6792"
 Cohesion: 0.19
 Nodes (58): 6792(), A(), ae(), b(), be(), C(), ce(), D() (+50 more)
 
 ### Community 173 - "RankMath"
-Cohesion: 0.03
-Nodes (8): WPML, CMB2_Options, List_Table, Metadata, Settings, Cache, RankMath, new_cmb2_box()
+Cohesion: 0.05
+Nodes (5): Loco_I18n_Inline, WPML, Common, Json_Manager, RankMath
 
 ### Community 174 - "i"
 Cohesion: 0.06
 Nodes (44): a(), c(), r(), u(), E(), F(), l(), o() (+36 more)
 
 ### Community 175 - "WP_Scripts"
-Cohesion: 0.07
-Nodes (5): WP_Dependencies, {closure#1}(), WP_Scripts, {closure#1}(), WP_Styles
-
-### Community 177 - ".strlen"
-Cohesion: 0.18
-Nodes (3): flatsome_hide_chars(), POMO_Reader, POMO_StringReader
+Cohesion: 0.06
+Nodes (6): WP_Dependencies, _WP_Dependency, {closure#1}(), WP_Scripts, {closure#1}(), WP_Styles
 
 ### Community 180 - "run"
 Cohesion: 0.06
 Nodes (55): image, WP_CORE_DIR, WP_TESTS_DIR, command, name, job-references, install_dependencies, mysql_image (+47 more)
 
 ### Community 181 - "PageIntegrator"
-Cohesion: 0.09
-Nodes (6): ViewLoader, PageAbstract, {closure#1}(), {closure#2}(), PageIntegrator, PageInterface
+Cohesion: 0.03
+Nodes (15): BypassingApacheNotice, {closure#1}(), {closure#3}(), {closure#4}(), LoaderTypeOption, AdvancedSettingsPage, BulkOptimizationPage, CdnSettingsPage (+7 more)
 
-### Community 182 - "WP_Links_List_Table"
-Cohesion: 0.07
-Nodes (20): add_link(), edit_link(), get_default_link_to_edit(), get_link_to_edit(), wp_delete_link(), wp_get_link_cats(), wp_insert_link(), wp_set_link_cats() (+12 more)
+### Community 182 - "get_bookmark"
+Cohesion: 0.23
+Nodes (14): add_link(), edit_link(), get_link_to_edit(), wp_delete_link(), wp_insert_link(), wp_set_link_cats(), wp_update_link(), clean_bookmark_cache() (+6 more)
 
 ### Community 184 - "CMB2_REST"
-Cohesion: 0.07
-Nodes (3): fluentMailAssetVersion(), CMB2_REST, PassthruLoader
+Cohesion: 0.06
+Nodes (4): fluentMailAssetVersion(), CMB2_Hookup_Base, CMB2_REST, PassthruLoader
 
 ### Community 185 - "y_"
 Cohesion: 0.06
 Nodes (44): AU(), B_(), BA(), bU(), cU(), FU(), s(), hU() (+36 more)
 
 ### Community 186 - "WPMedia_ConsumerStrategies_CurlConsumer"
-Cohesion: 0.07
-Nodes (7): WPMedia_Base_MixpanelBase, WPMedia_ConsumerStrategies_AbstractConsumer, WPMedia_ConsumerStrategies_CurlConsumer, WPMedia_ConsumerStrategies_FileConsumer, WPMedia_ConsumerStrategies_SocketConsumer, WPMedia_Producers_MixpanelBaseProducer, WPConsumer
+Cohesion: 0.10
+Nodes (4): WPMedia_ConsumerStrategies_AbstractConsumer, WPMedia_ConsumerStrategies_CurlConsumer, WPMedia_ConsumerStrategies_FileConsumer, WPConsumer
 
-### Community 187 - "Translations"
-Cohesion: 0.09
-Nodes (3): Gettext_Translations, NOOP_Translations, Translations
+### Community 187 - "PO"
+Cohesion: 0.03
+Nodes (14): WP_Widget_Factory, _deprecated_constructor(), Translation_Entry, MO, Plural_Forms, PO, POMO_CachedFileReader, POMO_CachedIntFileReader (+6 more)
 
 ### Community 188 - "mn"
 Cohesion: 0.06
@@ -2678,11 +2665,15 @@ Nodes (40): b2(), bB(), Bte(), CV(), Dd(), Ef(), fxe(), gB() (+32 more)
 
 ### Community 189 - "get_template_part"
 Cohesion: 0.03
-Nodes (63): flatsome_customizer_header_builder(), {closure#1}(), {closure#2}(), {closure#3}(), flatsome_refresh_blog_partials(), {closure#1}(), {closure#2}(), {closure#3}() (+55 more)
+Nodes (59): flatsome_customizer_header_builder(), {closure#1}(), {closure#2}(), {closure#3}(), flatsome_refresh_blog_partials(), {closure#1}(), {closure#4}(), {closure#5}() (+51 more)
 
 ### Community 190 - "CoreTrait"
-Cohesion: 0.15
-Nodes (3): {closure#1}(), CoreTrait, ForbiddenException
+Cohesion: 0.06
+Nodes (6): {closure#1}(), CoreTrait, Response, ForbiddenException, {closure#1}(), View
+
+### Community 191 - "wp_register_script"
+Cohesion: 0.13
+Nodes (25): of_load_only(), flatsome_deregister_mejs(), flatsome_prefetch_scripts(), flatsome_wishlist_integrations_scripts(), flatsome_countdown_shortcode_scripts(), flatsome_checkout_scripts(), flatsome_woocommerce_scripts_styles(), wp_dequeue_script() (+17 more)
 
 ### Community 192 - "tinymce.min.js"
 Cohesion: 0.12
@@ -2697,28 +2688,28 @@ Cohesion: 0.06
 Nodes (25): bind(), _classCallCheck(), DefaultPlayer(), doResolve(), e(), s(), finale(), formatType() (+17 more)
 
 ### Community 195 - "ParagonIE_Sodium_Core_AES_Block"
-Cohesion: 0.08
-Nodes (6): SipHash, ParagonIE_Sodium_Core_AES_Block, ParagonIE_Sodium_Core_AES_Expanded, ParagonIE_Sodium_Core_AES_KeySchedule, ParagonIE_Sodium_Core_AES, ParagonIE_Sodium_Core_SipHash
+Cohesion: 0.10
+Nodes (4): ParagonIE_Sodium_Core_AES_Block, ParagonIE_Sodium_Core_AES_Expanded, ParagonIE_Sodium_Core_AES_KeySchedule, ParagonIE_Sodium_Core_AES
 
 ### Community 196 - "moxie.js"
 Cohesion: 0.05
 Nodes (24): RFC-2388, RFC-2616, RFC-3490, BinaryReader(), Blob(), callNext(), define(), detectSubsampling() (+16 more)
 
 ### Community 197 - "WP_Widget"
-Cohesion: 0.02
-Nodes (32): next_widget_id_number(), wp_list_widget_controls_dynamic_sidebar(), wp_list_widgets(), wp_widget_control(), ezTOC_Widget, initColorPicker(), onFormUpdate(), ezTOC_WidgetSticky (+24 more)
+Cohesion: 0.03
+Nodes (15): Upsell_Widget, WP_Widget, wp_suspend_cache_addition(), WP_Nav_Menu_Widget, WP_Widget_Calendar, WP_Widget_Custom_HTML, WP_Widget_Links, WP_Widget_Meta (+7 more)
 
-### Community 198 - "WXR_Parser_Regex"
-Cohesion: 0.16
-Nodes (4): WXR_Parser, WXR_Parser_Regex, WXR_Parser_SimpleXML, WXR_Parser_XML
+### Community 198 - "block-patterns.php"
+Cohesion: 0.11
+Nodes (16): _load_remote_block_patterns(), _load_remote_featured_patterns(), register_block_pattern(), register_block_pattern_category(), _register_core_block_patterns_and_categories(), _register_remote_theme_patterns(), _register_theme_block_patterns(), unregister_block_pattern() (+8 more)
 
 ### Community 199 - "n"
 Cohesion: 0.05
 Nodes (56): ap(), cp(), dl(), dp(), ep(), ex(), fa(), fp() (+48 more)
 
-### Community 201 - "WP_Recovery_Mode_Cookie_Service"
-Cohesion: 0.13
-Nodes (3): WP_Recovery_Mode_Cookie_Service, WP_Recovery_Mode_Key_Service, WP_Recovery_Mode_Link_Service
+### Community 201 - "Your_Site"
+Cohesion: 0.09
+Nodes (5): Compatibility, Monitor_Redirection, Optimization, Your_Site, Wizard_Step
 
 ### Community 202 - "Enclosure"
 Cohesion: 0.05
@@ -2737,28 +2728,24 @@ Cohesion: 0.07
 Nodes (47): Ae(), b(), Be(), br(), c(), cr(), d(), de() (+39 more)
 
 ### Community 207 - "CMB2_Utils"
-Cohesion: 0.06
-Nodes (5): CMB2_Sanitize, CMB2_Utils, cmb2_utils(), date_create_from_format(), CMB2_Type_Select_Timezone
+Cohesion: 0.07
+Nodes (3): CMB2_Sanitize, CMB2_Utils, date_create_from_format()
 
 ### Community 208 - "ref_wordpress_i18n"
 Cohesion: 0.08
 Nodes (15): getImageSizeOptions(), Inspector(), getImageSizeOptions(), Inspector(), attributes, v1, List(), save() (+7 more)
 
-### Community 210 - "WP_Plugin_Dependencies"
-Cohesion: 0.10
-Nodes (3): WP_Plugin_Install_List_Table, WP_Plugin_Dependencies, wp_referer_field()
-
 ### Community 211 - "wp_theme_has_theme_json"
-Cohesion: 0.12
-Nodes (17): add_custom_background(), add_custom_image_header(), automatic_feed_links(), remove_custom_background(), remove_custom_image_header(), wp_add_editor_classic_theme_styles(), wp_get_global_styles_custom_css(), wp_get_global_styles_svg_filters() (+9 more)
+Cohesion: 0.33
+Nodes (6): wp_add_editor_classic_theme_styles(), wp_get_global_styles_svg_filters(), wp_global_styles_render_svg_filters(), _wp_theme_json_webfonts_handler(), wp_theme_has_theme_json(), wp_is_development_mode()
 
 ### Community 212 - "block_has_support"
-Cohesion: 0.03
-Nodes (61): wp_apply_alignment_support(), wp_register_alignment_support(), wp_apply_anchor_support(), wp_register_anchor_support(), wp_apply_aria_label_support(), wp_register_aria_label_support(), wp_register_background_support(), wp_apply_border_support() (+53 more)
+Cohesion: 0.05
+Nodes (27): wp_apply_alignment_support(), wp_register_alignment_support(), wp_apply_anchor_support(), wp_register_anchor_support(), wp_apply_aria_label_support(), wp_register_aria_label_support(), wp_register_background_support(), wp_apply_border_support() (+19 more)
 
 ### Community 213 - "Beta_Optin"
-Cohesion: 0.10
-Nodes (4): rank_math_analyze_auto_update(), Beta_Optin, Rollback_Version, Version_Control
+Cohesion: 0.11
+Nodes (3): Beta_Optin, Rollback_Version, Version_Control
 
 ### Community 214 - ".getType"
 Cohesion: 0.07
@@ -2772,25 +2759,25 @@ Nodes (42): bo(), b(), w(), bt(), Co(), D(), F(), Fi() (+34 more)
 Cohesion: 0.06
 Nodes (49): core/code, core/paragraph, core/post-author-name, core/post-title, core/pullquote, core/quote, color, color (+41 more)
 
-### Community 218 - "MethodInterface"
-Cohesion: 0.06
-Nodes (4): FormatInterface, MethodInterface, ConversionMethodOption, OutputFormatsOption
+### Community 218 - "PluginData"
+Cohesion: 0.03
+Nodes (26): DeletePathsAction, CronEventGenerator, DirectoryIntegrator, FilesStatsEndpoint, PathsEndpoint, FilesTreeFinder, AvifFormat, FormatFactory (+18 more)
 
 ### Community 219 - "Xt"
 Cohesion: 0.03
 Nodes (77): $6(), _8(), a6(), aB(), af(), aIe(), b6(), bAe() (+69 more)
 
 ### Community 220 - "helper-functions.php"
-Cohesion: 0.05
-Nodes (21): cmb2_bootstrap(), CMB2_Ajax, CMB2_Boxes, CMB2_Hookup_Field, cmb2_ajax(), cmb2_autoload_classes(), cmb2_dir(), cmb2_do_oembed() (+13 more)
+Cohesion: 0.08
+Nodes (17): CMB2_Ajax, CMB2_Hookup_Field, cmb2_ajax(), cmb2_do_oembed(), cmb2_get_field(), cmb2_get_field_value(), cmb2_get_metabox(), cmb2_get_metabox_form() (+9 more)
 
-### Community 221 - "includes/plugin.php"
-Cohesion: 0.03
-Nodes (47): Custom_Background, add_object_page(), add_utility_page(), activate_plugin(), activate_plugins(), add_allowed_options(), add_comments_page(), add_dashboard_page() (+39 more)
+### Community 221 - "kenhbds-data-manager.php"
+Cohesion: 0.18
+Nodes (6): kbds_add_chi_can_tool_admin_bar(), kbds_hide_incomplete_chi_can_menu_items(), kbds_inject_legal_and_guide_page_css(), kbds_register_chi_can_tool_menu(), kbds_render_chi_can_tool_page(), kbds_run_audit_cleanup_20261204()
 
 ### Community 222 - "WP_Seo"
-Cohesion: 0.07
-Nodes (9): Flatsome_Shortcode_Image_Extractor, flatsome_get_block_id(), flatsome_get_cat_product_block(), flatsome_get_product_attribute_taxonomies_list_by_id(), flatsome_get_single_product_block(), flatsome_product_block(), Rank_Math, WP_Seo (+1 more)
+Cohesion: 0.06
+Nodes (11): rank_math_get_breadcrumbs(), rank_math_get_seo_score(), rank_math_the_breadcrumbs(), rank_math_the_seo_score(), Flatsome_Shortcode_Image_Extractor, flatsome_get_block_id(), Rank_Math, WP_Seo (+3 more)
 
 ### Community 223 - "preformatted/block.json"
 Cohesion: 0.04
@@ -2798,7 +2785,7 @@ Nodes (48): apiVersion, attributes, content, category, __experimentalDefaultCont
 
 ### Community 224 - "WP_HTML_Open_Elements"
 Cohesion: 0.08
-Nodes (4): WP_HTML_Active_Formatting_Elements, WP_HTML_Open_Elements, WP_HTML_Processor_State, WP_HTML_Token
+Nodes (3): WP_HTML_Active_Formatting_Elements, WP_HTML_Open_Elements, WP_HTML_Token
 
 ### Community 226 - "components.js"
 Cohesion: 0.06
@@ -2806,7 +2793,7 @@ Nodes (37): _a(), aa(), ae(), bn(), bt(), ct(), Do(), dt() (+29 more)
 
 ### Community 227 - "Redirection"
 Cohesion: 0.04
-Nodes (6): Tracking, Monitor, Redirection, Redirections, UserAgentParser, parse_user_agent()
+Nodes (9): Link_Attributes, Url, Monitor, Redirection, Redirections, Product_Redirection, {closure#1}(), {closure#2}() (+1 more)
 
 ### Community 228 - "post-comments-form/block.json"
 Cohesion: 0.04
@@ -2824,6 +2811,10 @@ Nodes (47): apiVersion, attributes, content, linkTarget, category, gradients, te
 Cohesion: 0.04
 Nodes (47): apiVersion, attributes, className, isLink, linkTarget, shouldSyncIcon, width, category (+39 more)
 
+### Community 232 - "Polylang"
+Cohesion: 0.04
+Nodes (9): Polylang, Sitemap_WPCLI, XML, Cache_Watcher, Generator, Sitemap_XML, Stylesheet, Timezone (+1 more)
+
 ### Community 233 - "h"
 Cohesion: 0.08
 Nodes (33): An(), am(), cS(), em(), eS(), fn(), h(), _h() (+25 more)
@@ -2840,13 +2831,9 @@ Nodes (46): apiVersion, attributes, bracketType, default, enum, type, category, 
 Cohesion: 0.09
 Nodes (30): BrandHeader(), getBrandUrl(), BrandAvatar(), colorFromName(), CompetitorsTable(), CompetitorsView(), BrandsTable(), Reports() (+22 more)
 
-### Community 237 - "Application"
-Cohesion: 0.07
-Nodes (11): fluentMailCurrentUserCanManage(), fluentMailManageCapability(), fluentMailMix(), AdminMenuHandler, {closure#3}(), {closure#5}(), {closure#8}(), Converter (+3 more)
-
-### Community 238 - "AbstractApiBasedModel"
-Cohesion: 0.11
-Nodes (4): AbstractApiBasedModel, ResponseException, AbstractOpenAiCompatibleImageGenerationModel, AbstractOpenAiCompatibleTextGenerationModel
+### Community 238 - "er"
+Cohesion: 0.16
+Nodes (28): ar(), br(), Cr(), a(), u(), de(), dn(), dr() (+20 more)
 
 ### Community 239 - "letterSpacing"
 Cohesion: 0.07
@@ -2861,11 +2848,15 @@ Cohesion: 0.11
 Nodes (35): a(), c(), d(), e(), F(), n(), R(), h() (+27 more)
 
 ### Community 242 - "wp_strip_all_tags"
-Cohesion: 0.04
-Nodes (20): eztoc_wp_strip_all_tags(), KBDS_Homepage_Sections, applyFilters(), KBDS_Rental_Hub, matchRange(), syncSidebarLinks(), Sanitize_Settings, CMB2 (+12 more)
+Cohesion: 0.07
+Nodes (10): Sanitize_Settings, CMB2, kirki_show_upgrade_notification(), _wp_has_noncharacters_fallback(), _sanitize_text_fields(), wp_check_invalid_utf8(), wp_pre_kses_less_than(), wp_strip_all_tags() (+2 more)
+
+### Community 243 - "WP_Debug_Data"
+Cohesion: 0.13
+Nodes (10): WP_Debug_Data, get_dropins(), _get_dropins(), _wp_after_delete_font_family(), _wp_before_delete_font_face(), wp_font_dir(), wp_get_font_dir(), _wp_register_default_font_collections() (+2 more)
 
 ### Community 244 - "Handler"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (4): API, Handler, MicrosoftTokenTransport, OAuth2Provider
 
 ### Community 245 - "analyzer.js"
@@ -2876,21 +2867,21 @@ Nodes (41): Ai(), Br(), D(), Do(), ei(), F(), Ge(), go() (+33 more)
 Cohesion: 0.08
 Nodes (39): a(), ae(), B(), be(), C(), ce(), E(), ee() (+31 more)
 
-### Community 247 - "Envato_Theme_Setup_Wizard"
-Cohesion: 0.06
-Nodes (5): Envato_Theme_Setup_Wizard, envato_theme_setup_wizard(), 0.7.1, Kirki_Helper, kirki_get_option()
+### Community 247 - "WP_Interactivity_API"
+Cohesion: 0.08
+Nodes (4): _wp_expand_nav_menu_post_data(), Kirki_Helper, {closure#2}(), WP_Interactivity_API
 
 ### Community 248 - "r"
 Cohesion: 0.06
 Nodes (73): A(), aa(), ao(), bi(), bp(), s(), u(), bu() (+65 more)
 
 ### Community 249 - "nt"
-Cohesion: 0.10
-Nodes (58): aa(), ar(), at(), br(), ca(), cn(), Cr(), a() (+50 more)
+Cohesion: 0.08
+Nodes (53): an(), at(), Bs(), ca(), cn(), ee(), en(), fn() (+45 more)
 
-### Community 251 - "Admin_Helper"
-Cohesion: 0.03
-Nodes (12): Admin_Helper, Admin_Init, Admin_Menu, Bulk_Actions, Content_AI, Permissions, Admin, Bulk_Actions (+4 more)
+### Community 251 - ".action"
+Cohesion: 0.02
+Nodes (16): Elementor, Bulk_Actions, Lock_Modified_Date, Post_Columns, Post_Filters, Registration, Base, Analytics_Stats (+8 more)
 
 ### Community 252 - "mcp-oauth/composer.json"
 Cohesion: 0.04
@@ -2933,7 +2924,7 @@ Cohesion: 0.04
 Nodes (44): apiVersion, category, __experimentalDefaultControls, link, description, color, __experimentalDefaultControls, radius (+36 more)
 
 ### Community 262 - ".Analyze"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (4): AMFReader, AMFStream, AVCSequenceParameterSetReader, getid3_flv
 
 ### Community 263 - "Misc"
@@ -2961,8 +2952,8 @@ Cohesion: 0.05
 Nodes (43): ancestor, apiVersion, category, __experimentalDefaultControls, gradients, link, text, description (+35 more)
 
 ### Community 270 - "Connection"
-Cohesion: 0.08
-Nodes (4): Connection, AliasFacade, Container, FluentSmtpDb()
+Cohesion: 0.06
+Nodes (7): Connection, Exception, BaseAdapter, Mysql, AliasFacade, Container, {closure#1}()
 
 ### Community 271 - "ut"
 Cohesion: 0.06
@@ -2971,6 +2962,10 @@ Nodes (43): ae(), be(), bt(), ce(), ct(), de(), dt(), _e() (+35 more)
 ### Community 272 - "BrandDetail/index.js"
 Cohesion: 0.13
 Nodes (34): AnalysisRunDetail(), normalise(), BrandOverview(), BrandDetail(), OverviewView(), QueriesView(), SUB_TABS, TranscriptsView() (+26 more)
+
+### Community 273 - "WP_Customize_Setting"
+Cohesion: 0.06
+Nodes (7): Kirki_Settings_Repeater_Setting, Kirki_Setting_Site_Option, Kirki_Setting_User_Meta, WP_Customize_Setting, WP_Customize_Background_Image_Setting, WP_Customize_Custom_CSS_Setting, WP_Customize_Filter_Setting
 
 ### Community 274 - "text"
 Cohesion: 0.07
@@ -2985,12 +2980,16 @@ Cohesion: 0.07
 Nodes (20): bind(), _classCallCheck(), doResolve(), e(), s(), finale(), formatType(), getExtension() (+12 more)
 
 ### Community 277 - "WooCommerce"
-Cohesion: 0.09
-Nodes (10): Base, Opengraph, Sitemap, WC_Vars, WooCommerce, rank_math_get_breadcrumbs(), rank_math_get_seo_score(), rank_math_register_var_replacement() (+2 more)
+Cohesion: 0.12
+Nodes (4): BuddyPress, WC_Vars, WooCommerce, rank_math_register_var_replacement()
 
 ### Community 278 - "tCe"
 Cohesion: 0.22
 Nodes (8): eCe(), IVe(), r(), KSe(), e(), nCe(), Sy(), tCe()
+
+### Community 279 - "InvalidArgument"
+Cohesion: 0.07
+Nodes (7): Capability, InvalidArgument, Ipv6, Port, Session, Transport, InputValidator
 
 ### Community 280 - "x"
 Cohesion: 0.07
@@ -3004,9 +3003,13 @@ Nodes (37): a(), at(), B(), bt(), ct(), dt(), E(), F() (+29 more)
 Cohesion: 0.09
 Nodes (33): a(), at(), b(), Bt(), ct(), d(), et(), f() (+25 more)
 
+### Community 284 - "addPropertyDecorator"
+Cohesion: 0.08
+Nodes (16): addPropertyDecorator(), bezFunction(), createSizedArray(), CVCompElement(), CVMaskElement(), DashProperty(), extendPrototype(), HCompElement() (+8 more)
+
 ### Community 285 - "set_theme_mod"
-Cohesion: 0.05
-Nodes (21): flatsome_admin_bar_helper(), flatsome_facebook_connect_accounts(), Flatsome_Instagram, Flatsome_Upgrade, flatsome_facebook_accounts(), flatsome_get_block_list_by_id(), flatsome_get_fonts_dir(), flatsome_get_page_by_title() (+13 more)
+Cohesion: 0.08
+Nodes (10): Menu, Flatsome_Upgrade, flatsome_get_block_list_by_id(), flatsome_get_post_type_items(), flatsome_first_activation_state(), ux_list_products(), ux_maybe_add_category_args(), wc_custom_product_data_fields() (+2 more)
 
 ### Community 286 - "comment-template/block.json"
 Cohesion: 0.05
@@ -3021,12 +3024,12 @@ Cohesion: 0.10
 Nodes (27): AnalysesFilterBar(), STATUS_OPTIONS, Analyses(), DEFAULT_FILTERS, toRunRow(), writeFiltersToUrl(), App(), getTabs() (+19 more)
 
 ### Community 291 - "WordPress"
-Cohesion: 0.03
-Nodes (13): Registration, Watcher, Compatibility, Monitor_Redirection, Optimization, Ready, Role, Wizard_Step (+5 more)
+Cohesion: 0.04
+Nodes (10): get_home_path(), CMB2_Options, Option_Center, Role, Conditional, WordPress, Capability_Manager, Backup (+2 more)
 
-### Community 292 - "get_post_thumbnail_id"
-Cohesion: 0.09
-Nodes (15): Snippet, Breadcrumbs, PrimaryImage, Products_Page, block_core_post_template_uses_featured_image(), register_block_core_post_template(), render_block_core_post_template(), get_oembed_response_data_rich() (+7 more)
+### Community 292 - "AbstractApiBasedModelMetadataDirectory"
+Cohesion: 0.15
+Nodes (4): CachesDataInterface, WithDataCachingTrait, AbstractApiBasedModelMetadataDirectory, {closure#1}()
 
 ### Community 295 - "m"
 Cohesion: 0.05
@@ -3037,7 +3040,7 @@ Cohesion: 0.07
 Nodes (7): _applyDecoratedDescriptor(), disconnectedCallback(), HCameraElement(), m(), r(), s(), _typeof$2()
 
 ### Community 297 - "flatsome-child/functions.php"
-Cohesion: 0.10
+Cohesion: 0.08
 Nodes (6): {closure#1}(), {closure#18}(), {closure#2}(), {closure#8}(), add_ux_builder_post_type(), flatsome_ux_builder_setup()
 
 ### Community 298 - "elements"
@@ -3045,11 +3048,11 @@ Cohesion: 0.07
 Nodes (40): core/navigation, core/pullquote, core/quote, core/site-title, typography, palette, typography, typography (+32 more)
 
 ### Community 299 - "blocks/navigation.php"
-Cohesion: 0.10
-Nodes (16): block_core_navigation_add_directives_to_submenu(), block_core_navigation_block_contains_core_navigation(), block_core_navigation_block_tree_has_block_type(), block_core_navigation_build_css_colors(), block_core_navigation_build_css_font_sizes(), block_core_navigation_from_block_get_post_ids(), block_core_navigation_get_inner_blocks_from_unstable_location(), block_core_navigation_get_layout_custom_property_declarations() (+8 more)
+Cohesion: 0.11
+Nodes (15): block_core_navigation_add_directives_to_submenu(), block_core_navigation_block_contains_core_navigation(), block_core_navigation_block_tree_has_block_type(), block_core_navigation_build_css_colors(), block_core_navigation_build_css_font_sizes(), block_core_navigation_from_block_get_post_ids(), block_core_navigation_get_inner_blocks_from_unstable_location(), block_core_navigation_get_layout_custom_property_declarations() (+7 more)
 
 ### Community 300 - ".count"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (3): TagFilter, TagFilterNodeIterator, TagFilterStream
 
 ### Community 301 - "underscore.js"
@@ -3057,8 +3060,8 @@ Cohesion: 0.06
 Nodes (18): createIndexFinder(), debounce(), find(), findWhere(), first(), flatten(), flatten$1(), initial() (+10 more)
 
 ### Community 302 - "Base"
-Cohesion: 0.05
-Nodes (9): WP_Feed_Cache, SimplePie_Cache_Base, SimplePie_Cache_Memcache, SimplePie_Cache_Memcached, SimplePie_Cache, Base, Cache, Memcache (+1 more)
+Cohesion: 0.04
+Nodes (12): WP_Feed_Cache_Transient, WP_Feed_Cache, SimplePie_Cache_Base, SimplePie_Cache_DB, SimplePie_Cache_MySQL, SimplePie_Cache_Redis, SimplePie_Cache, Base (+4 more)
 
 ### Community 304 - "Tk"
 Cohesion: 0.08
@@ -3098,7 +3101,11 @@ Nodes (39): type, apiVersion, type, attributes, album, artist, blob, id (+31 mor
 
 ### Community 315 - "QueryBuilderHandler"
 Cohesion: 0.05
-Nodes (4): AliasFacade, JoinBuilder, NestedCriteria, QueryBuilderHandler
+Nodes (6): AliasFacade, JoinBuilder, NestedCriteria, QueryBuilderHandler, Transaction, TransactionHaltException
+
+### Community 316 - ".ucfirst"
+Cohesion: 0.06
+Nodes (3): MacroableTrait, Str, InstalledVersions
 
 ### Community 317 - "pU"
 Cohesion: 0.05
@@ -3125,8 +3132,8 @@ Cohesion: 0.11
 Nodes (4): 3.0.17, Kirki_Config, Kirki, Flatsome_Option
 
 ### Community 323 - "el"
-Cohesion: 0.15
-Nodes (32): ai(), an(), g(), Co(), ct(), dn(), el(), en() (+24 more)
+Cohesion: 0.11
+Nodes (53): ai(), v(), B(), bi(), ci(), Co(), D(), di() (+45 more)
 
 ### Community 324 - "wp-mixpanel/composer.json"
 Cohesion: 0.05
@@ -3138,11 +3145,11 @@ Nodes (37): typography, color, style, width, :active, border, color, :focus (+29
 
 ### Community 327 - "WP_Error"
 Cohesion: 0.01
-Nodes (112): Core_Upgrader, get_editable_user_ids(), wp_update_core(), copy_dir(), move_dir(), verify_file_md5(), wp_opcache_invalidate_directory(), _preload_old_requests_classes_and_interfaces() (+104 more)
+Nodes (156): get_sample_permalink(), get_inline_data(), eztoc_check_for_wp_json_request(), {closure#3}(), Rest_Helper, rank_math_1_0_277_2_delete_wap_application_passwords(), _build_block_template_result_from_post(), get_block_template() (+148 more)
 
-### Community 328 - "ParagonIE_Sodium_Core_AEGIS_State128L"
-Cohesion: 0.09
-Nodes (4): ParagonIE_Sodium_Core_AEGIS128L, ParagonIE_Sodium_Core_AEGIS256, ParagonIE_Sodium_Core_AEGIS_State128L, ParagonIE_Sodium_Core_AEGIS_State256
+### Community 328 - "cache.php"
+Cohesion: 0.11
+Nodes (11): wp_cache_switch_to_blog(), wp_cache_add_global_groups(), wp_cache_add_non_persistent_groups(), wp_cache_close(), wp_cache_flush(), wp_cache_flush_runtime(), wp_cache_init(), wp_cache_reset() (+3 more)
 
 ### Community 329 - "calendar/block.json"
 Cohesion: 0.05
@@ -3156,9 +3163,9 @@ Nodes (37): apiVersion, attributes, description, label, opensInNewTab, category,
 Cohesion: 0.05
 Nodes (37): apiVersion, attributes, displayMode, text, category, __experimentalDefaultControls, gradients, description (+29 more)
 
-### Community 332 - "get_the_author_meta"
-Cohesion: 0.08
-Nodes (28): Author, Author_Variables, __clear_multi_author_cache(), get_the_author(), get_the_author_link(), get_the_author_meta(), get_the_author_posts(), get_the_author_posts_link() (+20 more)
+### Community 332 - "Walker_Nav_Menu"
+Cohesion: 0.13
+Nodes (5): Walker_Nav_Menu_Edit, flatsome_wp_version_check(), FlatsomeNavDropdown, FlatsomeNavSidebar, Walker_Nav_Menu
 
 ### Community 334 - "webfontloader.js"
 Cohesion: 0.12
@@ -3176,10 +3183,6 @@ Nodes (36): apiVersion, attributes, midSize, category, __experimentalDefaultCont
 Cohesion: 0.05
 Nodes (36): apiVersion, attributes, label, category, background, __experimentalDefaultControls, text, description (+28 more)
 
-### Community 338 - "functions.facebook.php"
-Cohesion: 0.28
-Nodes (6): flatsome_facebook_cache_html(), flatsome_facebook_clear_cache(), flatsome_facebook_login_button_html(), flatsome_facebook_oauth_url(), of_options(), flatsome_api_url()
-
 ### Community 339 - "generalSettings.js"
 Cohesion: 0.09
 Nodes (28): at(), Be(), $e(), ee(), et(), Fe(), Ge(), i() (+20 more)
@@ -3189,8 +3192,8 @@ Cohesion: 0.07
 Nodes (23): an(), Cn(), de(), Dn(), fe(), fr(), Ge(), In() (+15 more)
 
 ### Community 341 - "CMB2_Field_Display"
-Cohesion: 0.09
-Nodes (17): CMB2_Display_Checkbox, CMB2_Display_Colorpicker, CMB2_Display_File, CMB2_Display_File_List, CMB2_Display_Multicheck, CMB2_Display_oEmbed, CMB2_Display_Select, CMB2_Display_Taxonomy_Multicheck (+9 more)
+Cohesion: 0.10
+Nodes (19): CMB2_Display_Checkbox, CMB2_Display_Colorpicker, CMB2_Display_File, CMB2_Display_File_List, CMB2_Display_Multicheck, CMB2_Display_oEmbed, CMB2_Display_Select, CMB2_Display_Taxonomy_Multicheck (+11 more)
 
 ### Community 342 - "grapes.json"
 Cohesion: 0.06
@@ -3200,24 +3203,24 @@ Nodes (35): core/post-comments, core/post-date, core/post-terms, core/site-title
 Cohesion: 0.09
 Nodes (4): IXR_Error, IXR_IntrospectionServer, IXR_Server, IXR_Value
 
-### Community 344 - "wp_json_encode"
-Cohesion: 0.03
-Nodes (18): Kirki_Panels_Nested_Panel, WP_Customize_Manager, WP_Customize_Nav_Menus, WP_Customize_Panel, wp_comment_form_unfiltered_html_nonce(), WP_Customize_Filter_Setting, WP_Customize_Nav_Menu_Setting, WP_Customize_Themes_Panel (+10 more)
+### Community 344 - "wp_update_nav_menu_item"
+Cohesion: 0.04
+Nodes (41): WP_Privacy_Policy_Content, wp_get_nav_menu_to_edit(), wp_nav_menu_update_menu_items(), wp_save_nav_menu_items(), did_action(), is_admin(), wp_add_privacy_policy_content(), flatsome_setup() (+33 more)
 
 ### Community 346 - ".var_export"
 Cohesion: 0.09
 Nodes (5): ActionScheduler_Exception, ActionScheduler_InvalidActionException, WP_Translation_File_MO, WP_Translation_File_PHP, WP_Translation_File
 
 ### Community 347 - "render_block_core_search"
-Cohesion: 0.19
-Nodes (13): post_comments_form_block_form_defaults(), register_block_core_post_comments_form(), apply_block_core_search_border_style(), apply_block_core_search_border_styles(), classnames_for_block_core_search(), get_border_color_classes_for_block_core_search(), get_color_classes_for_block_core_search(), get_typography_classes_for_block_core_search() (+5 more)
+Cohesion: 0.11
+Nodes (22): {closure#1}(), register_block_core_accordion_item(), block_core_query_disable_enhanced_pagination(), {closure#1}(), register_block_core_query(), apply_block_core_search_border_style(), apply_block_core_search_border_styles(), classnames_for_block_core_search() (+14 more)
 
 ### Community 348 - ".get_plugin_settings"
-Cohesion: 0.08
-Nodes (7): UploadFileHandler, CronInitiator, CronStatusManager, CronStatusViewer, DirectoryFilesFinder, CronConversionEndpoint, PathsFinder
+Cohesion: 0.05
+Nodes (10): UploadFileHandler, CronInitiator, CronStatusManager, {closure#1}(), CloudflareZonesEndpoint, CronConversionEndpoint, EndpointAbstract, RegenerateAttachmentEndpoint (+2 more)
 
 ### Community 349 - "Bulk_Upgrader_Skin"
-Cohesion: 0.10
+Cohesion: 0.12
 Nodes (4): Bulk_Plugin_Upgrader_Skin, Bulk_Theme_Upgrader_Skin, Bulk_Upgrader_Skin, TGMPA_Bulk_Installer_Skin
 
 ### Community 350 - "fontWeight"
@@ -3254,35 +3257,31 @@ Nodes (34): 1909(), a(), c(), d(), h(), m(), u(), b() (+26 more)
 
 ### Community 358 - "GenerativeAiOperation"
 Cohesion: 0.08
-Nodes (10): OperationInterface, GenerativeAiOperation, OperationStateEnum, ProviderOperationsHandlerInterface, ProviderWithOperationsHandlerInterface, ImageGenerationOperationModelInterface, SpeechGenerationOperationModelInterface, TextGenerationOperationModelInterface (+2 more)
+Nodes (9): OperationInterface, GenerativeAiOperation, OperationStateEnum, ProviderOperationsHandlerInterface, ImageGenerationOperationModelInterface, SpeechGenerationOperationModelInterface, TextGenerationOperationModelInterface, TextToSpeechConversionOperationModelInterface (+1 more)
 
 ### Community 359 - "ActionScheduler_WPCLI_Command"
-Cohesion: 0.05
-Nodes (10): ActionScheduler_WPCLI_Command, Cancel_Command, Action_Command, Create_Command, Delete_Command, Generate_Command, Get_Command, List_Command (+2 more)
+Cohesion: 0.04
+Nodes (11): Commands, ActionScheduler_WPCLI_Command, Cancel_Command, Action_Command, Create_Command, Delete_Command, Generate_Command, Get_Command (+3 more)
 
 ### Community 362 - "Kirki_Init"
-Cohesion: 0.11
-Nodes (4): 3.0.7, Kirki_Init, Kirki_Panel, Kirki_Section
+Cohesion: 0.07
+Nodes (5): 3.0.7, Kirki_Init, Kirki_Panel, Kirki_Section, Kirki_Util
 
 ### Community 363 - "630"
 Cohesion: 0.09
 Nodes (14): 630(), At(), C(), ce(), It(), m(), q(), S() (+6 more)
 
 ### Community 364 - "Hooks"
-Cohesion: 0.08
-Nodes (8): WP_HTTP_Requests_Hooks, Auth, Basic, ArgumentCount, HookManager, Hooks, Http, Proxy
+Cohesion: 0.09
+Nodes (7): WP_HTTP_Requests_Hooks, Auth, Basic, HookManager, Hooks, Http, Proxy
 
 ### Community 366 - "modern/theme.min.js"
 Cohesion: 0.11
 Nodes (22): a(), c(), cr(), ct(), d(), dr(), e(), f() (+14 more)
 
 ### Community 367 - "ux_builder_is_active"
-Cohesion: 0.18
-Nodes (9): ux_builder_path(), ux_builder_is_active(), ux_builder_is_doing_GET_ajax(), ux_builder_is_doing_POST_ajax(), ux_builder_is_doing_shortcode(), ux_builder_is_editor(), ux_builder_is_iframe(), ux_builder_is_saving() (+1 more)
-
-### Community 369 - ".is_enabled"
-Cohesion: 0.23
-Nodes (4): wpm_apply_filters_typed(), wpm_apply_filters_typesafe(), wpm_is_type(), ServerRegistrar
+Cohesion: 0.08
+Nodes (10): ux_builder_path(), ux_builder_is_active(), ux_builder_is_doing_GET_ajax(), ux_builder_is_doing_POST_ajax(), ux_builder_is_doing_shortcode(), ux_builder_is_editor(), ux_builder_is_iframe(), ux_builder_is_saving() (+2 more)
 
 ### Community 370 - "Links.js"
 Cohesion: 0.14
@@ -3292,8 +3291,16 @@ Nodes (22): fetchData(), useTableData(), getTabFromHash(), getTabs(), LinksPage(
 Cohesion: 0.12
 Nodes (25): activate(), adjust(), afterScroll(), deactivate(), fadeIn(), fadeInAdminBar(), fadeInSlug(), fadeOut() (+17 more)
 
-### Community 375 - "connectors.php"
+### Community 372 - "ActionScheduler_QueueRunner"
 Cohesion: 0.12
+Nodes (3): ActionScheduler_Lock, ActionScheduler_OptionLock, ActionScheduler_QueueRunner
+
+### Community 374 - "wp-includes/plugin.php"
+Cohesion: 0.12
+Nodes (8): ezTOC_Admin, apply_filters(), do_action(), has_filter(), remove_all_actions(), remove_all_filters(), remove_filter(), _wp_call_all_hook()
+
+### Community 375 - "connectors.php"
+Cohesion: 0.10
 Nodes (19): wp_supports_ai(), WP_Connector_Registry, {closure#3}(), _wp_connectors_get_api_key_source(), wp_connectors_get_application_password_credentials(), _wp_connectors_get_connector_script_module_data(), _wp_connectors_init(), _wp_connectors_is_ai_api_key_valid() (+11 more)
 
 ### Community 376 - "attributes"
@@ -3325,16 +3332,16 @@ Cohesion: 0.07
 Nodes (31): core/button, color, :hover, spacing, background, palette, text, variations (+23 more)
 
 ### Community 386 - "navigation-link.php"
-Cohesion: 0.14
-Nodes (11): block_core_navigation_link_build_css_font_sizes(), block_core_navigation_link_filter_variations(), block_core_navigation_link_maybe_urldecode(), block_core_navigation_link_render_submenu_icon(), register_block_core_navigation_link(), render_block_core_navigation_link(), block_core_shared_navigation_item_should_render(), block_core_shared_navigation_render_submenu_icon() (+3 more)
+Cohesion: 0.13
+Nodes (15): wp_apply_typography_support(), wp_get_computed_fluid_typography_value(), wp_get_typography_font_size_value(), wp_get_typography_value_and_unit(), wp_typography_get_preset_inline_style_value(), block_core_navigation_link_build_css_font_sizes(), block_core_navigation_link_build_variations(), block_core_navigation_link_filter_variations() (+7 more)
 
 ### Community 387 - "tab-panels/block.json"
 Cohesion: 0.06
 Nodes (31): allowedBlocks, apiVersion, category, background, __experimentalDefaultControls, heading, link, text (+23 more)
 
 ### Community 389 - "System_Command"
-Cohesion: 0.10
-Nodes (5): action_scheduler_initialize_3_dot_9_dot_3(), action_scheduler_register_3_dot_9_dot_3(), ActionScheduler_SystemInformation, ActionScheduler_Versions, System_Command
+Cohesion: 0.07
+Nodes (7): action_scheduler_initialize_3_dot_9_dot_3(), action_scheduler_register_3_dot_9_dot_3(), ActionScheduler_AdminView, ActionScheduler_SystemInformation, ActionScheduler_Versions, ActionScheduler_wcSystemStatus, System_Command
 
 ### Community 390 - "File"
 Cohesion: 0.14
@@ -3345,36 +3352,36 @@ Cohesion: 0.09
 Nodes (21): _assertThisInitialized(), _classCallCheck(), Clipboard(), clipboard_typeof(), closest(), _createClass(), _createSuper(), _defineProperties() (+13 more)
 
 ### Community 392 - "r"
-Cohesion: 0.16
-Nodes (26): 3653(), a(), c(), d(), f(), h(), i(), l() (+18 more)
+Cohesion: 0.13
+Nodes (31): 3653(), a(), c(), d(), f(), h(), i(), l() (+23 more)
 
 ### Community 393 - "Collection"
 Cohesion: 0.11
 Nodes (5): Collection, Components, PostAttributesOptions, PostMetaOptions, Templates
 
-### Community 395 - ".run"
-Cohesion: 0.09
-Nodes (3): Commands, ActionScheduler_WPCLI_Clean_Command, ActionScheduler_WPCLI_Scheduler_command
+### Community 394 - "ClassLoader"
+Cohesion: 0.06
+Nodes (4): ComposerAutoloaderInit9b719a7d374be78de74c2068943692fe, {closure#1}(), ComposerStaticInit9b719a7d374be78de74c2068943692fe, ClassLoader
+
+### Community 395 - "ActionScheduler_Abstract_QueueRunner"
+Cohesion: 0.08
+Nodes (5): ActionScheduler_Abstract_QueueRunner, ActionScheduler_Compatibility, ActionScheduler_WPCLI_QueueRunner, ActionScheduler_WPCLI_Scheduler_command, ActionScheduler_Abstract_QueueRunner_Deprecated
 
 ### Community 396 - "admin.min.js"
 Cohesion: 0.09
 Nodes (20): disableScrolling(), enableScrolling(), ez_toc_clipboard(), ez_toc_outFunc(), ezTocSettingsTabsFixed(), i(), a(), c() (+12 more)
 
 ### Community 397 - "ContentProcessor"
-Cohesion: 0.11
-Nodes (3): ContentProcessor, Link, Storage
+Cohesion: 0.08
+Nodes (4): ContentProcessor, Link, Storage, Classifier
 
 ### Community 398 - "Error_Log"
-Cohesion: 0.24
+Cohesion: 0.20
 Nodes (3): Error_Log, POP3, logIO()
 
-### Community 399 - "Exception"
-Cohesion: 0.13
-Nodes (5): Exception, BaseAdapter, Mysql, CMB2_Hookup_Base, {closure#1}()
-
 ### Community 400 - "select2.js"
-Cohesion: 0.08
-Nodes (9): AjaxAdapter(), callDep(), countResults(), hasProp(), makeNormalize(), makeRelParts(), MinimumResultsForSearch(), normalize() (+1 more)
+Cohesion: 0.07
+Nodes (10): AjaxAdapter(), callDep(), countResults(), hasProp(), makeNormalize(), makeRelParts(), MinimumResultsForSearch(), normalize() (+2 more)
 
 ### Community 401 - "text"
 Cohesion: 0.09
@@ -3393,12 +3400,16 @@ Cohesion: 0.12
 Nodes (23): autosave(), autosaveLocal(), checkPost(), compare(), getSavedPostData(), getStorage(), restorePost(), run() (+15 more)
 
 ### Community 405 - "jquery.min.js"
-Cohesion: 0.10
-Nodes (20): Ae(), B(), Be(), F(), fe(), Ge(), ht(), it() (+12 more)
+Cohesion: 0.11
+Nodes (19): Ne(), Ae(), B(), Be(), $e(), fe(), Ge(), He() (+11 more)
 
 ### Community 406 - "jquery.imgareaselect.js"
 Cohesion: 0.24
 Nodes (30): adjust(), areaMouseDown(), areaMouseMove(), cancelSelection(), div(), docMouseUp(), doMove(), doResize() (+22 more)
+
+### Community 407 - ".get_posts"
+Cohesion: 0.12
+Nodes (6): DoShortcode, Posts, PostSaver, Terms, WpAttachment, flatsome_clean()
 
 ### Community 409 - "ref_wordpress_element"
 Cohesion: 0.10
@@ -3407,10 +3418,6 @@ Nodes (4): Question, renderQuestions(), Step, renderSteps()
 ### Community 412 - "wp-admin/js/common.js"
 Cohesion: 0.09
 Nodes (19): clearErrorState(), deprecatedProperty(), deprecateL10nObject(), fireOnce(), getDecisionLabel(), getIncompleteDecisions(), getViewportWidth(), hasNoSelectedUser() (+11 more)
-
-### Community 413 - "mb_strlen"
-Cohesion: 0.11
-Nodes (3): Html2Text, mb_strlen(), mb_substr()
 
 ### Community 414 - "Hv"
 Cohesion: 0.11
@@ -3421,12 +3428,12 @@ Cohesion: 0.11
 Nodes (26): ca(), ie(), ma(), ae(), B(), C(), d(), E() (+18 more)
 
 ### Community 418 - "selectWoo.js"
-Cohesion: 0.07
-Nodes (10): AjaxAdapter(), callDep(), countResults(), hasProp(), makeNormalize(), makeRelParts(), MinimumResultsForSearch(), normalize() (+2 more)
+Cohesion: 0.08
+Nodes (9): AjaxAdapter(), callDep(), countResults(), hasProp(), makeNormalize(), makeRelParts(), MinimumResultsForSearch(), normalize() (+1 more)
 
 ### Community 419 - "Option"
-Cohesion: 0.09
-Nodes (4): GroupOption, ImageOption, SelectOption, Option
+Cohesion: 0.08
+Nodes (5): GroupOption, ImageOption, SelectOption, OnChangeHandler, Option
 
 ### Community 420 - "fontStyle"
 Cohesion: 0.10
@@ -3458,11 +3465,11 @@ Nodes (29): core/comment-author-name, core/comment-edit-link, core/comment-reply
 
 ### Community 429 - "TGM_Plugin_Activation"
 Cohesion: 0.04
-Nodes (10): eztoc_settings_sticky_func_nonpro(), load_tgm_plugin_activation(), TGM_Bulk_Installer, TGM_Bulk_Installer_Skin, TGM_Plugin_Activation, tgmpa(), TGMPA_List_Table, tgmpa_load_bulk_installer() (+2 more)
+Nodes (8): load_tgm_plugin_activation(), TGM_Bulk_Installer, TGM_Bulk_Installer_Skin, TGM_Plugin_Activation, TGMPA_Bulk_Installer, TGMPA_List_Table, tgmpa_load_bulk_installer(), TGMPA_Utils
 
-### Community 431 - "actions/actions.php"
-Cohesion: 0.26
-Nodes (9): ux_builder_admin_bar_link(), ux_builder_admin_setup(), ux_builder_edit_form_top(), ux_builder_meta_boxes(), ux_builder_page_row_actions(), ux_builder_rest_api_init(), ux_builder_row_actions(), get_ux_builder_post_types() (+1 more)
+### Community 431 - "register_setting"
+Cohesion: 0.12
+Nodes (14): add_option_update_handler(), add_allowed_options(), option_update_filter(), add_settings_field(), _delete_custom_logo_on_remove_site_logo(), _delete_site_logo_on_remove_custom_logo(), _delete_site_logo_on_remove_custom_logo_on_setup_theme(), _delete_site_logo_on_remove_theme_mods() (+6 more)
 
 ### Community 432 - "t"
 Cohesion: 0.14
@@ -3472,13 +3479,17 @@ Nodes (23): ao(), co(), G(), l(), lo(), q(), t(), W() (+15 more)
 Cohesion: 0.10
 Nodes (6): dt, i(), o, s(), Vt, z
 
+### Community 434 - ".handle_request"
+Cohesion: 0.12
+Nodes (3): KBDS_Chi_Can_Router, Endpoints, Http404Trait
+
 ### Community 435 - "Kirki_Fonts"
 Cohesion: 0.08
 Nodes (5): 3.0.24, 3.0.4, Kirki_Modules_CSS_Generator, Kirki_Fonts_Google, Kirki_Fonts
 
-### Community 436 - "get_option"
-Cohesion: 0.02
-Nodes (190): wp_dashboard_cached_rss_widget(), add_option_update_handler(), list_files(), populate_network_meta(), get_media_states(), get_settings_errors(), _media_states(), install_themes_feature_list() (+182 more)
+### Community 436 - "wp_get_theme"
+Cohesion: 0.03
+Nodes (87): Custom_Image_Header, get_media_states(), Kirki_Panels_Nested_Panel, WP_Customize_Panel, wp_comment_form_unfiltered_html_nonce(), WP_Customize_Header_Image_Setting, WP_Customize_Nav_Menus_Panel, WP_Customize_Themes_Panel (+79 more)
 
 ### Community 437 - "supports"
 Cohesion: 0.07
@@ -3488,9 +3499,9 @@ Nodes (27): apiVersion, attributes, originalContent, originalName, originalUndel
 Cohesion: 0.07
 Nodes (27): apiVersion, attributes, label, rel, service, url, category, description (+19 more)
 
-### Community 439 - "is_customize_preview"
-Cohesion: 0.06
-Nodes (24): {closure#1}(), Kirki_Modules_Webfonts_Async, Kirki_Modules_Webfonts_Embed, Kirki_Modules_Webfonts, flatsome_ajax_search(), flatsome_ajax_search_catalog_visibility(), flatsome_ajax_search_get_products(), flatsome_ajax_search_posts() (+16 more)
+### Community 439 - "Kirki_Modules_Webfonts_Embed"
+Cohesion: 0.13
+Nodes (3): Kirki_Modules_Webfonts_Async, Kirki_Modules_Webfonts_Embed, Kirki_Modules_Webfonts
 
 ### Community 440 - "6666"
 Cohesion: 0.21
@@ -3504,13 +3515,17 @@ Nodes (12): AnchorPosition_getPageOffsetLeft(), AnchorPosition_getPageOffsetTop(
 Cohesion: 0.09
 Nodes (11): AnchorPosition_getPageOffsetLeft(), AnchorPosition_getPageOffsetTop(), AnchorPosition_getWindowOffsetLeft(), AnchorPosition_getWindowOffsetTop(), ColorPicker(), ColorPicker_pickColor(), getAnchorPosition(), getAnchorWindowPosition() (+3 more)
 
-### Community 445 - "twentytwentyfive/functions.php"
-Cohesion: 0.09
-Nodes (20): twentytwentyfive_editor_style(), twentytwentyfive_enqueue_styles(), twentytwentyfive_format_binding(), twentytwentyfive_pattern_categories(), twentytwentyfive_post_format_setup(), twentytwentyfive_register_block_bindings(), twentytwentyfour_block_styles(), twentytwentyfour_block_stylesheets() (+12 more)
+### Community 444 - ".validate_bearer_token"
+Cohesion: 0.12
+Nodes (3): JWT, SecretManager, OAuthHttpTransport
 
-### Community 447 - "Admin"
-Cohesion: 0.05
-Nodes (8): KBDS_Chi_Can_Router, Admin, Admin_Breadcrumbs, Admin_Dashboard_Nav, Notification_Center, Notification, rank_math_1_0_238_flush_rules(), flush_rewrite_rules()
+### Community 445 - "twentytwentyfive/functions.php"
+Cohesion: 0.08
+Nodes (21): twentytwentyfive_block_styles(), twentytwentyfive_editor_style(), twentytwentyfive_enqueue_styles(), twentytwentyfive_format_binding(), twentytwentyfive_pattern_categories(), twentytwentyfive_register_block_bindings(), twentytwentyfour_block_styles(), twentytwentyfour_block_stylesheets() (+13 more)
+
+### Community 448 - "ClassLoader"
+Cohesion: 0.06
+Nodes (4): ComposerAutoloaderInit977a71a7bb63d9fc0c8d6b8913a12a29, {closure#1}(), ComposerStaticInit977a71a7bb63d9fc0c8d6b8913a12a29, ClassLoader
 
 ### Community 449 - "Kirki_Output"
 Cohesion: 0.11
@@ -3532,6 +3547,10 @@ Nodes (27): core/comment-edit-link, core/comment-reply-link, core/comments-pagin
 Cohesion: 0.07
 Nodes (26): apiVersion, attributes, customText, noTeaser, category, default, role, type (+18 more)
 
+### Community 455 - "ParagonIE_Sodium_Core32_Int32"
+Cohesion: 0.07
+Nodes (3): ParagonIE_Sodium_Core32_HSalsa20, ParagonIE_Sodium_Core32_Int32, ParagonIE_Sodium_Core32_XSalsa20
+
 ### Community 456 - "plupload.js"
 Cohesion: 0.12
 Nodes (20): 2.2.6, bindEventListeners(), calc(), calcFile(), filterFile(), getRUID(), normalizeCaps(), onBeforeUpload() (+12 more)
@@ -3540,13 +3559,9 @@ Nodes (20): 2.2.6, bindEventListeners(), calc(), calcFile(), filterFile(), getRU
 Cohesion: 0.09
 Nodes (25): cssnano, postcss, postcss-cli, @wordpress/browserslist-config, author, browserslist, bugs, url (+17 more)
 
-### Community 459 - "_deprecated_constructor"
-Cohesion: 0.19
-Nodes (4): _deprecated_constructor(), Translation_Entry, POMO_CachedFileReader, POMO_CachedIntFileReader
-
-### Community 461 - "ux_builder_editor_data"
-Cohesion: 0.09
-Nodes (13): {closure#1}(), {closure#2}(), {closure#4}(), ux_builder_editor_data(), ux_builder_enqueue_editor_assets(), {closure#4}(), {closure#6}(), {closure#7}() (+5 more)
+### Community 461 - ".do_action"
+Cohesion: 0.05
+Nodes (19): Assets, Options_Machine, of_get_options(), of_head(), of_option_setup(), of_save_options(), of_ajax_callback(), optionsframework_add_admin() (+11 more)
 
 ### Community 463 - "r"
 Cohesion: 0.11
@@ -3575,6 +3590,10 @@ Nodes (26): default, type, default, type, attributes, allowResize, aspectRatio, 
 ### Community 470 - "cb"
 Cohesion: 0.13
 Nodes (26): baseIteratee(), cb(), contains(), createPredicateIndexFinder(), createReduce(), each(), every(), filter() (+18 more)
+
+### Community 472 - "Reporting"
+Cohesion: 0.17
+Nodes (3): fluentMailDb(), FluentSmtpDb(), Reporting
 
 ### Community 473 - "heartbeat.js"
 Cohesion: 0.18
@@ -3632,10 +3651,6 @@ Nodes (9): AnalysesTable(), BrandTopbar(), Button(), PageTopbar(), StartTime, St
 Cohesion: 0.08
 Nodes (40): append(), aR(), doCreateChildren(), eR(), expand(), fJ(), Fn(), g1() (+32 more)
 
-### Community 491 - "Tracking"
-Cohesion: 0.06
-Nodes (3): WPMedia_Mixpanel, Tracking, TrackingPlugin
-
 ### Community 492 - "faq/assets/js/index.js"
 Cohesion: 0.15
 Nodes (17): a(), c(), d(), E(), i(), j(), m(), n() (+9 more)
@@ -3653,24 +3668,28 @@ Cohesion: 0.09
 Nodes (23): _assertThisInitialized(), _construct(), _createSuper(), _defineProperty(), e$5(), _get(), _getPrototypeOf(), _inherits() (+15 more)
 
 ### Community 496 - "MultipleSelection"
-Cohesion: 0.14
-Nodes (3): MultipleSelection(), Placeholder(), SingleSelection()
+Cohesion: 0.12
+Nodes (4): HidePlaceholder(), MultipleSelection(), Placeholder(), SingleSelection()
 
 ### Community 497 - "SelectAdapter"
 Cohesion: 0.13
 Nodes (4): ArrayAdapter(), SelectAdapter(), Tags(), Tokenizer()
 
 ### Community 498 - "Utils"
-Cohesion: 0.12
-Nodes (6): BaseConstructor(), ctr(), Defaults(), getMethods(), Utils, Options()
+Cohesion: 0.09
+Nodes (7): BaseAdapter(), BaseConstructor(), ctr(), Defaults(), getMethods(), Utils, Options()
+
+### Community 499 - "WP_Meta_Query"
+Cohesion: 0.09
+Nodes (4): Fix_Runner, Fix_Site_SEO, WP_Meta_Query, get_meta_sql()
 
 ### Community 500 - "Kirki_Color"
-Cohesion: 0.08
-Nodes (9): Kirki_Sanitize_Values, Kirki_Toolkit, Kirki(), kirki_get_brightness(), kirki_get_rgb(), kirki_get_rgba(), kirki_sanitize_hex(), kirki() (+1 more)
+Cohesion: 0.06
+Nodes (12): 0.7.1, Kirki_Sanitize_Values, Kirki_Toolkit, Kirki(), kirki_get_brightness(), kirki_get_option(), kirki_get_rgb(), kirki_get_rgba() (+4 more)
 
 ### Community 501 - "WP_Block_Parser"
-Cohesion: 0.12
-Nodes (6): FL_LazyLoad_Images, flatsome_woocommerce_subcategory_thumbnail(), wp_strip_custom_css_from_blocks(), WP_Block_Parser_Block, WP_Block_Parser_Frame, WP_Block_Parser
+Cohesion: 0.20
+Nodes (4): wp_strip_custom_css_from_blocks(), WP_Block_Parser_Block, WP_Block_Parser_Frame, WP_Block_Parser
 
 ### Community 502 - "text"
 Cohesion: 0.12
@@ -3708,9 +3727,13 @@ Nodes (4): SimplePie_Content_Type_Sniffer, SimplePie_Parse_Date, Sniffer, Date
 Cohesion: 0.11
 Nodes (10): addAutosaveRestoreNotification(), disableInstallButtons(), disableSwitchButtons(), dismissAutosave(), getAutosaveRestorationUrl(), isCleanState(), requestClose(), startAutosaving() (+2 more)
 
-### Community 513 - ".post"
-Cohesion: 0.03
-Nodes (8): Top_Keywords_Runner, AJAX, Stats, Base, Inspections, Jobs, Objects, Workflow
+### Community 513 - "Stats"
+Cohesion: 0.02
+Nodes (14): Get_Top_Keywords, Top_Keywords_Runner, AJAX, Analytics_Common, Email_Reports, Keywords, Objects, Posts (+6 more)
+
+### Community 514 - "export_wp"
+Cohesion: 0.32
+Nodes (13): export_wp(), wxr_authors_list(), wxr_cat_name(), wxr_category_description(), wxr_cdata(), wxr_nav_menu_terms(), wxr_post_taxonomy(), wxr_site_url() (+5 more)
 
 ### Community 515 - "n"
 Cohesion: 0.16
@@ -3719,10 +3742,6 @@ Nodes (22): a(), n(), i(), kn(), o(), u(), la(), M() (+14 more)
 ### Community 517 - "r"
 Cohesion: 0.18
 Nodes (17): bt(), ct(), de(), gt(), ht(), i(), kt(), le() (+9 more)
-
-### Community 518 - ".enqueue"
-Cohesion: 0.11
-Nodes (3): WPMedia_Producers_MixpanelEvents, WPMedia_Producers_MixpanelGroups, WPMedia_Producers_MixpanelPeople
 
 ### Community 519 - "S"
 Cohesion: 0.09
@@ -3733,8 +3752,8 @@ Cohesion: 0.12
 Nodes (17): A(), B(), C(), D(), Da(), E(), ea(), F() (+9 more)
 
 ### Community 522 - "Context"
-Cohesion: 0.10
-Nodes (5): Endpoints, HealthCheck, Http404Trait, Context, Server
+Cohesion: 0.07
+Nodes (8): wpm_apply_filters_typed(), wpm_apply_filters_typesafe(), wpm_is_type(), HealthCheck, Bootstrap, Context, Server, ServerRegistrar
 
 ### Community 523 - "button"
 Cohesion: 0.11
@@ -3757,28 +3776,28 @@ Cohesion: 0.09
 Nodes (22): apiVersion, attributes, id, idBase, instance, category, description, editorStyle (+14 more)
 
 ### Community 528 - "array_is_list"
-Cohesion: 0.18
-Nodes (7): WP_View_Config_Data, array_is_list(), _wp_get_default_posttype_form(), wp_get_entity_view_config(), wp_get_entity_view_config_hook_name(), _wp_get_entity_view_config_posttype_page(), _wp_get_entity_view_config_posttype_wp_template_part()
+Cohesion: 0.14
+Nodes (8): WP_View_Config_Data, array_is_list(), _wp_get_default_posttype_form(), wp_get_entity_view_config(), wp_get_entity_view_config_hook_name(), _wp_get_entity_view_config_posttype_page(), _wp_get_entity_view_config_posttype_wp_block(), _wp_get_entity_view_config_posttype_wp_template_part()
 
 ### Community 529 - "apply_filters_deprecated"
-Cohesion: 0.08
-Nodes (20): media_buttons(), get_block_bindings_supported_attributes(), get_allowed_block_types(), get_block_categories(), get_block_editor_settings(), get_classic_theme_supports_block_editor_settings(), get_default_block_categories(), get_default_block_editor_settings() (+12 more)
+Cohesion: 0.17
+Nodes (4): WP_Font_Face_Resolver, WP_Font_Face, wp_print_font_faces(), wp_print_font_faces_from_style_variations()
 
 ### Community 530 - "htmlhint.js"
-Cohesion: 0.11
-Nodes (19): B(), Y(), Z(), constructor(), e(), error(), fire(), format() (+11 more)
+Cohesion: 0.13
+Nodes (16): Y(), constructor(), e(), error(), fire(), format(), info(), le() (+8 more)
 
 ### Community 531 - "O"
-Cohesion: 0.12
-Nodes (40): lp(), rp(), A(), ae(), D(), E(), ea(), es() (+32 more)
+Cohesion: 0.17
+Nodes (31): lp(), rp(), A(), ae(), E(), ea(), es(), fr() (+23 more)
 
 ### Community 533 - "SwitchEditors"
 Cohesion: 0.18
 Nodes (21): SwitchEditors(), addHTMLBookmarkInTextAreaContent(), adjustTextAreaSelectionCursors(), autop(), findBookmarkedPosition(), fixTextAreaContent(), focusHTMLBookmarkInVisualEditor(), getContainingTagInfo() (+13 more)
 
 ### Community 534 - "Bootstrap.php"
-Cohesion: 0.17
-Nodes (7): AuthorizeCallback, AuthorizeEndpoint, ConsentEndpoint, RevokeEndpoint, Rewrite, Router, Render
+Cohesion: 0.13
+Nodes (9): AuthorizeCallback, AuthorizeEndpoint, ConsentEndpoint, ParseBodyTrait, RevokeEndpoint, Rewrite, Router, TokenEndpoint (+1 more)
 
 ### Community 535 - "options"
 Cohesion: 0.14
@@ -3792,13 +3811,17 @@ Nodes (18): a(), fo(), a(), p(), s(), go(), i(), ko() (+10 more)
 Cohesion: 0.12
 Nodes (19): aa(), at(), da(), e(), ee(), fa(), ge(), ja() (+11 more)
 
+### Community 539 - "MethodFactory"
+Cohesion: 0.05
+Nodes (7): DirectoryFactory, MethodFactory, OptionIntegrator, OptionInterface, OptionsAggregator, SupportedDirectoriesOption, OptionsManager
+
 ### Community 540 - "N"
 Cohesion: 0.14
 Nodes (3): E, N, V
 
-### Community 541 - "breakpoints.php"
-Cohesion: 0.19
-Nodes (15): ux_builder_register_breakpoints(), add_ux_builder_breakpoint(), get_default_ux_builder_breakpoint(), get_default_ux_builder_breakpoint_index(), get_ux_builder_breakpoint_index(), get_ux_builder_breakpoints(), get_ux_builder_breakpoints_array(), set_default_ux_builder_breakpoint() (+7 more)
+### Community 541 - "function-global.php"
+Cohesion: 0.04
+Nodes (50): flatsome_maintenance_admin_notice(), ux_builder_admin_bar_link(), ux_builder_admin_setup(), ux_builder_edit_form_top(), ux_builder_meta_boxes(), ux_builder_page_row_actions(), ux_builder_register_breakpoints(), ux_builder_register_post_types() (+42 more)
 
 ### Community 542 - "Kirki_Field_Select"
 Cohesion: 0.09
@@ -3809,16 +3832,16 @@ Cohesion: 0.16
 Nodes (22): typography, typography, h1, h2, h3, h4, h5, h6 (+14 more)
 
 ### Community 544 - "WP_Speculation_Rules"
-Cohesion: 0.21
-Nodes (7): WP_Speculation_Rules, {closure#1}(), wp_get_speculation_rules(), wp_get_speculation_rules_configuration(), wp_get_speculation_rules_default_configuration(), wp_get_speculative_loading_override(), wp_print_speculation_rules()
+Cohesion: 0.16
+Nodes (9): WP_Speculation_Rules, {closure#1}(), WP_URL_Pattern_Prefixer, {closure#1}(), wp_get_speculation_rules(), wp_get_speculation_rules_configuration(), wp_get_speculation_rules_default_configuration(), wp_get_speculative_loading_override() (+1 more)
 
 ### Community 545 - "6895"
 Cohesion: 0.25
 Nodes (22): 6895(), a(), b(), c(), d(), f(), g(), h() (+14 more)
 
 ### Community 546 - ".get_settings"
-Cohesion: 0.01
-Nodes (30): Taxonomy_Screen, Sitemap, Frontend_SEO_Score, Term, User, Shortcodes, Archive, Author (+22 more)
+Cohesion: 0.03
+Nodes (13): Frontend_SEO_Score, Shortcodes, Taxonomy, LLMS_Txt, Local_Seo, Products_Page, Authors, Posts (+5 more)
 
 ### Community 548 - "v"
 Cohesion: 0.10
@@ -3840,9 +3863,9 @@ Nodes (21): a(), de(), e(), eo(), I(), J(), Kn(), kr() (+13 more)
 Cohesion: 0.15
 Nodes (19): A(), Ae(), _e(), fe(), h(), i(), n(), O() (+11 more)
 
-### Community 555 - "ristretto255.php"
-Cohesion: 0.09
-Nodes (15): sodium_increment(), sodium_crypto_core_ristretto255_add(), sodium_crypto_core_ristretto255_from_hash(), sodium_crypto_core_ristretto255_is_valid_point(), sodium_crypto_core_ristretto255_random(), sodium_crypto_core_ristretto255_scalar_add(), sodium_crypto_core_ristretto255_scalar_complement(), sodium_crypto_core_ristretto255_scalar_mul() (+7 more)
+### Community 555 - "schema.php"
+Cohesion: 0.25
+Nodes (13): install_network(), populate_roles(), populate_roles_160(), populate_roles_210(), populate_roles_230(), populate_roles_250(), populate_roles_260(), populate_roles_270() (+5 more)
 
 ### Community 556 - "ActivateTrialModal.js"
 Cohesion: 0.19
@@ -3873,8 +3896,12 @@ Cohesion: 0.12
 Nodes (4): CloseOnSelect(), InfiniteScroll(), MaximumInputLength(), MinimumInputLength()
 
 ### Community 563 - "MultipleSelection"
-Cohesion: 0.12
-Nodes (4): HidePlaceholder(), MultipleSelection(), Placeholder(), SingleSelection()
+Cohesion: 0.14
+Nodes (3): MultipleSelection(), Placeholder(), SingleSelection()
+
+### Community 564 - "Date"
+Cohesion: 0.06
+Nodes (8): KBDS_Backup_Manager, Date, KML_File, Product_Edd, Product, Product_WooCommerce, WC_Attributes, flatsome_show_current_year()
 
 ### Community 566 - "text"
 Cohesion: 0.15
@@ -3905,8 +3932,8 @@ Cohesion: 0.29
 Nodes (10): Box, Chan_Prop, Dim_Prop, Features, Parser, Prop, read(), read_big_endian() (+2 more)
 
 ### Community 573 - "includes/ms-deprecated.php"
-Cohesion: 0.17
-Nodes (10): activate_sitewide_plugin(), deactivate_sitewide_plugin(), get_site_allowed_themes(), install_global_terms(), is_wpmu_sitewide_plugin(), mu_options(), sync_category_tag_slugs(), wpmu_checkAvailableSpace() (+2 more)
+Cohesion: 0.20
+Nodes (8): activate_sitewide_plugin(), deactivate_sitewide_plugin(), install_global_terms(), is_wpmu_sitewide_plugin(), mu_options(), sync_category_tag_slugs(), wpmu_get_blog_allowedthemes(), wpmu_menu()
 
 ### Community 574 - "IXR_Client"
 Cohesion: 0.13
@@ -3942,11 +3969,15 @@ Nodes (8): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#
 
 ### Community 582 - "wp-includes/rss.php"
 Cohesion: 0.10
-Nodes (7): fetch_rss(), get_rss(), init(), is_success(), MagpieRSS, _response_to_rss(), RSSCache
+Nodes (8): fetch_rss(), get_rss(), init(), is_success(), MagpieRSS, _response_to_rss(), RSSCache, wp_rss()
 
 ### Community 585 - "purify.js"
 Cohesion: 0.17
 Nodes (14): addToSet(), _arrayLikeToArray(), _arrayWithHoles(), cleanArray(), clone(), createDOMPurify(), isRegex(), _iterableToArrayLimit() (+6 more)
+
+### Community 587 - "wp-includes/ms-deprecated.php"
+Cohesion: 0.16
+Nodes (13): clear_global_post_cache(), generate_random_password(), get_admin_users_for_domain(), get_blog_list(), get_most_active_blogs(), get_user_details(), global_terms(), graceful_fail() (+5 more)
 
 ### Community 588 - "assets/js/admin-bar.js"
 Cohesion: 0.19
@@ -3986,7 +4017,7 @@ Nodes (6): Kirki_Field_Generic, Kirki_Field_Kirki_Generic, Kirki_Field_Link, Kir
 
 ### Community 599 - "swatches"
 Cohesion: 0.05
-Nodes (12): Swatches_Admin, flatsome_swatches(), Swatches_Frontend, Swatches, swatches(), bottom_text_taxonomy_edit_meta_field(), fl_save_taxonomy_custom_meta(), flatsome_category_row_count() (+4 more)
+Nodes (13): Terms, Swatches_Admin, flatsome_swatches(), Swatches_Frontend, Swatches, swatches(), bottom_text_taxonomy_edit_meta_field(), fl_save_taxonomy_custom_meta() (+5 more)
 
 ### Community 600 - "button"
 Cohesion: 0.14
@@ -4014,14 +4045,14 @@ Nodes (19): apiVersion, attributes, text, category, description, editorStyle, na
 
 ### Community 608 - ".base642bin"
 Cohesion: 0.16
-Nodes (3): sodium_base642bin(), ParagonIE_Sodium_Core_Base64_Original, ParagonIE_Sodium_Core_Base64_UrlSafe
+Nodes (4): sodium_base642bin(), sodium_bin2base64(), ParagonIE_Sodium_Core_Base64_Original, ParagonIE_Sodium_Core_Base64_UrlSafe
 
 ### Community 609 - "class-kbds-interactive-floorplan.php"
 Cohesion: 0.23
 Nodes (6): download916(), fmt(), KBDS_Interactive_Floorplan, openModal(), recalc(), renderUnitsList()
 
 ### Community 610 - "Kirki_Output_Property"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (4): Kirki_Output_Property_Background_Image, Kirki_Output_Property_Background_Position, Kirki_Output_Property_Font_Family, Kirki_Output_Property
 
 ### Community 611 - "registration.js"
@@ -4041,8 +4072,8 @@ Cohesion: 0.12
 Nodes (19): crossProduct(), floatEqual(), floatZero(), getIntersection(), joinLines(), lerp(), lerpPoint(), linearOffset() (+11 more)
 
 ### Community 615 - "initiateExpression"
-Cohesion: 0.13
-Nodes (8): initiateExpression(), applyEase(), ease(), easeIn(), easeOut(), executeExpression(), posterizeTime(), seedRandom()
+Cohesion: 0.10
+Nodes (17): $bm_isInstanceOfArray(), $bm_neg(), div(), initiateExpression(), applyEase(), ease(), easeIn(), easeOut() (+9 more)
 
 ### Community 616 - "PolynomialBezier"
 Cohesion: 0.12
@@ -4072,9 +4103,9 @@ Nodes (3): CloseOnSelect(), InfiniteScroll(), MaximumInputLength()
 Cohesion: 0.11
 Nodes (6): BaseConstructor(), ctr(), Defaults(), getMethods(), Utils, Options()
 
-### Community 623 - "WP_AI_Client_Prompt_Builder"
-Cohesion: 0.13
-Nodes (3): WP_AI_Client_Event_Dispatcher, WP_AI_Client_Prompt_Builder, EventDispatcherInterface
+### Community 623 - "WP_Sitemaps_Taxonomies"
+Cohesion: 0.24
+Nodes (3): WP_Sitemaps_Taxonomies, WP_Sitemaps_Users, wp_sitemaps_get_max_urls()
 
 ### Community 624 - "blocks"
 Cohesion: 0.16
@@ -4108,6 +4139,10 @@ Nodes (18): apiVersion, category, description, editorStyle, clientNavigation, ke
 Cohesion: 0.06
 Nodes (5): ArrayableInterface, JsonableInterface, Headers, CaseInsensitiveDictionary, FilteredIterator
 
+### Community 632 - "ParagonIE_Sodium_Crypto"
+Cohesion: 0.11
+Nodes (3): Crypto, ParagonIE_Sodium_Crypto32, ParagonIE_Sodium_Crypto
+
 ### Community 633 - "color"
 Cohesion: 0.11
 Nodes (19): color, background, button, caption, custom, customDuotone, customGradient, defaultDuotone (+11 more)
@@ -4128,13 +4163,13 @@ Nodes (18): a(), d(), f(), H(), i(), m(), o(), p() (+10 more)
 Cohesion: 0.11
 Nodes (18): require-dev, micheh/phpcs-gitlab, php-stubs/wordpress-tests-stubs, php-stubs/wp-cli-stubs, phpcompatibility/phpcompatibility-wp, phpstan/extension-installer, phpstan/phpstan-mockery, phpstan/phpstan-phpunit (+10 more)
 
-### Community 639 - ".get_value"
+### Community 639 - "Kirki_Field_Typography"
 Cohesion: 0.11
-Nodes (3): Kirki_Sections, Kirki_Values, Kirki_Modules_CSS_Vars
+Nodes (3): Kirki_Sections, Kirki_Values, Kirki_Field_Typography
 
 ### Community 641 - "initiateExpression"
-Cohesion: 0.14
-Nodes (7): initiateExpression(), applyEase(), ease(), easeIn(), easeOut(), executeExpression(), seedRandom()
+Cohesion: 0.13
+Nodes (8): initiateExpression(), applyEase(), ease(), easeIn(), easeOut(), executeExpression(), posterizeTime(), seedRandom()
 
 ### Community 642 - ".apply"
 Cohesion: 0.11
@@ -4145,24 +4180,20 @@ Cohesion: 0.11
 Nodes (6): Dropdown(), EventRelay(), MaximumSelectionLength(), MinimumInputLength(), SelectOnClose(), Translation()
 
 ### Community 651 - ".editor_settings"
-Cohesion: 0.20
-Nodes (5): tinymce_include(), wp_tiny_mce(), _WP_Editors, user_can_richedit(), wp_default_editor()
+Cohesion: 0.18
+Nodes (3): _WP_Editors, add_thickbox(), wp_enqueue_editor()
 
 ### Community 652 - "supports"
 Cohesion: 0.11
 Nodes (17): attributes, content, category, source, type, description, name, $schema (+9 more)
 
 ### Community 653 - "ElementOptions"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (11): ux_builder_shortcodes(), ux_builder_content_array_walk(), {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#1}(), Element (+3 more)
 
-### Community 654 - "Elements"
-Cohesion: 0.18
-Nodes (3): ux_builder_trim(), Elements, StringToArray
-
-### Community 655 - "Analytics_Common"
-Cohesion: 0.05
-Nodes (12): Analytics_Common, ActionScheduler_AdminView, ActionScheduler_wcSystemStatus, as_enqueue_async_action(), as_get_scheduled_actions(), as_has_scheduled_action(), as_next_scheduled_action(), as_schedule_cron_action() (+4 more)
+### Community 655 - ".render_rental_hub"
+Cohesion: 0.27
+Nodes (4): applyFilters(), KBDS_Rental_Hub, matchRange(), syncSidebarLinks()
 
 ### Community 656 - "text"
 Cohesion: 0.17
@@ -4257,8 +4288,8 @@ Cohesion: 0.16
 Nodes (19): aa(), Ca(), fa(), ga(), hi(), ia(), ka(), mt() (+11 more)
 
 ### Community 681 - "Utils"
-Cohesion: 0.09
-Nodes (7): BaseAdapter(), BaseConstructor(), ctr(), Defaults(), getMethods(), Utils, Options()
+Cohesion: 0.12
+Nodes (6): BaseConstructor(), ctr(), Defaults(), getMethods(), Utils, Options()
 
 ### Community 682 - "js/select2.min.js"
 Cohesion: 0.29
@@ -4288,9 +4319,9 @@ Nodes (17): attributes, avatarSize, byline, isLink, showAvatar, showBio, textAli
 Cohesion: 0.12
 Nodes (17): attribute, source, type, query, role, source, type, align (+9 more)
 
-### Community 690 - "BaseHandler"
-Cohesion: 0.05
-Nodes (7): BulkSendSessionHandler, BaseHandler, Handler, Handler, Handler, Handler, ValidatorTrait
+### Community 690 - ".postSend"
+Cohesion: 0.09
+Nodes (4): BulkSendSessionHandler, FluentPHPMailer, Handler, ValidatorTrait
 
 ### Community 691 - "7216"
 Cohesion: 0.25
@@ -4309,12 +4340,16 @@ Cohesion: 0.31
 Nodes (17): st(), a(), b(), c(), d(), f(), g(), h() (+9 more)
 
 ### Community 695 - "Kirki_Field_Radio"
-Cohesion: 0.17
+Cohesion: 0.15
 Nodes (4): Kirki_Field_Palette, Kirki_Field_Radio_Buttonset, Kirki_Field_Radio_Image, Kirki_Field_Radio
 
 ### Community 697 - "ar"
 Cohesion: 0.14
 Nodes (16): ar(), br(), Cr(), Er(), gr(), hr(), ir(), jr() (+8 more)
+
+### Community 698 - ".get_values"
+Cohesion: 0.04
+Nodes (9): Screen, Taxonomy_Screen, User_Screen, IScreen, Thumbnail_Overlay, Locale, blocks_categories(), flatsome_blocks_taxonomy_filters() (+1 more)
 
 ### Community 699 - "o"
 Cohesion: 0.28
@@ -4332,9 +4367,9 @@ Nodes (16): ai(), ci(), di(), gi(), ii(), li(), ni(), oi() (+8 more)
 Cohesion: 0.31
 Nodes (6): fj(), i(), p(), u(), pj(), i()
 
-### Community 703 - "PassthruLoader"
-Cohesion: 0.13
-Nodes (3): PassthruExecutionNotice, {closure#1}(), PassthruLoader
+### Community 703 - "Admin"
+Cohesion: 0.10
+Nodes (4): Admin, Admin_Breadcrumbs, Admin_Dashboard_Nav, Admin_Header
 
 ### Community 706 - "_unsupportedIterableToArray"
 Cohesion: 0.17
@@ -4373,8 +4408,8 @@ Cohesion: 0.21
 Nodes (16): core/pullquote, core/quote, core/separator, bottom, color, radius, style, width (+8 more)
 
 ### Community 715 - "get_the_title"
-Cohesion: 0.04
-Nodes (29): 1. Thu thập & kiểm chứng thông tin thực tế, 2. Quy tắc URL, Phân tầng Từ khóa SEO (Rank Math) & Taxonomy, 3. Cấu trúc Landing Page Chuẩn CRO & Schema (`du_an`), 4. Chuẩn Hình Ảnh WebP & Không Lỗi URL, 5. Bộ 8 Bài Post Vệ Tinh Phân Tích Dự Án (`post`) & Chống Ăn Thịt Từ Khóa, 6. Đồng bộ & Kiểm Chứng Bắt Buộc Sau Khi Xuất Bản, SEO Dự Án Bất Động Sản (`kenhbatdongsan.vn`), KBDS_Developer_Profiles (+21 more)
+Cohesion: 0.06
+Nodes (14): initNewsSliders(), KBDS_Shortcodes, Breadcrumbs, flatsome_ajax_search(), flatsome_ajax_search_catalog_visibility(), flatsome_ajax_search_get_products(), flatsome_ajax_search_posts(), flatsome_ajax_search_query_by_category() (+6 more)
 
 ### Community 716 - "attributes"
 Cohesion: 0.12
@@ -4436,17 +4471,13 @@ Nodes (9): LoadingButton(), AddBrandModal(), ComingSoonBadge(), emptyForm(), FIE
 Cohesion: 0.22
 Nodes (12): ezTOCInit(), activateSetActiveEzTocListElement(), addListElementBackgroundColorHeightStyleToHead(), correctActiveListElementBackgroundColorHeight(), deactivateSetActiveEzTocListElement(), getActiveHeading(), getEzTocListElementLinkByHeading(), getHeadingToListElementLinkMap() (+4 more)
 
-### Community 734 - "WP_Privacy_Requests_Table"
-Cohesion: 0.12
-Nodes (3): WP_Privacy_Data_Export_Requests_List_Table, WP_Privacy_Data_Removal_Requests_List_Table, WP_Privacy_Requests_Table
-
 ### Community 735 - "purify.min.js"
 Cohesion: 0.17
 Nodes (13): e(), hn(), L(), P(), t(), U(), z(), mt() (+5 more)
 
-### Community 739 - "_typeof"
-Cohesion: 0.36
-Nodes (10): $bm_isInstanceOfArray(), $bm_neg(), div(), isNumerable(), length(), mul(), normalize(), sub() (+2 more)
+### Community 739 - ".display_default_error_template"
+Cohesion: 0.31
+Nodes (4): WP_Fatal_Error_Handler, wp_is_fatal_error_handler_enabled(), wp_recovery_mode(), wp_register_fatal_error_handler()
 
 ### Community 742 - ".init"
 Cohesion: 0.21
@@ -4460,8 +4491,16 @@ Nodes (5): e(), n, o(), r(), s()
 Cohesion: 0.36
 Nodes (12): a(), b(), c(), d(), e(), f(), g(), h() (+4 more)
 
+### Community 746 - "Brands_Controller"
+Cohesion: 0.07
+Nodes (7): Create_AI_Visibility_Brand, Admin, Base_Controller, Brands_Controller, {closure#1}(), AI_Visibility, Platforms
+
+### Community 747 - "Options"
+Cohesion: 0.12
+Nodes (3): ux_builder_parse_args(), Options, flatsome_ux_builder_image_sizes()
+
 ### Community 748 - "ArrayToString"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (3): PostString, ArrayToString, Transformer
 
 ### Community 749 - "core/button"
@@ -4521,8 +4560,8 @@ Cohesion: 0.13
 Nodes (15): attributes, body, caption, hasFixedLayout, default, query, selector, source (+7 more)
 
 ### Community 763 - "re"
-Cohesion: 0.24
-Nodes (14): c(), ee(), I(), ne(), p(), Q(), re(), te() (+6 more)
+Cohesion: 0.27
+Nodes (15): c(), ee(), F(), I(), ne(), o(), p(), Q() (+7 more)
 
 ### Community 765 - "lb"
 Cohesion: 0.18
@@ -4532,21 +4571,17 @@ Nodes (11): hB(), $te(), _b(), db(), fb(), jb(), lb(), pb() (+3 more)
 Cohesion: 0.22
 Nodes (8): a(), e(), i(), K(), o(), t(), V(), W()
 
-### Community 767 - "WP_Locale_Switcher"
-Cohesion: 0.17
-Nodes (3): WP_Locale_Switcher, has_translation(), unload_textdomain()
-
 ### Community 768 - "table/plugin.min.js"
 Cohesion: 0.18
 Nodes (7): a(), c(), Ca(), e(), Ea(), Vt(), yf()
 
-### Community 769 - "FormOptions"
-Cohesion: 0.25
-Nodes (4): Modal, FormOptions, FormValues, TemplateGeneratorService
+### Community 769 - "FormTemplate"
+Cohesion: 0.05
+Nodes (13): DuplicatedFormOptionKeyException, DuplicatedFormValueKeyException, UnknownFormOptionKeyException, Hookable, Modal, FormOption, {closure#1}(), FormOptions (+5 more)
 
 ### Community 770 - "V"
-Cohesion: 0.16
-Nodes (3): E, L, V
+Cohesion: 0.11
+Nodes (4): E, L, N, V
 
 ### Community 771 - "dn"
 Cohesion: 0.20
@@ -4555,10 +4590,6 @@ Nodes (14): dn(), A(), n(), S(), w(), en(), g(), m() (+6 more)
 ### Community 772 - "jquery.maskedinput-1.4.1.js"
 Cohesion: 0.41
 Nodes (13): androidInputEvent(), blurEvent(), checkVal(), clearBuffer(), getPlaceholder(), keydownEvent(), keypressEvent(), seekNext() (+5 more)
-
-### Community 773 - "MySQL"
-Cohesion: 0.15
-Nodes (4): SimplePie_Cache_DB, SimplePie_Cache_MySQL, DB, MySQL
 
 ### Community 774 - "envato-setup.js"
 Cohesion: 0.26
@@ -4572,9 +4603,9 @@ Nodes (11): a(), Bi(), c(), d(), di(), fi(), _i(), p() (+3 more)
 Cohesion: 0.15
 Nodes (3): Kirki_Field_Checkbox, Kirki_Field_Switch, Kirki_Field_Toggle
 
-### Community 778 - "WP_Block"
-Cohesion: 0.04
-Nodes (39): get_block_editor_server_block_settings(), flatsome_register_uxbuilder_block(), {closure#1}(), register_block_core_accordion_item(), register_legacy_post_comments_block(), block_core_gallery_data_id_backcompatibility(), block_core_gallery_dynamic_image_link_attributes(), block_core_gallery_render_dynamic_image() (+31 more)
+### Community 778 - ".get_instance"
+Cohesion: 0.06
+Nodes (17): wp_get_elements_class_name(), wp_render_elements_support_styles(), wp_should_add_elements_class_name(), {closure#3}(), register_legacy_post_comments_block(), block_core_gallery_data_id_backcompatibility(), block_core_gallery_get_column_gap_value(), block_core_gallery_render_dynamic_image() (+9 more)
 
 ### Community 779 - "elements"
 Cohesion: 0.16
@@ -4677,8 +4708,8 @@ Cohesion: 0.14
 Nodes (13): apiVersion, category, description, editorStyle, name, $schema, selectors, root (+5 more)
 
 ### Community 804 - "Exception"
-Cohesion: 0.05
-Nodes (12): Capability, Jar, Exception, InvalidArgument, Curl, Transport, IdnaEncoder, Ipv6 (+4 more)
+Cohesion: 0.09
+Nodes (7): Jar, ArgumentCount, Exception, Curl, Transport, IdnaEncoder, Response
 
 ### Community 805 - "clipboard.min.js"
 Cohesion: 0.21
@@ -4687,6 +4718,10 @@ Nodes (8): a(), e(), h(), i(), p(), r(), u(), v()
 ### Community 806 - "heartbeat.min.js"
 Cohesion: 0.35
 Nodes (13): b(), c(), d(), f(), h(), I(), l(), m() (+5 more)
+
+### Community 807 - "Flatsome_Instagram"
+Cohesion: 0.27
+Nodes (3): flatsome_facebook_connect_accounts(), Flatsome_Instagram, flatsome_facebook_accounts()
 
 ### Community 808 - "settings"
 Cohesion: 0.14
@@ -4701,8 +4736,8 @@ Cohesion: 0.23
 Nodes (3): Cleaner, {closure#1}(), FileHandler
 
 ### Community 813 - "stripos"
-Cohesion: 0.06
-Nodes (6): Kirki_Autoload, stripos(), Requests, WP_Token_Map, DSNConfigurator, Autoload
+Cohesion: 0.07
+Nodes (6): eztoc_link_allow_br_tag(), {closure#18}(), Kirki_Autoload, stripos(), WP_Token_Map, DSNConfigurator
 
 ### Community 815 - "zr"
 Cohesion: 0.15
@@ -4730,7 +4765,7 @@ Nodes (46): FP(), ay(), bk(), Bx(), cg(), cy(), ea(), Ea (+38 more)
 
 ### Community 824 - ".is_singular"
 Cohesion: 0.02
-Nodes (25): Head, Frontend, JsonLD, Publisher, Webpage, Facebook, Facebook_Locale, OpenGraph (+17 more)
+Nodes (16): Frontend, Head, Paper, Block_Parser, Frontend, Author, Breadcrumbs, Publisher (+8 more)
 
 ### Community 826 - "_classCheckPrivateStaticAccess"
 Cohesion: 0.21
@@ -4757,8 +4792,8 @@ Cohesion: 0.26
 Nodes (11): a(), c(), f(), h(), l(), u(), a(), e() (+3 more)
 
 ### Community 833 - "WP_Sitemaps_Renderer"
-Cohesion: 0.19
-Nodes (4): esc_xml(), get_language_attributes(), WP_Sitemaps_Renderer, WP_Sitemaps_Stylesheet
+Cohesion: 0.21
+Nodes (4): wp_maybe_disable_trackback_for_environment(), esc_xml(), WP_Sitemaps_Renderer, trackback_response()
 
 ### Community 835 - "border"
 Cohesion: 0.15
@@ -4885,36 +4920,32 @@ Cohesion: 0.29
 Nodes (11): 1274(), a(), c(), d(), f(), i(), l(), o() (+3 more)
 
 ### Community 867 - "jquery-migrate.min.js"
-Cohesion: 0.33
-Nodes (5): a(), c(), i(), r(), u()
+Cohesion: 0.21
+Nodes (9): a(), c(), i(), r(), u(), ht(), vt(), l() (+1 more)
 
 ### Community 868 - "effect.min.js"
-Cohesion: 0.33
-Nodes (3): f(), n(), t()
+Cohesion: 0.17
+Nodes (8): L(), N(), T(), y(), f(), n(), t(), v()
 
 ### Community 869 - "onLoad"
 Cohesion: 0.22
 Nodes (7): getSecret(), onLoad(), linkClickHandler(), onMessage(), onResize(), sendEmbedMessage(), sendHeightMessage()
 
 ### Community 870 - "Image"
-Cohesion: 0.08
-Nodes (5): Block, Block_HowTo, Image, wp_get_attachment_image_url(), wp_get_attachment_thumb_url()
+Cohesion: 0.09
+Nodes (3): Block_HowTo, Opengraph, Image
 
 ### Community 872 - "core/button"
 Cohesion: 0.18
 Nodes (13): core/button, core/icon, core/image, core/pullquote, core/site-logo, dimensions, dimensions, lightbox (+5 more)
 
-### Community 873 - ".getInitializer"
-Cohesion: 0.25
-Nodes (3): ComposerAutoloaderInit9b719a7d374be78de74c2068943692fe, {closure#1}(), ComposerStaticInit9b719a7d374be78de74c2068943692fe
-
 ### Community 875 - ".getLoader"
 Cohesion: 0.24
 Nodes (4): ComposerAutoloaderInitf4caa1eb290488028b9931208e4e05f4, composerRequiref4caa1eb290488028b9931208e4e05f4(), {closure#1}(), ComposerStaticInitf4caa1eb290488028b9931208e4e05f4
 
-### Community 876 - "WP_Customize_Code_Editor_Control"
-Cohesion: 0.10
-Nodes (5): 3.0.21, Kirki_Control_Code, WP_Customize_Code_Editor_Control, WP_Customize_Date_Time_Control, WP_Customize_Nav_Menu_Control
+### Community 876 - "cache-compat.php"
+Cohesion: 0.29
+Nodes (9): wp_cache_add_multiple(), wp_cache_delete_multiple(), wp_cache_flush_group(), wp_cache_flush_runtime(), wp_cache_get_multiple(), wp_cache_get_multiple_salted(), wp_cache_set_multiple(), wp_cache_set_multiple_salted() (+1 more)
 
 ### Community 877 - "privacy-tools.js"
 Cohesion: 0.41
@@ -4949,8 +4980,8 @@ Cohesion: 0.42
 Nodes (10): a(), e(), i(), h(), u(), n(), o(), r() (+2 more)
 
 ### Community 887 - "wp_render_layout_support_flag"
-Cohesion: 0.05
-Nodes (20): wp_add_block_state_style_rule(), wp_add_state_style_group(), wp_build_state_selector(), wp_get_block_state_element_selectors(), wp_get_block_state_style_rules(), wp_get_block_state_unique_class(), wp_get_root_state_style(), wp_get_state_declarations_with_background_resets() (+12 more)
+Cohesion: 0.04
+Nodes (29): wp_get_block_style_variation_name_from_registered_style(), wp_get_child_layout_style_rules(), wp_get_layout_child_values(), wp_get_layout_container_values(), wp_get_layout_definitions(), wp_get_layout_style(), wp_render_layout_support_flag(), wp_sanitize_block_gap_value() (+21 more)
 
 ### Community 888 - "styles"
 Cohesion: 0.17
@@ -5165,12 +5196,12 @@ Cohesion: 0.17
 Nodes (11): ancestor, apiVersion, category, description, editorStyle, name, $schema, style (+3 more)
 
 ### Community 941 - "WP_REST_Request"
-Cohesion: 0.02
-Nodes (25): ActionsRegistrar, {closure#1}(), InitializeSiteHandler, Keywords, Objects, Posts, Summary, Rest (+17 more)
+Cohesion: 0.01
+Nodes (33): ActionsRegistrar, {closure#1}(), InitializeSiteHandler, Admin_Helper, Content_AI, Checkout_Controller, Trial_Controller, Admin (+25 more)
 
 ### Community 942 - "is_multisite"
 Cohesion: 0.01
-Nodes (462): wp_ajax_closed_postboxes(), wp_ajax_destroy_sessions(), wp_ajax_generate_password(), wp_ajax_hidden_columns(), wp_ajax_meta_box_order(), wp_ajax_nopriv_generate_password(), wp_ajax_send_password_reset(), wp_ajax_toggle_auto_updates() (+454 more)
+Nodes (519): wp_dashboard_primary_output(), wp_dashboard_rss_output(), get_editable_authors(), get_editable_user_ids(), wp_media_attach_action(), save_mod_rewrite_rules(), set_screen_options(), update_home_siteurl() (+511 more)
 
 ### Community 943 - "class-wp-html-tag-processor.php"
 Cohesion: 0.21
@@ -5236,13 +5267,17 @@ Nodes (12): collectNonEnumProps(), createEscaper(), emulatedSet(), has$1(), inve
 Cohesion: 0.14
 Nodes (3): SimplePie_Registry, Registry, RegistryAware
 
+### Community 961 - "wp_remote_post"
+Cohesion: 0.08
+Nodes (6): fluentMailSiteTitle(), {closure#1}(), SchedulerHandler, Manager, NotificationHelper, wp_remote_post()
+
 ### Community 962 - "border"
 Cohesion: 0.24
 Nodes (12): color, radius, style, width, border, border, border, variations (+4 more)
 
 ### Community 963 - "WP_Customize_Control"
-Cohesion: 0.04
-Nodes (13): WP_Customize_Control, WP_Customize_Background_Position_Control, WP_Customize_Color_Control, WP_Customize_Nav_Menu_Auto_Add_Control, WP_Customize_Nav_Menu_Item_Control, WP_Customize_Nav_Menu_Location_Control, WP_Customize_Nav_Menu_Locations_Control, WP_Customize_Nav_Menu_Name_Control (+5 more)
+Cohesion: 0.03
+Nodes (17): 3.0.21, Kirki_Control_Code, WP_Customize_Control, WP_Customize_Background_Position_Control, WP_Customize_Code_Editor_Control, WP_Customize_Color_Control, WP_Customize_Date_Time_Control, WP_Customize_Nav_Menu_Auto_Add_Control (+9 more)
 
 ### Community 964 - "dt"
 Cohesion: 0.18
@@ -5255,10 +5290,6 @@ Nodes (17): ux_builder_add_component(), ux_builder_edit_component(), ux_builder_
 ### Community 967 - "r"
 Cohesion: 0.22
 Nodes (13): be(), de(), ee(), fe(), ge(), he(), ke(), le() (+5 more)
-
-### Community 970 - "ActionScheduler_Store_Deprecated"
-Cohesion: 0.13
-Nodes (5): ActionScheduler_Store_Deprecated, wp_get_duotone_filter_id(), wp_get_duotone_filter_property(), wp_get_duotone_filter_svg(), wp_render_duotone_filter_preset()
 
 ### Community 973 - "InputData"
 Cohesion: 0.24
@@ -5577,8 +5608,8 @@ Cohesion: 0.18
 Nodes (11): attributes, blob, height, id, width, role, type, type (+3 more)
 
 ### Community 1054 - "CronExpression_AbstractField"
-Cohesion: 0.09
-Nodes (5): CronExpression_AbstractField, CronExpression_DayOfWeekField, CronExpression_HoursField, CronExpression_MinutesField, CronExpression_MonthField
+Cohesion: 0.05
+Nodes (9): CronExpression_AbstractField, CronExpression, CronExpression_DayOfMonthField, CronExpression_DayOfWeekField, CronExpression_FieldFactory, CronExpression_HoursField, CronExpression_MinutesField, CronExpression_MonthField (+1 more)
 
 ### Community 1055 - "5489"
 Cohesion: 0.38
@@ -5628,10 +5659,6 @@ Nodes (5): editImage(), extractImageData(), hasTextContent(), updateImage(), ver
 Cohesion: 0.24
 Nodes (6): browserSupportsEmoji(), emojiRendersEmptyCenterPoint(), emojiSetsRenderIdentically(), script, testEmojiSupports(), tests
 
-### Community 1074 - "post-formats.php"
-Cohesion: 0.23
-Nodes (8): get_post_format_slugs(), get_post_format_string(), get_post_format_strings(), _post_format_get_term(), _post_format_get_terms(), _post_format_request(), _post_format_wp_get_object_terms(), WP_REST_Post_Format_Search_Handler
-
 ### Community 1075 - "editor.min.js"
 Cohesion: 0.33
 Nodes (7): e(), i(), k(), n(), R(), S(), y()
@@ -5651,10 +5678,6 @@ Nodes (10): b(), c(), E(), et(), G(), k(), L(), S() (+2 more)
 ### Community 1081 - "bi"
 Cohesion: 0.27
 Nodes (6): bi(), c(), r(), u(), Li(), pi()
-
-### Community 1083 - ".getInitializer"
-Cohesion: 0.25
-Nodes (3): ComposerAutoloaderInit977a71a7bb63d9fc0c8d6b8913a12a29, {closure#1}(), ComposerStaticInit977a71a7bb63d9fc0c8d6b8913a12a29
 
 ### Community 1084 - "woocommerce/assets/js/woocommerce.js"
 Cohesion: 0.36
@@ -5681,12 +5704,12 @@ Cohesion: 0.42
 Nodes (9): setup(), bind(), center(), focus(), handler(), install(), remove(), reset() (+1 more)
 
 ### Community 1101 - "OutputPathGenerator"
-Cohesion: 0.04
-Nodes (9): DeletePathsAction, DirectoryAbstract, DirectoryIntegrator, DirectoryInterface, SourceDirectory, UploadsDirectory, UploadsWebpcDirectory, FilesTreeFinder (+1 more)
+Cohesion: 0.08
+Nodes (4): DirectoryAbstract, DirectoryInterface, SourceDirectory, UploadsDirectory
 
 ### Community 1102 - "Variation_Images_Frontend"
-Cohesion: 0.11
-Nodes (4): Variation_Images_Admin, Variation_Images_Frontend, Variation_Images, variation_images()
+Cohesion: 0.13
+Nodes (3): Variation_Images_Frontend, Variation_Images, variation_images()
 
 ### Community 1103 - "styles/04-afternoon.json"
 Cohesion: 0.20
@@ -5996,6 +6019,10 @@ Nodes (10): attributes, largestFontSize, smallestFontSize, taxonomy, default, ty
 Cohesion: 0.20
 Nodes (10): color, __experimentalDefaultControls, radius, style, width, color, radius, style (+2 more)
 
+### Community 1181 - "Flatsome_Admin"
+Cohesion: 0.11
+Nodes (4): add_object_page(), add_utility_page(), add_menu_page(), Flatsome_Admin
+
 ### Community 1182 - "ux_builder_get_page_parents"
 Cohesion: 0.25
 Nodes (5): {closure#1}(), {closure#1}(), ux_builder_get_page_depth(), ux_builder_get_page_parents(), ux_builder_get_page_templates()
@@ -6016,10 +6043,6 @@ Nodes (5): camelCase(), getElementStyles(), run(), cleanup(), done()
 Cohesion: 0.29
 Nodes (5): f(), N(), o(), s(), x()
 
-### Community 1190 - "WP_Sitemaps_Provider"
-Cohesion: 0.12
-Nodes (7): WP_Sitemaps_Index, WP_Sitemaps_Provider, WP_Sitemaps_Registry, get_sitemap_url(), wp_get_sitemap_providers(), wp_register_sitemap_provider(), wp_sitemaps_get_server()
-
 ### Community 1191 - "site-health.js"
 Cohesion: 0.47
 Nodes (8): addFailedSiteHealthCheckNotice(), announceTestsProgression(), appendIssue(), getDirectorySizes(), maybeRunNextAsyncTest(), recalculateProgression(), updateDirSizes(), validateIssueData()
@@ -6027,10 +6050,6 @@ Nodes (8): addFailedSiteHealthCheckNotice(), announceTestsProgression(), appendI
 ### Community 1192 - "ux"
 Cohesion: 0.29
 Nodes (7): cx(), dx(), fx(), lx(), sx(), ux(), yx()
-
-### Community 1193 - "WP_User_Search"
-Cohesion: 0.23
-Nodes (3): WP_User_Search, like_escape(), _deprecated_class()
 
 ### Community 1194 - "io"
 Cohesion: 0.31
@@ -6052,9 +6071,9 @@ Nodes (12): i7(), bh(), dy(), eh(), Gy(), kh(), py(), Sh() (+4 more)
 Cohesion: 0.31
 Nodes (5): or(), c(), r(), u(), Pr()
 
-### Community 1201 - "get_user_option"
-Cohesion: 0.05
-Nodes (33): _WP_List_Table_Compat, WP_Screen, wp_dashboard(), _get_list_table(), print_column_headers(), register_column_headers(), wp_iframe(), _wp_privacy_settings_filter_draft_page_titles() (+25 more)
+### Community 1201 - "ezTOC_Widget"
+Cohesion: 0.29
+Nodes (3): ezTOC_Widget, initColorPicker(), onFormUpdate()
 
 ### Community 1202 - "et"
 Cohesion: 0.33
@@ -6073,8 +6092,8 @@ Cohesion: 0.33
 Nodes (6): Bs(), Gs(), Is(), o(), NS(), vS()
 
 ### Community 1216 - "ux_builder_to_camelcase"
-Cohesion: 0.31
-Nodes (5): ux_builder_to_camelcase(), ux_builder_to_camelcase_deep(), ux_builder_to_camelcased_array(), ux_builder_to_pascalcase(), {closure#1}()
+Cohesion: 0.23
+Nodes (6): ux_builder_to_camelcase(), ux_builder_to_camelcase_deep(), ux_builder_to_camelcased_array(), ux_builder_to_pascalcase(), ux_builder_trim(), {closure#1}()
 
 ### Community 1217 - "214"
 Cohesion: 0.20
@@ -6284,9 +6303,9 @@ Nodes (9): __experimentalDefault, blockGap, margin, padding, blockGap, __experim
 Cohesion: 0.22
 Nodes (9): color, radius, style, width, clientNavigation, supports, anchor, __experimentalBorder (+1 more)
 
-### Community 1270 - "5218"
-Cohesion: 0.38
-Nodes (12): 5218(), a(), c(), d(), f(), h(), l(), o() (+4 more)
+### Community 1270 - "ezTOC_WidgetSticky"
+Cohesion: 0.29
+Nodes (3): ezTOC_WidgetSticky, initColorPicker(), onFormUpdate()
 
 ### Community 1273 - "5618"
 Cohesion: 0.31
@@ -6324,6 +6343,10 @@ Nodes (5): f(), p(), w(), x(), y()
 Cohesion: 0.43
 Nodes (6): C(), H(), j(), S(), T(), x()
 
+### Community 1286 - "render_block_core_social_link"
+Cohesion: 0.46
+Nodes (7): block_core_social_link_get_color_classes(), block_core_social_link_get_color_styles(), block_core_social_link_get_icon(), block_core_social_link_get_name(), block_core_social_link_services(), register_block_core_social_link(), render_block_core_social_link()
+
 ### Community 1288 - "DomUniverse"
 Cohesion: 0.25
 Nodes (6): nextSibling(), append(), DomUniverse(), after(), before(), wrap()
@@ -6348,10 +6371,6 @@ Nodes (8): ba(), fa(), ga(), ha(), La(), ma(), va(), wa()
 Cohesion: 0.25
 Nodes (8): scripts, install-codestandards, phpcs, phpstan, test-integration, test-integration-abilities-catalog, test-unit, test-unit-cover
 
-### Community 1296 - ".remove_action"
-Cohesion: 0.06
-Nodes (12): eztoc_poka_after_main(), eztoc_poka_before_main(), Product_Edd, Product, Kirki_Modules_Loading, flatsome_lightbox_button(), flatsome_quickview(), flatsome_get_attachment_image_no_srcset() (+4 more)
-
 ### Community 1297 - "toc/assets/js/index.js"
 Cohesion: 0.42
 Nodes (7): l(), c(), d(), h(), m(), u(), v()
@@ -6372,13 +6391,17 @@ Nodes (6): initialize$2(), seedRandom(), c(), d(), p(), _typeof$1()
 Cohesion: 0.29
 Nodes (6): initialize$2(), seedRandom(), c(), f(), p(), _typeof$1()
 
+### Community 1309 - "rewrite.php"
+Cohesion: 0.25
+Nodes (5): add_feed(), add_permastruct(), add_rewrite_tag(), remove_permastruct(), remove_rewrite_tag()
+
 ### Community 1311 - "flatsome-instant-page.js"
 Cohesion: 0.54
 Nodes (7): isPreloadable(), mouseoutListener(), mouseoverListener(), preload(), stopPreloading(), touchendAndTouchcancelListener(), touchstartListener()
 
 ### Community 1312 - "WP_Theme"
-Cohesion: 0.06
-Nodes (19): rank_math_delete_meta(), rank_math_delete_options(), rank_math_drop_table(), rank_math_remove_data(), wp_cache_switch_to_blog(), wp_cache_add_global_groups(), wp_cache_add_non_persistent_groups(), wp_cache_flush() (+11 more)
+Cohesion: 0.10
+Nodes (5): get_site_allowed_themes(), WP_Theme, get_theme_data(), get_themes(), is_textdomain_loaded()
 
 ### Community 1313 - "typography"
 Cohesion: 0.29
@@ -6524,9 +6547,13 @@ Nodes (8): clientNavigation, padding, supports, align, anchor, html, interactivi
 Cohesion: 0.25
 Nodes (8): clientNavigation, supports, align, anchor, html, interactivity, layout, reusable
 
-### Community 1349 - "wp-includes/widgets.php"
-Cohesion: 0.07
-Nodes (25): ux_blocks_widget(), recent_posts_widget(), register_upsell_widget(), register_block_core_legacy_widget(), render_block_core_legacy_widget(), _get_widget_id_base(), is_active_sidebar(), is_dynamic_sidebar() (+17 more)
+### Community 1349 - "Flatsome_UX_Blocks_Widget"
+Cohesion: 0.13
+Nodes (6): Flatsome_UX_Blocks_Widget, ux_blocks_widget(), Flatsome_Recent_Post_Widget, recent_posts_widget(), register_upsell_widget(), register_widget()
+
+### Community 1350 - "robots-template.php"
+Cohesion: 0.36
+Nodes (6): wp_robots(), wp_robots_max_image_preview_large(), wp_robots_no_robots(), wp_robots_noindex(), wp_robots_noindex_embeds(), wp_robots_noindex_search()
 
 ### Community 1351 - "xc"
 Cohesion: 0.24
@@ -6600,9 +6627,9 @@ Nodes (6): d(), g(), k(), s(), w(), y()
 Cohesion: 0.43
 Nodes (6): a(), b(), g(), m(), o(), r()
 
-### Community 1376 - "wp_load_translations_early"
-Cohesion: 0.36
-Nodes (4): dead_db(), wp_load_translations_early(), wp_set_wpdb_vars(), ms_not_installed()
+### Community 1377 - "custom-css.php"
+Cohesion: 0.43
+Nodes (6): wp_custom_css_force_filtered_html_on_import_filter(), wp_custom_css_kses_init(), wp_custom_css_kses_init_filters(), wp_custom_css_remove_filters(), wp_enqueue_block_custom_css(), wp_register_custom_css_support()
 
 ### Community 1380 - ".constructor"
 Cohesion: 0.48
@@ -6632,9 +6659,9 @@ Nodes (6): core, google, custom, fontdeck, monotype, typekit
 Cohesion: 0.25
 Nodes (8): ci(), di(), E(), fi(), hi(), li(), mi(), pi()
 
-### Community 1391 - "wp-includes/taxonomy.php"
-Cohesion: 0.01
-Nodes (190): _wp_ajax_add_hierarchical_term(), wp_ajax_add_menu_item(), wp_ajax_add_tag(), wp_ajax_delete_tag(), wp_ajax_inline_save_tax(), register_importer(), wp_import_cleanup(), _wp_ajax_menu_quick_search() (+182 more)
+### Community 1391 - "current_user_can"
+Cohesion: 0.02
+Nodes (129): wp_ajax_delete_tag(), wp_ajax_menu_get_metabox(), check_import_new_users(), category_exists(), get_category_to_edit(), get_tags_to_edit(), get_terms_to_edit(), tag_exists() (+121 more)
 
 ### Community 1392 - "button"
 Cohesion: 0.33
@@ -6964,13 +6991,9 @@ Nodes (3): configureLinting(), getLintOptions(), updateErrorNotice()
 Cohesion: 0.47
 Nodes (3): i(), o(), s()
 
-### Community 1489 - ".do_action"
+### Community 1490 - ".count"
 Cohesion: 0.02
-Nodes (22): Notices, Api, Bulk_Edit_SEO_Meta, Bulk_Image_Alt, AIOSEO_Blocks, Yoast_Blocks, Yoast_FAQ_Converter, Yoast_HowTo_Converter (+14 more)
-
-### Community 1490 - "formatting.php"
-Cohesion: 0.03
-Nodes (61): comment_exists(), enqueue_comment_hotkeys_js(), floated_admin_avatar(), get_comment_to_edit(), wp_privacy_generate_personal_data_export_group_html(), {closure#1}(), register_block_core_shortcode(), render_block_core_shortcode() (+53 more)
+Nodes (143): eztoc_parse_gutenberg_reusable_block(), eztoc_walker_news_template_fix(), _add_template_loader_filters(), _block_template_render_title_tag(), get_the_block_template_html(), locate_block_template(), register_block_template(), resolve_block_template() (+135 more)
 
 ### Community 1491 - "rt"
 Cohesion: 0.33
@@ -7021,8 +7044,8 @@ Cohesion: 0.33
 Nodes (5): Out of scope, Reporting a vulnerability, Security Policy, Supported versions, What to expect
 
 ### Community 1507 - "WP_Customize_Section"
-Cohesion: 0.07
-Nodes (9): Kirki_Sections_Default_Section, Kirki_Sections_Expanded_Section, Kirki_Sections_Link_Section, Kirki_Sections_Nested_Section, WP_Customize_Section, WP_Customize_Nav_Menu_Section, WP_Customize_New_Menu_Section, WP_Customize_Sidebar_Section (+1 more)
+Cohesion: 0.08
+Nodes (8): Kirki_Sections_Default_Section, Kirki_Sections_Expanded_Section, Kirki_Sections_Link_Section, Kirki_Sections_Nested_Section, WP_Customize_Section, WP_Customize_Nav_Menu_Section, WP_Customize_New_Menu_Section, WP_Customize_Sidebar_Section
 
 ### Community 1508 - "richtext-buttons.js"
 Cohesion: 0.40
@@ -7392,9 +7415,9 @@ Nodes (5): wpEmoji(), browserSupportsSvgAsImage(), load(), parse(), test()
 Cohesion: 0.25
 Nodes (8): co(), lo(), _o(), Po(), Ro(), so(), vo(), Go()
 
-### Community 1616 - "esc_url"
-Cohesion: 0.02
-Nodes (65): lala_img(), lala_figure(), wp_dashboard_right_now(), wp_network_dashboard_right_now(), wp_recovery_mode_nag(), default_password_nag(), {closure#2}(), {closure#2}() (+57 more)
+### Community 1616 - "load_plugin_textdomain"
+Cohesion: 0.09
+Nodes (9): cmb2_bootstrap(), CMB2_Boxes, cmb2_autoload_classes(), cmb2_dir(), CMB2_Bootstrap_2135, load_child_theme_textdomain(), load_muplugin_textdomain(), load_plugin_textdomain() (+1 more)
 
 ### Community 1617 - "spacingScale"
 Cohesion: 0.33
@@ -7436,9 +7459,17 @@ Nodes (5): Er(), ir(), lr(), or(), sr()
 Cohesion: 0.40
 Nodes (5): composer/installers, dealerdirect/phpcodesniffer-composer-installer, phpstan/extension-installer, config, allow-plugins
 
+### Community 1636 - "rank_math_1_0_84_check_collations"
+Cohesion: 0.50
+Nodes (3): rank_math_1_0_84_check_analytics_collations(), rank_math_1_0_84_check_collations(), rank_math_1_0_84_init_url_inspections()
+
 ### Community 1638 - "systemStatus.js"
 Cohesion: 0.60
 Nodes (4): c(), d(), f(), s()
+
+### Community 1639 - "rank_math_remove_data"
+Cohesion: 0.70
+Nodes (4): rank_math_delete_meta(), rank_math_delete_options(), rank_math_drop_table(), rank_math_remove_data()
 
 ### Community 1646 - "HSVtoRGB"
 Cohesion: 0.60
@@ -7778,7 +7809,7 @@ Nodes (3): xe(), d(), f()
 
 ### Community 1742 - "Kt"
 Cohesion: 0.22
-Nodes (14): jt(), Kt(), qt(), rt(), sl(), c(), d(), f() (+6 more)
+Nodes (16): ct(), et(), hi(), Je(), jt(), Kt(), lt(), rt() (+8 more)
 
 ### Community 1748 - "s"
 Cohesion: 0.40
@@ -8356,45 +8387,37 @@ Nodes (3): isIdentStart(), isNameChar(), isNameStart()
 Cohesion: 0.67
 Nodes (3): variations, spacing, outline
 
-### Community 3646 - "action-scheduler/deprecated/functions.php"
-Cohesion: 0.29
-Nodes (6): wc_get_scheduled_actions(), wc_next_scheduled_action(), wc_schedule_cron_action(), wc_schedule_recurring_action(), wc_schedule_single_action(), wc_unschedule_action()
+### Community 3644 - "4089"
+Cohesion: 0.60
+Nodes (4): 4089(), e(), r(), s()
+
+### Community 3647 - "get_sitemap_url"
+Cohesion: 0.70
+Nodes (4): get_sitemap_url(), wp_get_sitemap_providers(), wp_register_sitemap_provider(), wp_sitemaps_get_server()
 
 ### Community 3648 - "ActionScheduler_ListTable"
-Cohesion: 0.05
-Nodes (6): ActionScheduler_TimezoneHelper, ActionScheduler_ListTable, ActionScheduler_LogEntry, ActionScheduler_NullLogEntry, ActionScheduler_DBLogger, ActionScheduler_wpCommentLogger
-
-### Community 3649 - "HSVtoRGB"
-Cohesion: 0.60
-Nodes (5): addBrightnessToRGB(), addHueToRGB(), addSaturationToRGB(), HSVtoRGB(), RGBtoHSV()
-
-### Community 3650 - "render_block_core_archives"
-Cohesion: 0.33
-Nodes (3): block_core_archives_build_dropdown_script(), register_block_core_archives(), render_block_core_archives()
-
-### Community 3651 - "block_core_page_list_render_nested_page_list"
-Cohesion: 0.48
-Nodes (6): block_core_page_list_build_css_colors(), block_core_page_list_get_submenu_visibility(), block_core_page_list_nest_pages(), block_core_page_list_render_nested_page_list(), register_block_core_page_list(), render_block_core_page_list()
+Cohesion: 0.07
+Nodes (5): ActionScheduler_TimezoneHelper, ActionScheduler_LogEntry, ActionScheduler_NullLogEntry, ActionScheduler_DBLogger, ActionScheduler_wpCommentLogger
 
 ### Community 3652 - "WP_Customize_Widgets"
 Cohesion: 0.05
-Nodes (5): {closure#1}(), {closure#2}(), WP_Customize_Widgets, is_registered_sidebar(), wp_use_widgets_block_editor()
+Nodes (6): {closure#1}(), {closure#2}(), WP_Customize_Widgets, dynamic_sidebar(), is_registered_sidebar(), wp_use_widgets_block_editor()
 
 ### Community 3655 - "interfaceUpdate"
 Cohesion: 0.29
 Nodes (7): disableCrop(), enableCrop(), interfaceUpdate(), presize(), setImage(), setOptions(), setOptionsNew()
 
-### Community 3656 - "$e"
-Cohesion: 0.29
-Nodes (8): Ne(), $e(), He(), Ie(), m(), o(), l(), We()
-
 ### Community 3657 - "vn"
 Cohesion: 0.33
 Nodes (6): bn(), gn(), kn(), vn(), wn(), yn()
 
-### Community 3661 - ".strtoupper"
+### Community 3660 - "blocks/tabs.php"
+Cohesion: 0.67
+Nodes (3): block_core_tabs_generate_tabs_list(), block_core_tabs_provide_context(), register_block_core_tabs()
+
+### Community 3661 - "WP_Query"
 Cohesion: 0.02
-Nodes (55): create_project_banner(), get_cta_box(), Create_AI_Visibility_Brand, {closure#2}(), Base_Controller, Brands_Controller, ux_builder_post_search(), build_comment_query_vars_from_block() (+47 more)
+Nodes (52): wp_ajax_menu_quick_search(), _wp_ajax_menu_quick_search(), _wp_nav_menu_meta_box_object(), ux_builder_post_search(), flatsome_get_page_by_title(), block_core_gallery_resolve_dynamic_source(), render_block_core_query_total(), wp_cache_get_salted() (+44 more)
 
 ### Community 3662 - "cn"
 Cohesion: 0.33
@@ -8404,13 +8427,21 @@ Nodes (6): cn(), dn(), fn(), ln(), pn(), sn()
 Cohesion: 0.33
 Nodes (6): be(), de(), fe(), ge(), he(), pe()
 
+### Community 3664 - "get_category_children"
+Cohesion: 0.50
+Nodes (4): get_category(), get_all_category_ids(), get_category_children(), get_linkcatname()
+
+### Community 3667 - "115"
+Cohesion: 0.83
+Nodes (4): 115(), n(), r(), t()
+
+### Community 3668 - "WP_Customize_Image_Control"
+Cohesion: 0.18
+Nodes (3): Kirki_Control_Upload, WP_Customize_Image_Control, WP_Customize_Upload_Control
+
 ### Community 3669 - "unscale"
 Cohesion: 0.33
 Nodes (5): animateTo(), setSelect(), setSelectRaw(), tellSelect(), unscale()
-
-### Community 3674 - "verify_file_signature"
-Cohesion: 0.50
-Nodes (3): verify_file_signature(), wp_trusted_keys(), sodium_crypto_sign_verify_detached()
 
 ### Community 3675 - "_g"
 Cohesion: 0.40
@@ -8420,9 +8451,9 @@ Nodes (5): EU(), MU(), O7(), _g(), Pg()
 Cohesion: 0.50
 Nodes (4): Ao(), io(), no(), oo()
 
-### Community 3677 - "block_core_home_link_build_li_wrapper_attributes"
-Cohesion: 0.60
-Nodes (4): block_core_home_link_build_css_colors(), block_core_home_link_build_li_wrapper_attributes(), register_block_core_home_link(), render_block_core_home_link()
+### Community 3677 - "3874"
+Cohesion: 0.67
+Nodes (3): 3874(), i(), r()
 
 ### Community 3678 - "getFixed"
 Cohesion: 0.60
@@ -8432,9 +8463,9 @@ Nodes (5): flipCoords(), getCorner(), getFixed(), getRect(), makeObj()
 Cohesion: 0.40
 Nodes (5): moveto(), px(), resizeShades(), updateAuto(), updateShade()
 
-### Community 3709 - ".log"
-Cohesion: 0.27
-Nodes (3): JWT, ParseBodyTrait, TokenEndpoint
+### Community 3684 - "__await"
+Cohesion: 0.67
+Nodes (3): __asyncDelegator(), i(), __await()
 
 ### Community 3770 - "Ee"
 Cohesion: 0.50
@@ -8450,23 +8481,23 @@ Nodes (3): en(), tn(), Xt()
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `RFC-6265`, `RFC-2388`, `RFC-2616`, `RFC-3490`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15671 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **2099 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15674 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2098 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `is_wp_error()` connect `wp-includes/taxonomy.php` to `.post`, `wp_json_encode`, `_deprecated_function`, `Helper`, `esc_html`, `current_user_can`, `esc_html__`, `apply_filters`, `Ajax`, `wp_remote_retrieve_body`, `wp_kses_post`, `wp-includes/media.php`, `.date_i18n`, `add_filter`, `rest-api.php`, `register_block_type_from_metadata`, `includes/deprecated.php`, `.get_settings`, `Featured_Item_Post_Type`, `.get_permalink`, `WP_HTML_Tag_Processor`, `Functions/helpers.php`, `Handler`, `.getParam`, `.postSend`, `Settings`, `RequestInterface`, `WP_List_Table`, `.strtoupper`, `AbstractDataTransferObject`, `wp-includes/functions.php`, `CMB2_Type_Taxonomy_Base`, `get_post`, `ActionScheduler_Action`, `WP_REST_Widgets_Controller`, `Application`, `trailingslashit`, `.log`, `Request`, `includes/misc.php`, `.get_meta`, `.editor_settings`, `DB`, `.request`, `WP_REST_Meta_Fields`, `CMB2_REST_Controller`, `WP_REST_URL_Details_Controller`, `get_user_option`, `BaseHandler`, `CMB2_Types`, `WP_Links_List_Table`, `.postSend`, `WPMedia_ConsumerStrategies_CurlConsumer`, `WXR_Parser_Regex`, `WP_Recovery_Mode_Cookie_Service`, `get_the_title`, `WP_Plugin_Dependencies`, `block_has_support`, `includes/plugin.php`, `Api`, `wp_strip_all_tags`, `WP_Site_Health`, `Handler`, `Envato_Theme_Setup_Wizard`, `Admin_Helper`, `WP_Theme`, `Handler`, `.is_singular`, `WP_Error`, `wp_json_encode`, `Bulk_Upgrader_Skin`, `wp_load_translations_early`, `WP_REST_Sidebars_Controller`, `WP_REST_Request`, `is_multisite`, `TGM_Plugin_Activation`, `.query`, `get_option`, `.validate_bearer_token`, `.handle_admin_actions`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+- **Why does `esc_html__()` connect `esc_html__` to `Stats`, `rank_math`, `Hooker`, `wp_enqueue_script`, `Helper`, `esc_url`, `get_the_ID`, `absint`, `Ajax`, `is_wp_error`, `wp_kses_post`, `.get_default_schema_type`, `array_is_list`, `str_contains`, `.date_i18n`, `Bootstrap.php`, `.get_from_options`, `.get_accessible_post_types`, `.get_settings`, `sanitize_text_field`, `.get_permalink`, `WP_HTML_Tag_Processor`, `Arr`, `.getParam`, `Kirki_Field_Color`, `AIOSEO_Blocks`, `Settings`, `get_theme_mod`, `Token`, `Kirki_Field`, `ActionScheduler`, `WP_Query`, `Kirki_Control_Dimensions`, `Kirki_Field_Image`, `swatches`, `ActionScheduler_Abstract_Schema`, `CMB2_Type_Taxonomy_Base`, `.rendered`, `get_post`, `CMB2_Field`, `Ability_Interface`, `ActionScheduler_Store`, `AIOSEO`, `.remove_action`, `trailingslashit`, `Kirki_Field_Typography`, `Console`, `.get_post_meta`, `Flatsome_Admin`, `RankMath`, `ezTOC_Widget`, `CMB2`, `CMB2_Types`, `PageIntegrator`, `Kirki_Field_Radio`, `CMB2_REST`, `.get_values`, `get_template_part`, `CoreTrait`, `Admin`, `wp_register_script`, `Variable`, `Your_Site`, `get_the_title`, `Status`, `Beta_Optin`, `helper-functions.php`, `Redirection`, `Brands_Controller`, `wp_strip_all_tags`, `Handler`, `CMB2_Hookup`, `.action`, `Kirki_Field_Checkbox`, `Connection`, `WooCommerce`, `WordPress`, `.is_singular`, `Kirki_Field_Dimensions`, `WP_Error`, `Bulk_Upgrader_Skin`, `CMB2_Option`, `Kirki_Init`, `wp-includes/plugin.php`, `System_Command`, `Error_Log`, `WP_REST_Request`, `TGM_Plugin_Activation`, `is_multisite`, `.handle_request`, `Kirki_Fonts`, `Controller`, `.count`, `WP_Script_Modules`, `WP_Customize_Section`, `WP_Meta_Query`, `Kirki_Color`?**
+  _High betweenness centrality (0.020) - this node is a cross-community bridge._
 - **Are the 781 inferred relationships involving `is_wp_error()` (e.g. with `wp_ajax_activate_plugin()` and `_wp_ajax_add_hierarchical_term()`) actually correct?**
   _`is_wp_error()` has 781 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6265`, `RFC-2388`, `RFC-2616` to the rest of the system?**
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `fluent-mail-admin-app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.004868387426526961 - nodes in this community are weakly interconnected._
-- **Why does `InvalidArgumentException` connect `InvalidArgumentException` to `Request`, `Helper`, `File`, `current_user_can`, `esc_html__`, `ClassLoader`, `.hChaCha20`, `Response`, `rest-api.php`, `mb_strlen`, `CronExpression_AbstractField`, `Container`, `PromptBuilder`, `InvalidArgumentException`, `Exception`, `ProviderRegistry`, `.strlen`, `_doing_it_wrong`, `is_multisite`, `Arr`, `UriInterface`, `GenerativeAiResult`, `AbstractEnum`, `Item`, `ParagonIE_Sodium_Core_Curve25519`, `StreamInterface`, `Settings`, `ClassLoader`, `Manager`, `RequestInterface`, `ParagonIE_Sodium_Core_AES_Block`, `CronExpression`, `SimplePie`, `ActionScheduler_wpPostStore`, `ClassLoader`, `AbstractDataTransferObject`, `.var_export`, `WP_Seo`, `Sanitize`, `compat.php`, `.base642bin`, `Redirection`, `GenerativeAiOperation`, `CallableNameFilter`, `ActionScheduler_Action`, `AbstractApiBasedModel`, `wp-includes/taxonomy.php`, `Application`, `Handler`, `ParagonIE_Sodium_Core32_Curve25519`, `Date`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `is_wp_error()` connect `is_wp_error` to `Stats`, `_deprecated_function`, `esc_url`, `absint`, `Context`, `wp_kses_post`, `array_is_list`, `str_contains`, `.date_i18n`, `.get_from_options`, `WP_Ability`, `function-global.php`, `includes/deprecated.php`, `.get_settings`, `_deprecated_argument`, `sanitize_text_field`, `WP_Recovery_Mode`, `.get_permalink`, `Arr`, `Functions/helpers.php`, `Date`, `.getParam`, `wp-includes/embed.php`, `Handler`, `Settings`, `.get_option`, `RequestInterface`, `WP_Query`, `get_category_children`, `AbstractDataTransferObject`, `includes/upgrade.php`, `swatches`, `CMB2_Type_Taxonomy_Base`, `get_post`, `ActionScheduler_Action`, `wp-includes/widgets.php`, `WP_Sitemaps_Taxonomies`, `AIOSEO`, `SimpleEmailService`, `.remove_action`, `trailingslashit`, `Console`, `wp_get_post_terms`, `wpdb`, `WP_REST_Controller`, `wp_clear_scheduled_hook`, `.render_rental_hub`, `.request`, `InvalidArgumentException`, `CMB2_REST_Controller`, `.file_exists`, `WP_REST_URL_Details_Controller`, `RankMath`, `get_bookmark`, `Admin`, `get_the_title`, `WP_Plugin_Dependencies`, `Flatsome_WUpdates_Registration`, `WP_Tax_Query`, `Api`, `Brands_Controller`, `Handler`, `WP_Theme`, `WordPress`, `Flatsome_Instagram`, `.send_request`, `WP_Error`, `wp_update_nav_menu_item`, `Bulk_Upgrader_Skin`, `current_user_can`, `WP_REST_Sidebars_Controller`, `Api`, `WP_REST_Request`, `is_multisite`, `TGM_Plugin_Activation`, `wp_get_theme`, `.validate_bearer_token`, `CimdResolver`, `wp_remote_post`, `._debug`, `.count`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **Are the 577 inferred relationships involving `WP_Error` (e.g. with `wp_ajax_add_tag()` and `wp_ajax_dim_comment()`) actually correct?**
   _`WP_Error` has 577 INFERRED edges - model-reasoned connections that need verification._
 - **Should `rank_math` be split into smaller, more focused modules?**
-  _Cohesion score 0.016392885079753765 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.04443309499489275 - nodes in this community are weakly interconnected._

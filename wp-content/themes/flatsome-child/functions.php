@@ -400,10 +400,58 @@ add_filter( 'widget_categories_args', function( $args ) {
 } );
 
 /**
- * 10. Thẻ xác minh Google Search Console trong phần <head>
+ * 10. Thẻ xác minh Google Search Console & Google Tag Manager (GTM-W3RPGP6L)
  */
 add_action( 'wp_head', function() {
 	echo '<meta name="google-site-verification" content="s15YT2R9TFGqtxUuJS2gu22fmuquyjmytHpiGI86F4o" />' . "\n";
+	?>
+<!-- Google Tag Manager / Google Tag (GTM-W3RPGP6L) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3RPGP6L"></script>
+<!-- End Google Tag Manager / Google Tag -->
+	<?php
 }, 1 );
+
+add_action( 'wp_body_open', function() {
+	?>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3RPGP6L" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+	<?php
+}, 1 );
+
+add_action( 'wp_footer', function() {
+	?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener('click', function(e) {
+    var link = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) {
+      window.dataLayer.push({ event: 'click_hotline', phone_number: href.replace('tel:', '').trim(), page_path: window.location.pathname });
+    } else if (href.indexOf('zalo.me') !== -1) {
+      window.dataLayer.push({ event: 'click_zalo', link_url: href, page_path: window.location.pathname });
+    }
+  });
+  var boxes = document.querySelectorAll('.kbds-lead-box, .kbds-quick-lead-card');
+  for (var i = 0; i < boxes.length; i++) {
+    if (boxes[i].textContent && boxes[i].textContent.indexOf('Đăng ký thành công!') !== -1) {
+      window.dataLayer.push({ event: 'generate_lead', page_path: window.location.pathname });
+      break;
+    }
+  }
+});
+</script>
+	<?php
+}, 99 );
+
+
 
 
