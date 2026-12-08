@@ -400,22 +400,20 @@ add_filter( 'widget_categories_args', function( $args ) {
 } );
 
 /**
- * 10. Thẻ xác minh Google Search Console, Google Tag Manager (GTM-W3RPGP6L) & Google Analytics 4 (G-CLDZV9BF4F)
+ * 10. Thẻ xác minh Google Search Console & Google Tag Manager (GTM-W3RPGP6L)
  */
 add_action( 'wp_head', function() {
 	echo '<meta name="google-site-verification" content="s15YT2R9TFGqtxUuJS2gu22fmuquyjmytHpiGI86F4o" />' . "\n";
 	?>
-<!-- Google Tag Manager & Google Analytics 4 (GTM-W3RPGP6L + G-CLDZV9BF4F) -->
+<!-- Google Tag Manager / Google Tag (GTM-W3RPGP6L) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CLDZV9BF4F');
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3RPGP6L"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CLDZV9BF4F"></script>
-<!-- End Google Tag Manager & Google Analytics 4 -->
+<!-- End Google Tag Manager / Google Tag -->
 	<?php
 }, 1 );
 
@@ -437,25 +435,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!link) return;
     var href = link.getAttribute('href') || '';
     if (href.indexOf('tel:') === 0) {
-      var phone = href.replace('tel:', '').trim();
-      window.dataLayer.push({ event: 'click_hotline', phone_number: phone, page_path: window.location.pathname });
-      if (typeof gtag === 'function') {
-        gtag('event', 'click_hotline', { send_to: 'G-CLDZV9BF4F', phone_number: phone, page_path: window.location.pathname });
-      }
+      window.dataLayer.push({ event: 'click_hotline', phone_number: href.replace('tel:', '').trim(), page_path: window.location.pathname });
     } else if (href.indexOf('zalo.me') !== -1) {
       window.dataLayer.push({ event: 'click_zalo', link_url: href, page_path: window.location.pathname });
-      if (typeof gtag === 'function') {
-        gtag('event', 'click_zalo', { send_to: 'G-CLDZV9BF4F', link_url: href, page_path: window.location.pathname });
-      }
     }
   });
   var boxes = document.querySelectorAll('.kbds-lead-box, .kbds-quick-lead-card');
   for (var i = 0; i < boxes.length; i++) {
     if (boxes[i].textContent && boxes[i].textContent.indexOf('Đăng ký thành công!') !== -1) {
       window.dataLayer.push({ event: 'generate_lead', page_path: window.location.pathname });
-      if (typeof gtag === 'function') {
-        gtag('event', 'generate_lead', { send_to: 'G-CLDZV9BF4F', page_path: window.location.pathname });
-      }
       break;
     }
   }
