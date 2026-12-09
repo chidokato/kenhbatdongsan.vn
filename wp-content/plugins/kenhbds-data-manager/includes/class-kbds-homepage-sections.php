@@ -463,8 +463,8 @@ class KBDS_Homepage_Sections {
 							$ckey = 'seasons-garden';
 						} elseif ( false !== strpos( $tl, 'grand sunlake' ) ) {
 							$ckey = 'grand-sunlake';
-						} elseif ( false !== strpos( $tl, 'keepler' ) ) {
-							$ckey = 'keepler';
+						} elseif ( false !== strpos( $tl, 'kepler' ) || false !== strpos( $tl, 'keepler' ) ) {
+							$ckey = 'kepler';
 						} else {
 							$ckey = 'other_' . $rl->ID;
 						}
@@ -617,7 +617,8 @@ class KBDS_Homepage_Sections {
 					'masterise nguyễn trãi' => 'seasons-garden',
 					'cao xà lá'             => 'seasons-garden',
 					'grand sunlake'         => 'grand-sunlake',
-					'keepler'               => 'keepler',
+					'kepler'                => 'kepler',
+					'keepler'               => 'kepler',
 					'the privé'             => 'the-prive',
 					'the prive'             => 'the-prive',
 					'vinhomes global'       => 'vinhomes-global',

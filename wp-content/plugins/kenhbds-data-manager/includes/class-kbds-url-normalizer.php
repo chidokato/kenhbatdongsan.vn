@@ -71,6 +71,13 @@ class KBDS_URL_Normalizer {
 			return;
 		}
 
+		// 0a. Chuyển hướng 301 các URL cũ viết nhầm "keepler" sang chuẩn "kepler"
+		if ( false !== stripos( $path, 'keepler' ) ) {
+			$fixed_path = str_ireplace( 'keepler', 'kepler', $path );
+			wp_safe_redirect( home_url( '/' . trim( $fixed_path, '/' ) . '/' ), 301 );
+			exit;
+		}
+
 		// 0. Điều hướng các link mẫu mặc định hoặc link rác cũ về trang chủ
 		if ( 'trang-mau' === $path || 'sample-page' === $path ) {
 			wp_safe_redirect( home_url( '/' ), 301 );

@@ -4554,9 +4554,9 @@
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/data/kenhbds-content-latest.json": {
-    "mtime": 1796626813.3904169,
-    "seen": 1796725577.8623085,
-    "ast_hash": "6ad93df8b662f70cb289037e2fc93dbd",
+    "mtime": 1796788802.4073336,
+    "seen": 1796788871.6454322,
+    "ast_hash": "9bd29b8e02cb4eab8879b610abac5d00",
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/includes/class-kbds-auto-publisher.php": {
@@ -4578,9 +4578,9 @@
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/includes/class-kbds-homepage-sections.php": {
-    "mtime": 1796615924.9767475,
-    "seen": 1796615962.8739135,
-    "ast_hash": "c4531e1f53e576526a4a02e56440625b",
+    "mtime": 1796788739.5221536,
+    "seen": 1796788871.6454322,
+    "ast_hash": "b9cc7b079d26440e4d55810e2d1fee63",
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/includes/class-kbds-notification-service.php": {
@@ -4602,15 +4602,15 @@
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/includes/class-kbds-shortcodes.php": {
-    "mtime": 1796355222.7145207,
-    "seen": 1796355422.119968,
-    "ast_hash": "1a723f1a87c6ea391659d87a67100e88",
+    "mtime": 1796788740.2259994,
+    "seen": 1796788871.6454322,
+    "ast_hash": "7b05534077a8cfc7042d05bf3c61601a",
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/includes/class-kbds-url-normalizer.php": {
-    "mtime": 1795159776.985851,
-    "seen": 1795430276.0838695,
-    "ast_hash": "0e774cad5ab01732c887e0f59e0efb28",
+    "mtime": 1796788740.436555,
+    "seen": 1796788871.6454322,
+    "ast_hash": "6d17038a9e8146d2b10d2f4448a5a2bf",
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/kenhbds-data-manager.php": {
@@ -44568,9 +44568,9 @@
     "semantic_hash": ""
   },
   "wp-content/plugins/kenhbds-data-manager/includes/class-kbds-rental-hub.php": {
-    "mtime": 1796355218.7579956,
-    "seen": 1796355422.119968,
-    "ast_hash": "80f07919d5ac77924c8dca1346ff24e7",
+    "mtime": 1796788739.7143347,
+    "seen": 1796788871.6454322,
+    "ast_hash": "226f39e41a578729ebd777d376e64e5b",
     "semantic_hash": ""
   },
   "wp-content/uploads/2026/12/cho-thue-can-ho-2pn-toa-gs1-vinhomes-smart-city-khu-bep-150x150.webp": {
@@ -52665,6 +52665,120 @@
     "mtime": 1796617378.897931,
     "seen": 1796617766.0092556,
     "ast_hash": "ba5f7ca1a8c23c42ba8a1ce3ffd69b79",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-mat-tien-sanh-don-toa-c-150x150.webp": {
+    "mtime": 1796788154.902065,
+    "seen": 1796788871.6570528,
+    "ast_hash": "9cbf48e621ab6bbea4e3fc44113c0681",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-mat-tien-sanh-don-toa-c-300x225.webp": {
+    "mtime": 1796788154.8803546,
+    "seen": 1796788871.6570528,
+    "ast_hash": "3e5f3d85926463ebadba0901a1710e86",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-mat-tien-sanh-don-toa-c-768x576.webp": {
+    "mtime": 1796788154.9848235,
+    "seen": 1796788871.6570528,
+    "ast_hash": "56903e4733ab196cfc92ac6db6a03e86",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-mat-tien-sanh-don-toa-c.webp": {
+    "mtime": 1796788154.7940445,
+    "seen": 1796788871.6570528,
+    "ast_hash": "7f073d7c4af8c5d1477d05b296b94896",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-quay-le-tan-noi-that-toa-c-150x150.webp": {
+    "mtime": 1796788160.9560568,
+    "seen": 1796788871.6570528,
+    "ast_hash": "6efc82f15540c71586a621d455071981",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-quay-le-tan-noi-that-toa-c-300x225.webp": {
+    "mtime": 1796788160.9372447,
+    "seen": 1796788871.6570528,
+    "ast_hash": "66fb69a9c7164aaf3710b58ef8f54873",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-quay-le-tan-noi-that-toa-c-768x576.webp": {
+    "mtime": 1796788161.0430028,
+    "seen": 1796788871.6570528,
+    "ast_hash": "4e9939bae62db73a8692eee2848854bd",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-quay-le-tan-noi-that-toa-c.webp": {
+    "mtime": 1796788160.884961,
+    "seen": 1796788871.6570528,
+    "ast_hash": "25269661c56dea43c632e671dde10514",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-le-tan-hh02-tower-c-150x150.webp": {
+    "mtime": 1796788152.8645847,
+    "seen": 1796788871.6570528,
+    "ast_hash": "7aaf1ddd612ff911c213c4acf1552582",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-le-tan-hh02-tower-c-300x225.webp": {
+    "mtime": 1796788152.8430502,
+    "seen": 1796788871.6570528,
+    "ast_hash": "f582f1bba60119f8bb3e2ed760f3ea01",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-le-tan-hh02-tower-c-768x576.webp": {
+    "mtime": 1796788152.9514236,
+    "seen": 1796788871.6570528,
+    "ast_hash": "4497629d88f48aea0ebfa41a59a987f7",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-le-tan-hh02-tower-c.webp": {
+    "mtime": 1796788152.6485176,
+    "seen": 1796788871.6570528,
+    "ast_hash": "9846d52f453922d04fddd900778074d0",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-thang-may-hh02-150x150.webp": {
+    "mtime": 1796788159.0051205,
+    "seen": 1796788871.6570528,
+    "ast_hash": "b61d07234201f31a9d79b3d014ad2429",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-thang-may-hh02-300x225.webp": {
+    "mtime": 1796788158.9853666,
+    "seen": 1796788871.6570528,
+    "ast_hash": "6e7dbcbd662fef30b3a6d8fa10b932e3",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-thang-may-hh02-768x576.webp": {
+    "mtime": 1796788159.0813415,
+    "seen": 1796788871.6570528,
+    "ast_hash": "8c484b194f1db42ad0e8f9718e2e3868",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-sanh-thang-may-hh02.webp": {
+    "mtime": 1796788158.9014788,
+    "seen": 1796788871.6570528,
+    "ast_hash": "21bb4ac2483227eb44be319b0c09ed8d",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-thap-c-d-sang-den-thuc-te-150x150.webp": {
+    "mtime": 1796788157.0206876,
+    "seen": 1796788871.6570528,
+    "ast_hash": "029339b670ba681b5dc39cec0be85d7b",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-thap-c-d-sang-den-thuc-te-225x300.webp": {
+    "mtime": 1796788157.0000398,
+    "seen": 1796788871.6570528,
+    "ast_hash": "86e3196637d06c243310d748a05924dd",
+    "semantic_hash": ""
+  },
+  "wp-content/uploads/2026/12/kepler-land-keepler-tower-thap-c-d-sang-den-thuc-te.webp": {
+    "mtime": 1796788156.911208,
+    "seen": 1796788871.6570528,
+    "ast_hash": "29b5f24cbc6ce3b383a9fa1e4e98d7c3",
     "semantic_hash": ""
   },
   "wp-content/themes/twentytwentyfive/package-lock.json": {

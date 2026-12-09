@@ -567,7 +567,7 @@ class KBDS_Rental_Hub {
 							<ul class="kbds-rh-area-links">
 								<?php if ( $is_resale ) : ?>
 									<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-hanoi-seasons-garden-masterise-nguyen-trai/' ) ); ?>">📍 Masterise Nguyễn Trãi – Thanh Xuân</a></li>
-									<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-chung-cu-keepler-tower-mo-lao/' ) ); ?>">📍 Keepler Tower Mỗ Lao – Hà Đông</a></li>
+									<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-chung-cu-kepler-tower-mo-lao/' ) ); ?>">📍 Kepler Tower Mỗ Lao – Hà Đông</a></li>
 									<li><a href="<?php echo esc_url( home_url( '/chuyen-nhuong-can-ho-grand-sunlake-van-quan/' ) ); ?>">📍 Grand Sunlake Văn Quán – Hà Đông</a></li>
 									<li><a href="<?php echo esc_url( home_url( '/du-an/vinhomes-grand-park/' ) ); ?>">📍 Vinhomes Grand Park TP. Thủ Đức</a></li>
 									<li><a href="<?php echo esc_url( home_url( '/giao-dich/chuyen-nhuong/' ) ); ?>">📍 Tất cả căn hộ đang chuyển nhượng</a></li>

@@ -261,8 +261,8 @@ class KBDS_Shortcodes {
 			$project_kw = 'Seasons Garden';
 		} elseif ( false !== mb_stripos( $current_title, 'grand sunlake', 0, 'UTF-8' ) ) {
 			$project_kw = 'Grand Sunlake';
-		} elseif ( false !== mb_stripos( $current_title, 'keepler', 0, 'UTF-8' ) ) {
-			$project_kw = 'Keepler';
+		} elseif ( false !== mb_stripos( $current_title, 'kepler', 0, 'UTF-8' ) || false !== mb_stripos( $current_title, 'keepler', 0, 'UTF-8' ) ) {
+			$project_kw = 'Kepler';
 		}
 
 		if ( ! empty( $atts['keyword'] ) ) {
@@ -300,8 +300,8 @@ class KBDS_Shortcodes {
 
 		$hub_url = $atts['hub_url'];
 		if ( empty( $hub_url ) && $current_id ) {
-			if ( 'Keepler' === $project_kw ) {
-				$hub_url = home_url( '/chuyen-nhuong-chung-cu-keepler-tower-mo-lao/' );
+			if ( 'Kepler' === $project_kw ) {
+				$hub_url = home_url( '/chuyen-nhuong-chung-cu-kepler-tower-mo-lao/' );
 			} elseif ( 'Grand Sunlake' === $project_kw ) {
 				$is_rent = is_array( $tx_slugs ) && in_array( 'cho-thue', $tx_slugs, true );
 				$hub_url = home_url( $is_rent ? '/cho-thue-chung-cu-grand-sunlake-van-quan/' : '/chuyen-nhuong-can-ho-grand-sunlake-van-quan/' );

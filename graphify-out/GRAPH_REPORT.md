@@ -1,17 +1,17 @@
-# Graph Report - kenhbds  (2026-12-08)
+# Graph Report - kenhbds  (2026-12-09)
 
 ## Corpus Check
-- 4801 files · ~5,906,080 words
+- 4801 files · ~5,910,520 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1223 file(s) not represented in the graph (top: .css 940, .woff2 73, .scss 63)
 
 ## Summary
-- 52069 nodes · 121556 edges · 3714 communities (1616 shown, 2098 thin omitted)
+- 52069 nodes · 121556 edges · 3714 communities (1615 shown, 2099 thin omitted)
 - Extraction: 73% EXTRACTED · 27% INFERRED · 0% AMBIGUOUS · INFERRED: 33385 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5aaa95ac`
+- Built from commit: `f1bf6fa2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -337,6 +337,7 @@
 - Kirki
 - el
 - wp-mixpanel/composer.json
+- fluentMailSend
 - button
 - WP_Error
 - cache.php
@@ -1299,7 +1300,6 @@
 - ga
 - scripts
 - Clauses
-- Requests
 - WP_Font_Utils
 - toc/assets/js/index.js
 - versionControl.js
@@ -2013,7 +2013,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3714 total, 2098 thin omitted)
+## Communities (3714 total, 2099 thin omitted)
 
 ### Community 0 - "fluent-mail-admin-app.js"
 Cohesion: 0.00
@@ -2454,10 +2454,6 @@ Nodes (71): aJ(), AP(), B1(), Bc(), bj(), Ch(), cX(), dX() (+63 more)
 ### Community 118 - "js/ai-visibility.js"
 Cohesion: 0.04
 Nodes (70): aa(), ae(), Ai(), ba(), Br(), bt(), c(), cr() (+62 more)
-
-### Community 119 - "PHPMailer"
-Cohesion: 0.05
-Nodes (3): fluentMailSend(), WP_PHPMailer, PHPMailer
 
 ### Community 120 - "$"
 Cohesion: 0.05
@@ -4737,7 +4733,7 @@ Nodes (3): Cleaner, {closure#1}(), FileHandler
 
 ### Community 813 - "stripos"
 Cohesion: 0.07
-Nodes (6): eztoc_link_allow_br_tag(), {closure#18}(), Kirki_Autoload, stripos(), WP_Token_Map, DSNConfigurator
+Nodes (7): eztoc_link_allow_br_tag(), {closure#18}(), Kirki_Autoload, stripos(), Requests, WP_Token_Map, Autoload
 
 ### Community 815 - "zr"
 Cohesion: 0.15
@@ -8481,22 +8477,22 @@ Nodes (3): en(), tn(), Xt()
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `RFC-6265`, `RFC-2388`, `RFC-2616`, `RFC-3490`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15674 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **2098 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 15675 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2099 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `is_wp_error()` connect `is_wp_error` to `Stats`, `_deprecated_function`, `esc_url`, `absint`, `Context`, `wp_kses_post`, `array_is_list`, `str_contains`, `.date_i18n`, `.get_from_options`, `WP_Ability`, `function-global.php`, `includes/deprecated.php`, `.get_settings`, `_deprecated_argument`, `sanitize_text_field`, `WP_Recovery_Mode`, `.get_permalink`, `Arr`, `Functions/helpers.php`, `Date`, `.getParam`, `wp-includes/embed.php`, `Handler`, `Settings`, `.get_option`, `RequestInterface`, `WP_Query`, `get_category_children`, `AbstractDataTransferObject`, `includes/upgrade.php`, `swatches`, `CMB2_Type_Taxonomy_Base`, `get_post`, `ActionScheduler_Action`, `wp-includes/widgets.php`, `WP_Sitemaps_Taxonomies`, `AIOSEO`, `SimpleEmailService`, `.remove_action`, `trailingslashit`, `Console`, `wp_get_post_terms`, `wpdb`, `WP_REST_Controller`, `wp_clear_scheduled_hook`, `.render_rental_hub`, `.request`, `InvalidArgumentException`, `CMB2_REST_Controller`, `.file_exists`, `WP_REST_URL_Details_Controller`, `RankMath`, `get_bookmark`, `Admin`, `get_the_title`, `WP_Plugin_Dependencies`, `Flatsome_WUpdates_Registration`, `WP_Tax_Query`, `Api`, `Brands_Controller`, `Handler`, `WP_Theme`, `WordPress`, `Flatsome_Instagram`, `.send_request`, `WP_Error`, `wp_update_nav_menu_item`, `Bulk_Upgrader_Skin`, `current_user_can`, `WP_REST_Sidebars_Controller`, `Api`, `WP_REST_Request`, `is_multisite`, `TGM_Plugin_Activation`, `wp_get_theme`, `.validate_bearer_token`, `CimdResolver`, `wp_remote_post`, `._debug`, `.count`?**
-  _High betweenness centrality (0.021) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **Are the 781 inferred relationships involving `is_wp_error()` (e.g. with `wp_ajax_activate_plugin()` and `_wp_ajax_add_hierarchical_term()`) actually correct?**
   _`is_wp_error()` has 781 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6265`, `RFC-2388`, `RFC-2616` to the rest of the system?**
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `fluent-mail-admin-app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.004868387426526961 - nodes in this community are weakly interconnected._
-- **Why does `_deprecated_function()` connect `_deprecated_function` to `esc_url`, `absint`, `is_wp_error`, `wp_kses_post`, `str_contains`, `function-global.php`, `includes/deprecated.php`, `_deprecated_argument`, `WP_Theme_JSON`, `kses.php`, `WP_Sitemaps`, `includes/ms-deprecated.php`, `WP_Customize_Widgets`, `ActionScheduler`, `wp-includes/ms-deprecated.php`, `.get_template`, `Variation_Images_Frontend`, `load_plugin_textdomain`, `flatsome_option`, `get_category_children`, `WP_Customize_Image_Control`, `swatches`, `flatsome_add_fallbacks`, `wp_simplepie_autoload`, `WP_Admin_Bar`, `compat.php`, `get_post`, `ActionScheduler_Action`, `.remove_action`, `trailingslashit`, `wpdb`, `.editor_settings`, `ActionScheduler_Abstract_Schedule`, `Classic_Editor`, `pluggable-deprecated.php`, `Flatsome_Admin`, `WP_REST_Meta_Fields`, `WP_User_Search`, `.file_exists`, `WP_Scripts`, `Admin`, `WP_Widget`, `Status`, `wp_theme_has_theme_json`, `Beta_Optin`, `WP_HTML_Open_Elements`, `Flatsome_Envato_Admin`, `wp_strip_all_tags`, `WP_Debug_Data`, `WP_Interactivity_API`, `WP_Customize_Setting`, `WooCommerce`, `WP_Theme`, `Services_JSON`, `blocks/navigation.php`, `WP_Filesystem_Base`, `WP_Error`, `cache.php`, `wp_update_nav_menu_item`, `Bulk_Upgrader_Skin`, `WP_Metadata_Lazyloader`, `ActionScheduler_AdminView_Deprecated`, `navigation-link.php`, `System_Command`, `ActionScheduler_Abstract_QueueRunner`, `Error_Log`, `WP_Roles`, `TGM_Plugin_Activation`, `is_multisite`, `register_setting`, `wp_get_theme`, `WP_Customize_Control`, `ActionScheduler_Store_Deprecated`, `.count`, `Kirki_Active_Callback`, `WP_Customize_Section`, `WP_Object_Cache`, `Kirki_Color`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `InvalidArgumentException` connect `InvalidArgumentException` to `Request`, `Helper`, `File`, `ClassLoader`, `array_is_list`, `InvalidArgument`, `Response`, `WP_Ability`, `.substr`, `mb_strlen`, `CronExpression_AbstractField`, `sanitize_text_field`, `Container`, `InvalidArgumentException`, `PromptBuilder`, `AbstractApiBasedModelMetadataDirectory`, `ProviderRegistry`, `Collection`, `.strlen`, `_doing_it_wrong`, `is_multisite`, `Arr`, `GenerativeAiResult`, `AbstractEnum`, `Item`, `ParagonIE_Sodium_Core_Curve25519`, `Settings`, `ClassLoader`, `wp_remote_post`, `Variable`, `GenerativeAiResult`, `RequestInterface`, `ParagonIE_Sodium_Core_AES_Block`, `ActionScheduler_DBStore`, `SimplePie`, `ActionScheduler_wpPostStore`, `ClassLoader`, `AbstractDataTransferObject`, `.var_export`, `WP_Seo`, `Sanitize`, `compat.php`, `.base642bin`, `GenerativeAiOperation`, `ActionScheduler_Action`, `Handler`, `ParagonIE_Sodium_Core32_Curve25519`, `Date`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Are the 577 inferred relationships involving `WP_Error` (e.g. with `wp_ajax_add_tag()` and `wp_ajax_dim_comment()`) actually correct?**
   _`WP_Error` has 577 INFERRED edges - model-reasoned connections that need verification._
 - **Should `rank_math` be split into smaller, more focused modules?**
