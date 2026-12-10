@@ -1326,11 +1326,23 @@ self.addEventListener('fetch', (event) => {
 					</div>
 				</div>
 				<div class="header-actions">
-					<button type="button" id="btn-install-pwa" class="h-btn h-btn-gold hidden">📲 Cài App</button>
+					<button type="button" id="btn-install-pwa" class="h-btn h-btn-gold">📲 Tải App</button>
 					<button type="button" id="btn-refresh" class="h-btn" title="Làm mới dữ liệu">↻ Tải lại</button>
 				</div>
 			</div>
 		</header>
+
+		<div id="pwa-install-banner" class="hidden" style="background:linear-gradient(90deg,#FEF9E7 0%,#FFFBEB 100%);border-bottom:1px solid #FDE68A;padding:10px 14px;">
+			<div style="max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+				<div style="font-size:12.5px;color:#78350F;line-height:1.35;">
+					<strong>📲 Gắn icon "Quỹ Căn BĐS"</strong> ra màn hình chính để vào 1 chạm như App thật.
+				</div>
+				<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+					<button type="button" id="btn-banner-install" style="border:0;background:#0B2C4D;color:#fff;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;">Cài ngay</button>
+					<button type="button" id="btn-banner-close" style="border:0;background:transparent;color:#92400E;font-size:16px;font-weight:800;cursor:pointer;padding:2px 6px;">✕</button>
+				</div>
+			</div>
+		</div>
 
 		<main class="container">
 			<!-- TAB 1: DANH SÁCH QUỸ CĂN -->
@@ -1632,25 +1644,124 @@ self.addEventListener('fetch', (event) => {
 
 	<script>
 	(function(){
+		const APP_URL  = <?php echo wp_json_encode( $app_url ); ?>;
+		const APP_PATH = <?php echo wp_json_encode( wp_parse_url( $app_url, PHP_URL_PATH ) ?: '/quy-can/' ); ?>;
 		if ('serviceWorker' in navigator) {
-			navigator.serviceWorker.register(<?php echo wp_json_encode( $sw_url ); ?>).catch(function(){});
+			navigator.serviceWorker.register(<?php echo wp_json_encode( $sw_url ); ?>, { scope: APP_PATH }).catch(function(){});
 		}
 
-		// Prompt cài App Android Chrome
+		// Cài App / Thêm icon ra màn hình điện thoại (Hỗ trợ cả Android Chrome, iPhone Safari & cảnh báo In-App Browser Zalo/FB)
 		let deferredPrompt = null;
-		const installBtn = document.getElementById('btn-install-pwa');
+		const installBtn   = document.getElementById('btn-install-pwa');
+		const bannerEl     = document.getElementById('pwa-install-banner');
+		const bannerBtn    = document.getElementById('btn-banner-install');
+		const bannerClose  = document.getElementById('btn-banner-close');
+		const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+		if (isStandalone) {
+			installBtn.classList.add('hidden');
+		} else if (!sessionStorage.getItem('kbds_hide_install_banner')) {
+			bannerEl.classList.remove('hidden');
+		}
+
+		if (bannerClose) {
+			bannerClose.addEventListener('click', () => {
+				bannerEl.classList.add('hidden');
+				sessionStorage.setItem('kbds_hide_install_banner', '1');
+			});
+		}
+
 		window.addEventListener('beforeinstallprompt', (e) => {
 			e.preventDefault();
 			deferredPrompt = e;
 			installBtn.classList.remove('hidden');
+			installBtn.textContent = '📲 Cài App';
+			if (bannerBtn) bannerBtn.textContent = 'Cài đặt ngay';
 		});
-		installBtn.addEventListener('click', async () => {
-			if (!deferredPrompt) return;
-			deferredPrompt.prompt();
-			await deferredPrompt.userChoice;
+
+		window.addEventListener('appinstalled', () => {
 			deferredPrompt = null;
 			installBtn.classList.add('hidden');
+			bannerEl.classList.add('hidden');
+			toast('Đã cài App Quỹ Căn BĐS lên màn hình chính!');
 		});
+
+		function openInstallGuideModal() {
+			const ua         = navigator.userAgent || '';
+			const isInApp    = /Zalo|FBAN|FBAV|Messenger|Instagram|Line|TikTok/i.test(ua);
+			const isIOS      = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+			const modal      = document.getElementById('unit-modal');
+			const body       = document.getElementById('unit-modal-body');
+
+			let guideHtml = '';
+			if (isInApp) {
+				guideHtml = `
+					<div style="background:#FEF2F2;border:1.5px solid #FECACA;border-radius:14px;padding:14px;margin-bottom:12px;color:#991B1B;">
+						<strong>⚠️ Bạn đang mở link bên trong Zalo / Facebook!</strong><br/>
+						Trình duyệt bên trong Zalo/Facebook bị khóa tính năng tạo icon App ra màn hình điện thoại.
+					</div>
+					<div class="guide-box" style="margin-top:0;">
+						<strong>Cách cài đúng chỉ trong 10 giây:</strong><br/>
+						1. Bấm dấu <strong>3 chấm (⋯ hoặc ⋮)</strong> ở góc trên bên phải.<br/>
+						2. Chọn <strong>"Mở bằng ${isIOS ? 'Safari' : 'Chrome / Trình duyệt'}"</strong>.<br/>
+						3. Hoặc bấm nút bên dưới để Copy link rồi dán vào <strong>${isIOS ? 'Safari' : 'Chrome'}</strong>:
+					</div>
+					<button type="button" id="m-copy-app-url" class="btn-gold" style="width:100%;margin-top:12px;">📋 Copy Link App (/quy-can/)</button>
+				`;
+			} else if (isIOS) {
+				guideHtml = `
+					<div class="guide-box" style="margin-top:0;">
+						<strong>🍎 Hướng dẫn cài App trên iPhone / iPad (Safari):</strong><br/><br/>
+						<strong>Bước 1:</strong> Bấm nút <strong>Chia sẻ (biểu tượng ô vuông có mũi tên hướng lên ⬆️)</strong> ở thanh công cụ dưới cùng màn hình Safari.<br/><br/>
+						<strong>Bước 2:</strong> Kéo danh sách xuống và chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong>.<br/><br/>
+						<strong>Bước 3:</strong> Giữ nguyên tên <strong>Quỹ Căn BĐS</strong> → Bấm <strong>Thêm (Add)</strong> ở góc trên bên phải.
+					</div>
+					<p style="font-size:12px;color:var(--muted);margin:10px 0 0;">💡 Nếu đang mở bằng Chrome trên iPhone, hãy copy link này mở lại bằng <strong>Safari</strong> (Apple chỉ cho Safari thêm icon ra màn hình chính).</p>
+					<button type="button" id="m-copy-app-url" class="chip" style="width:100%;padding:10px;margin-top:10px;">📋 Copy Link mở trên Safari</button>
+				`;
+			} else {
+				guideHtml = `
+					<div class="guide-box" style="margin-top:0;background:#F0FDF4;border-color:#BBF7D0;">
+						<strong>🤖 Hướng dẫn cài App trên Android (Chrome / Samsung):</strong><br/><br/>
+						<strong>Bước 1:</strong> Bấm vào biểu tượng <strong>3 chấm (⋮)</strong> ở góc trên bên phải trình duyệt Chrome.<br/><br/>
+						<strong>Bước 2:</strong> Chọn <strong>"Thêm vào màn hình chính"</strong> hoặc <strong>"Cài đặt ứng dụng"</strong>.<br/><br/>
+						<strong>Bước 3:</strong> Bấm <strong>Cài đặt / Thêm</strong> → Icon <strong>Quỹ Căn BĐS</strong> sẽ xuất hiện ngoài màn hình điện thoại ngay cạnh Zalo, Facebook.
+					</div>
+					<button type="button" id="m-copy-app-url" class="chip" style="width:100%;padding:10px;margin-top:10px;">📋 Copy Link App (/quy-can/)</button>
+				`;
+			}
+
+			body.innerHTML = `
+				<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+					<strong style="font-size:16px;color:var(--navy);">📲 Cài Icon "Quỹ Căn BĐS"</strong>
+					<button type="button" id="m-close-btn" style="border:0;background:#F1F5F9;width:32px;height:32px;border-radius:50%;font-weight:800;cursor:pointer;">✕</button>
+				</div>
+				${guideHtml}
+			`;
+			modal.classList.remove('hidden');
+			document.getElementById('m-close-btn').onclick = () => modal.classList.add('hidden');
+			const cpBtn = document.getElementById('m-copy-app-url');
+			if (cpBtn) {
+				cpBtn.onclick = () => copyText(APP_URL, 'Đã copy link App! Dán vào Safari/Chrome để cài.');
+			}
+		}
+
+		async function handleInstallClick() {
+			if (deferredPrompt) {
+				deferredPrompt.prompt();
+				const choice = await deferredPrompt.userChoice;
+				if (choice && choice.outcome === 'accepted') {
+					deferredPrompt = null;
+					installBtn.classList.add('hidden');
+					bannerEl.classList.add('hidden');
+					return;
+				}
+			}
+			openInstallGuideModal();
+		}
+
+		installBtn.addEventListener('click', handleInstallClick);
+		if (bannerBtn) bannerBtn.addEventListener('click', handleInstallClick);
 
 		const AJAX_URL = <?php echo wp_json_encode( $ajax_url ); ?>;
 		const NONCE    = <?php echo wp_json_encode( $app_nonce ); ?>;
