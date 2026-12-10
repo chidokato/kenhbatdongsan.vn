@@ -28,6 +28,10 @@ class KBDS_Post_Types {
 		add_filter( 'manage_bds_lead_posts_columns', array( __CLASS__, 'lead_columns' ) );
 		add_action( 'manage_bds_lead_posts_custom_column', array( __CLASS__, 'lead_column_content' ), 10, 2 );
 		add_filter( 'manage_edit-bds_lead_sortable_columns', array( __CLASS__, 'lead_sortable_columns' ) );
+
+		add_filter( 'manage_kbds_quy_can_posts_columns', array( __CLASS__, 'quy_can_columns' ) );
+		add_action( 'manage_kbds_quy_can_posts_custom_column', array( __CLASS__, 'quy_can_column_content' ), 10, 2 );
+		add_action( 'init', array( __CLASS__, 'ensure_internal_roles' ), 8 );
 		add_action( 'init', array( __CLASS__, 'ensure_vietnam_timezone' ), 7 );
 		add_action( 'admin_init', array( __CLASS__, 'ensure_vietnam_timezone' ) );
 
@@ -168,6 +172,38 @@ class KBDS_Post_Types {
 			'menu_icon'           => 'dashicons-groups',
 			'menu_position'       => 7,
 			'supports'            => array( 'title' ),
+		) );
+
+		// 4. QUỸ CĂN NỘI BỘ (Private - CHỈ Admin & Thành viên đăng nhập mới thấy trên WP Admin / App /quy-can/)
+		register_post_type( 'kbds_quy_can', array(
+			'labels' => array(
+				'name'               => 'Quỹ Căn Nội Bộ',
+				'singular_name'      => 'Căn Nội Bộ',
+				'menu_name'          => 'Quỹ Căn Nội Bộ',
+				'add_new'            => 'Thêm Căn Mới',
+				'add_new_item'       => 'Thêm Căn vào Quỹ Nội Bộ',
+				'edit_item'          => 'Cập nhật Căn Nội Bộ',
+				'new_item'           => 'Căn Nội Bộ Mới',
+				'view_item'          => 'Xem Căn',
+				'search_items'       => 'Tìm mã căn / dự án / SĐT chủ',
+				'not_found'          => 'Chưa có căn nào trong quỹ nội bộ',
+			),
+			'public'              => false,
+			'publicly_queryable'  => false,
+			'exclude_from_search' => true,
+			'show_ui'             => true,
+			'show_in_menu'        => true,
+			'show_in_nav_menus'   => false,
+			'show_in_admin_bar'   => true,
+			'show_in_rest'        => false,
+			'has_archive'         => false,
+			'rewrite'             => false,
+			'query_var'           => false,
+			'capability_type'     => array( 'kbds_quy_can', 'kbds_quy_cans' ),
+			'map_meta_cap'        => true,
+			'menu_icon'           => 'dashicons-smartphone',
+			'menu_position'       => 6,
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'author' ),
 		) );
 	}
 
@@ -382,6 +418,15 @@ class KBDS_Post_Types {
 			'normal',
 			'high'
 		);
+
+		add_meta_box(
+			'kbds_quy_can_details',
+			'Thông tin Chi tiết Quỹ Căn Nội Bộ (Đồng bộ App /quy-can/ - Bảo mật)',
+			array( __CLASS__, 'render_quy_can_meta_box' ),
+			'kbds_quy_can',
+			'normal',
+			'high'
+		);
 	}
 
 	/**
@@ -586,14 +631,43 @@ class KBDS_Post_Types {
 			'_kbds_lead_status', '_kbds_lead_phone', '_kbds_lead_email', '_kbds_lead_project',
 			'_kbds_lead_source_url', '_kbds_lead_source_title', '_kbds_lead_source_type',
 			'_kbds_lead_demand', '_kbds_lead_notes', '_kbds_lead_ip',
+			// Quỹ Căn Nội Bộ (App /quy-can/)
+			'_kbds_qc_tx', '_kbds_qc_project_id', '_kbds_qc_project_name', '_kbds_qc_code',
+			'_kbds_qc_type', '_kbds_qc_area', '_kbds_qc_beds', '_kbds_qc_baths',
+			'_kbds_qc_dir', '_kbds_qc_furniture', '_kbds_qc_legal', '_kbds_qc_price_ask',
+			'_kbds_qc_price_num', '_kbds_qc_price_net', '_kbds_qc_commission', '_kbds_qc_status',
+			'_kbds_qc_owner_name', '_kbds_qc_owner_phone', '_kbds_qc_door_code', '_kbds_qc_note',
 		);
 
 		foreach ( $meta_keys as $key ) {
 			if ( isset( $_POST[ $key ] ) ) {
-				if ( in_array( $key, array( '_kbds_pros_cons', '_kbds_lead_demand', '_kbds_lead_notes' ), true ) ) {
+				if ( in_array( $key, array( '_kbds_pros_cons', '_kbds_lead_demand', '_kbds_lead_notes', '_kbds_qc_note' ), true ) ) {
 					update_post_meta( $post_id, $key, sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) );
 				} else {
 					update_post_meta( $post_id, $key, sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) );
+				}
+			}
+		}
+
+		if ( 'kbds_quy_can' === $post->post_type ) {
+			if ( isset( $_POST['_kbds_qc_gallery_lines'] ) ) {
+				$lines   = preg_split( '/\r\n|\r|\n/', wp_unslash( $_POST['_kbds_qc_gallery_lines'] ) );
+				$gallery = array();
+				foreach ( (array) $lines as $line ) {
+					$u = esc_url_raw( trim( $line ) );
+					if ( $u ) {
+						$gallery[] = $u;
+					}
+				}
+				update_post_meta( $post_id, '_kbds_qc_gallery', array_values( array_unique( $gallery ) ) );
+			}
+			// Tự đồng bộ tên dự án nếu chọn dự án từ danh sách du_an mà để trống tên dự án
+			$proj_id   = (int) get_post_meta( $post_id, '_kbds_qc_project_id', true );
+			$proj_name = trim( (string) get_post_meta( $post_id, '_kbds_qc_project_name', true ) );
+			if ( $proj_id > 0 && '' === $proj_name ) {
+				$p_obj = get_post( $proj_id );
+				if ( $p_obj ) {
+					update_post_meta( $post_id, '_kbds_qc_project_name', sanitize_text_field( $p_obj->post_title ) );
 				}
 			}
 		}
@@ -996,5 +1070,265 @@ class KBDS_Post_Types {
 			return '<span style="color:#64748b;font-size:12px;">Logo tự động</span>';
 		}
 		return $content;
+	}
+
+	/**
+	 * Khởi tạo Role Thành viên Quỹ Căn (kbds_sale) & phân quyền bảo mật cho CPT kbds_quy_can
+	 * Nhân viên đăng/sửa trên Web Admin hoặc App /quy-can/, KHÔNG công khai ra website.
+	 */
+	public static function ensure_internal_roles() {
+		$ver = '20261210_v1';
+		if ( get_option( 'kbds_internal_roles_ver' ) === $ver && get_role( 'kbds_sale' ) ) {
+			return;
+		}
+
+		$sale_caps = array(
+			'read'                       => true,
+			'upload_files'               => true,
+			'kbds_access_quy_can'        => true,
+			'edit_kbds_quy_can'          => true,
+			'read_kbds_quy_can'          => true,
+			'edit_kbds_quy_cans'         => true,
+			'edit_others_kbds_quy_cans'  => true,
+			'edit_published_kbds_quy_cans' => true,
+			'edit_private_kbds_quy_cans' => true,
+			'publish_kbds_quy_cans'      => true,
+			'read_private_kbds_quy_cans' => true,
+		);
+
+		$role = get_role( 'kbds_sale' );
+		if ( ! $role ) {
+			add_role( 'kbds_sale', 'Thành viên Quỹ Căn BĐS', $sale_caps );
+		} else {
+			foreach ( $sale_caps as $cap => $grant ) {
+				$role->add_cap( $cap, $grant );
+			}
+		}
+
+		$full_caps = array_merge(
+			array_keys( $sale_caps ),
+			array(
+				'delete_kbds_quy_can',
+				'delete_kbds_quy_cans',
+				'delete_others_kbds_quy_cans',
+				'delete_published_kbds_quy_cans',
+				'delete_private_kbds_quy_cans',
+			)
+		);
+
+		foreach ( array( 'administrator', 'editor' ) as $role_slug ) {
+			$r = get_role( $role_slug );
+			if ( $r ) {
+				foreach ( $full_caps as $cap ) {
+					$r->add_cap( $cap, true );
+				}
+			}
+		}
+
+		update_option( 'kbds_internal_roles_ver', $ver );
+	}
+
+	/**
+	 * Meta Box Quỹ Căn Nội Bộ (dùng trên Web Admin, đồng bộ trường dữ liệu 1-1 với App /quy-can/)
+	 */
+	public static function render_quy_can_meta_box( $post ) {
+		wp_nonce_field( 'kbds_save_meta', 'kbds_meta_nonce' );
+		$projects = get_posts( array(
+			'post_type'      => 'du_an',
+			'posts_per_page' => -1,
+			'post_status'    => array( 'publish', 'draft' ),
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		) );
+
+		$val = function ( $key, $default = '' ) use ( $post ) {
+			$v = get_post_meta( $post->ID, $key, true );
+			return '' !== $v && null !== $v ? $v : $default;
+		};
+
+		$tx      = $val( '_kbds_qc_tx', 'chuyen-nhuong' );
+		$proj_id = (int) $val( '_kbds_qc_project_id', 0 );
+		$status  = $val( '_kbds_qc_status', 'available' );
+		$type    = $val( '_kbds_qc_type', 'chung-cu' );
+		$furn    = $val( '_kbds_qc_furniture', 'co-ban' );
+		$legal   = $val( '_kbds_qc_legal', 'so-hong' );
+		$gallery = get_post_meta( $post->ID, '_kbds_qc_gallery', true );
+		$g_lines = is_array( $gallery ) ? implode( "\n", $gallery ) : '';
+		?>
+		<div style="background:#f0f7ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+			<div>
+				<strong>🔒 Chế độ Bảo mật Nội bộ:</strong> Căn này <strong>KHÔNG</strong> hiển thị công khai trên website, chỉ Admin và Thành viên đăng nhập mới xem được trên Web Admin &amp; App điện thoại.
+			</div>
+			<a href="<?php echo esc_url( home_url( '/quy-can/' ) ); ?>" target="_blank" class="button button-primary">📱 Mở App Quỹ Căn BĐS ↗</a>
+		</div>
+		<table class="form-table">
+			<tr>
+				<th><label for="_kbds_qc_tx">Loại Giao dịch</label></th>
+				<td>
+					<select name="_kbds_qc_tx" id="_kbds_qc_tx">
+						<option value="chuyen-nhuong" <?php selected( $tx, 'chuyen-nhuong' ); ?>>🔄 Chuyển nhượng (Bán)</option>
+						<option value="cho-thue" <?php selected( $tx, 'cho-thue' ); ?>>🔑 Cho thuê</option>
+					</select>
+					&nbsp;&nbsp;
+					<label for="_kbds_qc_status"><strong>Trạng thái:</strong></label>
+					<select name="_kbds_qc_status" id="_kbds_qc_status">
+						<option value="available" <?php selected( $status, 'available' ); ?>>🟢 Đang sẵn</option>
+						<option value="deposited" <?php selected( $status, 'deposited' ); ?>>🟡 Đang giữ cọc</option>
+						<option value="closed" <?php selected( $status, 'closed' ); ?>>🔴 Đã chốt / Đã thuê</option>
+						<option value="paused" <?php selected( $status, 'paused' ); ?>>⚪ Chủ tạm ngưng</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_project_id">Dự án trên Web</label></th>
+				<td>
+					<select name="_kbds_qc_project_id" id="_kbds_qc_project_id" style="min-width:280px;">
+						<option value="0">-- Dự án ngoài / Nhà phố độc lập --</option>
+						<?php foreach ( $projects as $proj ) : ?>
+							<option value="<?php echo esc_attr( $proj->ID ); ?>" <?php selected( $proj_id, $proj->ID ); ?>><?php echo esc_html( $proj->post_title ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<input type="text" name="_kbds_qc_project_name" value="<?php echo esc_attr( $val( '_kbds_qc_project_name' ) ); ?>" placeholder="Hoặc nhập tên dự án/khu vực tùy chỉnh..." style="width:280px;" />
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_code">Mã căn / Loại hình</label></th>
+				<td>
+					<input type="text" name="_kbds_qc_code" id="_kbds_qc_code" value="<?php echo esc_attr( $val( '_kbds_qc_code' ) ); ?>" placeholder="VD: S1.05-12A hoặc LK5-18" style="width:220px;" />
+					<select name="_kbds_qc_type">
+						<option value="chung-cu" <?php selected( $type, 'chung-cu' ); ?>>Chung cư</option>
+						<option value="nha-pho" <?php selected( $type, 'nha-pho' ); ?>>Liền kề / Nhà phố</option>
+						<option value="biet-thu" <?php selected( $type, 'biet-thu' ); ?>>Biệt thự</option>
+						<option value="shophouse" <?php selected( $type, 'shophouse' ); ?>>Shophouse</option>
+						<option value="dat-nen" <?php selected( $type, 'dat-nen' ); ?>>Đất nền</option>
+						<option value="van-phong" <?php selected( $type, 'van-phong' ); ?>>Văn phòng / Officetel</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_area">Thông số Căn</label></th>
+				<td>
+					DT (m²): <input type="text" name="_kbds_qc_area" id="_kbds_qc_area" value="<?php echo esc_attr( $val( '_kbds_qc_area' ) ); ?>" placeholder="75" style="width:80px;" />
+					&nbsp;PN: <input type="text" name="_kbds_qc_beds" value="<?php echo esc_attr( $val( '_kbds_qc_beds' ) ); ?>" placeholder="2" style="width:65px;" />
+					&nbsp;WC: <input type="text" name="_kbds_qc_baths" value="<?php echo esc_attr( $val( '_kbds_qc_baths' ) ); ?>" placeholder="2" style="width:65px;" />
+					&nbsp;Hướng: <input type="text" name="_kbds_qc_dir" value="<?php echo esc_attr( $val( '_kbds_qc_dir' ) ); ?>" placeholder="Đông Nam" style="width:120px;" />
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_furniture">Nội thất &amp; Pháp lý</label></th>
+				<td>
+					<select name="_kbds_qc_furniture" id="_kbds_qc_furniture">
+						<option value="nguyen-ban" <?php selected( $furn, 'nguyen-ban' ); ?>>Thô / Nguyên bản CĐT</option>
+						<option value="co-ban" <?php selected( $furn, 'co-ban' ); ?>>Nội thất cơ bản</option>
+						<option value="full-noi-that" <?php selected( $furn, 'full-noi-that' ); ?>>Full nội thất đẹp</option>
+						<option value="cao-cap" <?php selected( $furn, 'cao-cap' ); ?>>Nội thất cao cấp / Đập thông</option>
+					</select>
+					<select name="_kbds_qc_legal">
+						<option value="so-hong" <?php selected( $legal, 'so-hong' ); ?>>Đã có Sổ hồng / Sổ đỏ</option>
+						<option value="hdmb" <?php selected( $legal, 'hdmb' ); ?>>HĐMB (Sang tên trực tiếp)</option>
+						<option value="cho-so" <?php selected( $legal, 'cho-so' ); ?>>Đang chờ sổ / Khác</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_price_ask">Giá Chào &amp; Giá Số (lọc)</label></th>
+				<td>
+					<input type="text" name="_kbds_qc_price_ask" id="_kbds_qc_price_ask" value="<?php echo esc_attr( $val( '_kbds_qc_price_ask' ) ); ?>" placeholder="VD: 3.45 tỷ hoặc 16 triệu/tháng" style="width:240px;" />
+					&nbsp;Giá số (tỷ / tr): <input type="number" step="0.01" name="_kbds_qc_price_num" value="<?php echo esc_attr( $val( '_kbds_qc_price_num' ) ); ?>" placeholder="3.45" style="width:100px;" />
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_price_net">Thông tin Nội bộ (Bảo mật)</label></th>
+				<td>
+					Giá thu nét: <input type="text" name="_kbds_qc_price_net" id="_kbds_qc_price_net" value="<?php echo esc_attr( $val( '_kbds_qc_price_net' ) ); ?>" placeholder="3.38 tỷ thu về" style="width:180px;" />
+					&nbsp;Phí MG / HH: <input type="text" name="_kbds_qc_commission" value="<?php echo esc_attr( $val( '_kbds_qc_commission' ) ); ?>" placeholder="1% hoặc 1 tháng" style="width:160px;" />
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_owner_name">Chủ nhà &amp; Xem nhà (Bảo mật)</label></th>
+				<td>
+					Tên chủ: <input type="text" name="_kbds_qc_owner_name" id="_kbds_qc_owner_name" value="<?php echo esc_attr( $val( '_kbds_qc_owner_name' ) ); ?>" placeholder="Anh Tuấn" style="width:160px;" />
+					&nbsp;SĐT chủ / Đầu chủ: <input type="text" name="_kbds_qc_owner_phone" value="<?php echo esc_attr( $val( '_kbds_qc_owner_phone' ) ); ?>" placeholder="09xx..." style="width:160px;" />
+					&nbsp;Pass cửa / Ghi chú xem: <input type="text" name="_kbds_qc_door_code" value="<?php echo esc_attr( $val( '_kbds_qc_door_code' ) ); ?>" placeholder="Pass 1234#, báo trước 30p" style="width:200px;" />
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_note">Ghi chú chi tiết căn</label></th>
+				<td>
+					<textarea name="_kbds_qc_note" id="_kbds_qc_note" rows="3" class="large-text" placeholder="Ban công thoáng view công viên, bao phí sang tên, có thể xem nhà ngoài giờ hành chính..."><?php echo esc_textarea( $val( '_kbds_qc_note' ) ); ?></textarea>
+				</td>
+			</tr>
+			<tr>
+				<th><label for="_kbds_qc_gallery_lines">Danh sách Link Ảnh thực tế</label></th>
+				<td>
+					<textarea name="_kbds_qc_gallery_lines" id="_kbds_qc_gallery_lines" rows="3" class="large-text" placeholder="Mỗi dòng 1 link ảnh (hoặc upload trực tiếp trên App /quy-can/)"><?php echo esc_textarea( $g_lines ); ?></textarea>
+				</td>
+			</tr>
+		</table>
+		<?php
+	}
+
+	/**
+	 * Cột hiển thị trong Admin cho Quỹ Căn Nội Bộ
+	 */
+	public static function quy_can_columns( $columns ) {
+		$new = array();
+		foreach ( $columns as $key => $label ) {
+			$new[ $key ] = $label;
+			if ( 'title' === $key ) {
+				$new['qc_tx_status'] = 'Loại & Trạng thái';
+				$new['qc_project']   = 'Dự án / Mã căn';
+				$new['qc_specs']     = 'Thông số';
+				$new['qc_price']     = 'Giá Chào / Thu nét';
+				$new['qc_owner']     = 'Chủ nhà (Nội bộ)';
+			}
+		}
+		return $new;
+	}
+
+	public static function quy_can_column_content( $column, $post_id ) {
+		$status_map = array(
+			'available' => array( 'Đang sẵn', '#16a34a', '#dcfce7' ),
+			'deposited' => array( 'Đang giữ cọc', '#d97706', '#fef3c7' ),
+			'closed'    => array( 'Đã chốt', '#dc2626', '#fee2e2' ),
+			'paused'    => array( 'Tạm ngưng', '#475569', '#f1f5f9' ),
+		);
+		switch ( $column ) {
+			case 'qc_tx_status':
+				$tx = get_post_meta( $post_id, '_kbds_qc_tx', true ) === 'cho-thue' ? '🔑 Cho thuê' : '🔄 Chuyển nhượng';
+				$st = get_post_meta( $post_id, '_kbds_qc_status', true ) ?: 'available';
+				$s  = $status_map[ $st ] ?? $status_map['available'];
+				echo '<strong>' . esc_html( $tx ) . '</strong><br/>';
+				echo '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;color:' . esc_attr( $s[1] ) . ';background:' . esc_attr( $s[2] ) . ';">' . esc_html( $s[0] ) . '</span>';
+				break;
+			case 'qc_project':
+				$pname = get_post_meta( $post_id, '_kbds_qc_project_name', true );
+				$code  = get_post_meta( $post_id, '_kbds_qc_code', true );
+				echo '<strong>' . esc_html( $pname ?: 'Độc lập' ) . '</strong><br/>';
+				echo '<code>' . esc_html( $code ?: '—' ) . '</code>';
+				break;
+			case 'qc_specs':
+				$area = get_post_meta( $post_id, '_kbds_qc_area', true );
+				$beds = get_post_meta( $post_id, '_kbds_qc_beds', true );
+				$dir  = get_post_meta( $post_id, '_kbds_qc_dir', true );
+				echo esc_html( ( $area ? $area . 'm²' : '—' ) . ( $beds ? ' · ' . $beds . 'PN' : '' ) . ( $dir ? ' · ' . $dir : '' ) );
+				break;
+			case 'qc_price':
+				$ask = get_post_meta( $post_id, '_kbds_qc_price_ask', true );
+				$net = get_post_meta( $post_id, '_kbds_qc_price_net', true );
+				echo '<strong style="color:#0f3e6d;">' . esc_html( $ask ?: 'Thỏa thuận' ) . '</strong>';
+				if ( $net ) {
+					echo '<br/><small style="color:#64748b;">Thu nét: ' . esc_html( $net ) . '</small>';
+				}
+				break;
+			case 'qc_owner':
+				$oname  = get_post_meta( $post_id, '_kbds_qc_owner_name', true );
+				$ophone = get_post_meta( $post_id, '_kbds_qc_owner_phone', true );
+				echo esc_html( $oname ?: '—' );
+				if ( $ophone ) {
+					echo '<br/><a href="tel:' . esc_attr( preg_replace( '/[^0-9]/', '', $ophone ) ) . '">' . esc_html( $ophone ) . '</a>';
+				}
+				break;
+		}
 	}
 }
