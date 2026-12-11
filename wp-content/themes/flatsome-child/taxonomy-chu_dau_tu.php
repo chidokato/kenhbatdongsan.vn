@@ -17,7 +17,9 @@ if ( '' === $term_desc && ! empty( $fallback['description'] ) ) {
 	$term_desc = $fallback['description'];
 }
 
-$logo_url  = $term_id ? get_term_meta( $term_id, '_kbds_dev_logo_url', true ) : '';
+$logo_url  = class_exists( 'KBDS_Developer_Profiles' )
+	? KBDS_Developer_Profiles::get_logo_url( $term_slug, $term_id )
+	: ( $term_id ? get_term_meta( $term_id, '_kbds_dev_logo_url', true ) : '' );
 $sub_text  = $term_id ? get_term_meta( $term_id, '_kbds_dev_subtitle', true ) : '';
 if ( '' === $sub_text && ! empty( $fallback['subtitle'] ) ) {
 	$sub_text = $fallback['subtitle'];

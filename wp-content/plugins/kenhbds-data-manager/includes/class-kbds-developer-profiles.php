@@ -392,7 +392,42 @@ class KBDS_Developer_Profiles {
 				'seo_title'       => 'Chủ Đầu Tư TSQ Việt Nam – Hồ Sơ Năng Lực & Dự Án Kepler Tower Mỗ Lao | Kênh BĐS',
 				'seo_description' => 'Tìm hiểu chủ đầu tư TSQ Việt Nam (TSQ Finance Ba Lan): lịch sử hình thành từ 2006, pháp lý và các dự án nổi bật Làng Việt Kiều Châu Âu, Hatay Millennium, Kepler Tower.',
 			),
+			'bim-land' => array(
+				'name'            => 'BIM Land',
+				'subtitle'        => 'THÀNH VIÊN TẬP ĐOÀN BIM GROUP',
+				'legal_name'      => 'Công ty Cổ phần Bất động sản BIM (BIM Land – Thành viên BIM Group)',
+				'founded'         => '1994',
+				'headquarters'    => 'Hà Nội, Quảng Ninh (Hạ Long) & Kiên Giang (Phú Quốc)',
+				'focus'           => 'Đô thị du lịch đẳng cấp quốc tế, bất động sản nghỉ dưỡng 5–6 sao & khu đô thị xanh',
+				'flagship'        => 'Thanh Xuân Valley (Vĩnh Phúc), Halong Marina, Grand Bay Halong Villas, InterContinental & Regent Phú Quốc, Park Hyatt Phú Quốc',
+				'reputation'      => 'Top các nhà phát triển hạ tầng du lịch và bất động sản nghỉ dưỡng hàng đầu Việt Nam, hợp tác vận hành cùng Regent, Park Hyatt, InterContinental, Sailing Club.',
+				'description'     => "BIM Land là công ty thành viên trực thuộc Tập đoàn BIM Group (thành lập năm 1994), sở hữu quỹ đất phát triển đô thị và nghỉ dưỡng hàng đầu tại Quảng Ninh, Phú Quốc, Hà Nội, Vĩnh Phúc và Lào.\n\nKhác biệt của BIM Land nằm ở định hướng hợp tác sâu cùng các tập đoàn quản lý khách sạn danh tiếng toàn cầu như Hyatt, IHG, Rosewood, Fraser và Sailing Club để kiến tạo những quần thể nghỉ dưỡng chuẩn mực quốc tế như Halong Marina, InterContinental Phú Quốc hay Thung lũng Thanh Xuân (Thanh Xuân Valley).",
+				'seo_title'       => 'Chủ Đầu Tư BIM Land (BIM Group) – Hồ Sơ Năng Lực & Dự Án Tiêu Biểu | Kênh BĐS',
+				'seo_description' => 'Thông tin chủ đầu tư BIM Land (BIM Group): lịch sử phát triển từ 1994, đối tác quốc tế IHG/Hyatt và các dự án Thanh Xuân Valley, Halong Marina, Grand Bay Hạ Long.',
+			),
 		);
+	}
+
+	/**
+	 * Lấy URL Logo chính thức của Chủ đầu tư (ưu tiên Term Meta hợp lệ, fallback về assets/logos/<slug>.(webp|svg))
+	 */
+	public static function get_logo_url( $slug, $term_id = 0 ) {
+		if ( $term_id > 0 ) {
+			$meta_url = get_term_meta( $term_id, '_kbds_dev_logo_url', true );
+			if ( $meta_url && ( false === strpos( $meta_url, 'localhost' ) || false !== strpos( home_url(), 'localhost' ) ) ) {
+				return $meta_url;
+			}
+		}
+		$slug = sanitize_title( (string) $slug );
+		if ( $slug && defined( 'KBDS_PLUGIN_DIR' ) && defined( 'KBDS_PLUGIN_URL' ) ) {
+			foreach ( array( 'webp', 'png', 'svg' ) as $ext ) {
+				$rel = 'assets/logos/' . $slug . '.' . $ext;
+				if ( file_exists( KBDS_PLUGIN_DIR . $rel ) ) {
+					return KBDS_PLUGIN_URL . $rel;
+				}
+			}
+		}
+		return '';
 	}
 
 	/**

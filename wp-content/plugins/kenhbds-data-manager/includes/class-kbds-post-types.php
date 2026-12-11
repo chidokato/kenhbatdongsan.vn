@@ -1063,7 +1063,10 @@ class KBDS_Post_Types {
 
 	public static function developer_tax_column_content( $content, $column_name, $term_id ) {
 		if ( 'dev_logo' === $column_name ) {
-			$logo = get_term_meta( $term_id, '_kbds_dev_logo_url', true );
+			$term = get_term( $term_id, 'chu_dau_tu' );
+			$logo = class_exists( 'KBDS_Developer_Profiles' ) && $term && ! is_wp_error( $term )
+				? KBDS_Developer_Profiles::get_logo_url( $term->slug, $term_id )
+				: get_term_meta( $term_id, '_kbds_dev_logo_url', true );
 			if ( $logo ) {
 				return '<img src="' . esc_url( $logo ) . '" style="max-height:38px;max-width:110px;object-fit:contain;background:#fff;padding:4px 8px;border:1px solid #e2e8f0;border-radius:6px;" />';
 			}

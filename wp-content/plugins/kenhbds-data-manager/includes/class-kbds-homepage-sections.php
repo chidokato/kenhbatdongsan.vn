@@ -731,12 +731,16 @@ class KBDS_Homepage_Sections {
 		$terms = get_terms( array(
 			'taxonomy'   => 'chu_dau_tu',
 			'hide_empty' => false,
+			'orderby'    => 'count',
+			'order'      => 'DESC',
 		) );
 
 		$developers = array();
 		if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
 			foreach ( $terms as $idx => $t ) {
-				$logo_url = get_term_meta( $t->term_id, '_kbds_dev_logo_url', true );
+				$logo_url = class_exists( 'KBDS_Developer_Profiles' )
+					? KBDS_Developer_Profiles::get_logo_url( $t->slug, $t->term_id )
+					: get_term_meta( $t->term_id, '_kbds_dev_logo_url', true );
 				if ( $logo_url && false !== strpos( $logo_url, 'localhost' ) && false === strpos( home_url(), 'localhost' ) ) {
 					$logo_url = '';
 				}
@@ -750,10 +754,12 @@ class KBDS_Homepage_Sections {
 					'color'  => '#0B2C4D',
 					'accent' => '#C59B27',
 				);
-				$t_link = get_term_link( $t );
+				$t_link       = get_term_link( $t );
+				$decoded_name = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' );
+				$decoded_sub  = html_entity_decode( $sub_meta ? $sub_meta : $st['sub'], ENT_QUOTES, 'UTF-8' );
 				$developers[] = array(
-					'name'     => mb_strtoupper( $t->name, 'UTF-8' ),
-					'sub'      => $sub_meta ? mb_strtoupper( $sub_meta, 'UTF-8' ) : $st['sub'],
+					'name'     => mb_strtoupper( $decoded_name, 'UTF-8' ),
+					'sub'      => mb_strtoupper( $decoded_sub, 'UTF-8' ),
 					'logo_url' => $logo_url,
 					'color'    => $st['color'],
 					'accent'   => $st['accent'],

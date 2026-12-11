@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 72" width="230" height="72">
+  <g><polygon points='28,12 46,36 28,60 10,36' fill='#D97706'/><polygon points='28,20 39,36 28,52 17,36' fill='none' stroke='#15803D' stroke-width='2.5'/></g>
+  <text x="56" y="28" font-family="'Segoe UI',Arial,sans-serif" font-size="16.5" font-weight="900" fill="#D97706" letter-spacing="0.6">THẮNG LỢI</text>
+  <text x='56' y='44' font-family='Arial,Helvetica,sans-serif' font-size='12' font-weight='800' fill='#15803D' letter-spacing='0.8'>GROUP</text>
+  <text x="56" y="58" font-family="'Segoe UI',Arial,sans-serif" font-size="8.5" font-weight="700" fill="#64748B" letter-spacing="0.9">PHÁT TRIỂN ĐÔ THỊ</text>
+</svg>
