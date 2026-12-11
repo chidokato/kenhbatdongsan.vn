@@ -563,10 +563,6 @@ self.addEventListener('fetch', (event) => {
 		$note        = sanitize_textarea_field( wp_unslash( $_POST['note'] ?? '' ) );
 		$title       = sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) );
 
-		if ( '' === $price_ask ) {
-			wp_send_json_error( array( 'message' => 'Vui lòng nhập Giá chào khách.' ), 400 );
-		}
-
 		if ( '' === $title ) {
 			$tx_lbl = ( 'cho-thue' === $tx ) ? 'Cho thuê' : 'Chuyển nhượng';
 			$parts  = array( $tx_lbl );
@@ -579,7 +575,9 @@ self.addEventListener('fetch', (event) => {
 			if ( $code ) {
 				$parts[] = '(' . $code . ')';
 			}
-			$parts[] = '- ' . $price_ask;
+			if ( '' !== $price_ask ) {
+				$parts[] = '- ' . $price_ask;
+			}
 			$title   = implode( ' ', $parts );
 		}
 
@@ -1154,9 +1152,45 @@ self.addEventListener('fetch', (event) => {
 		.sec-title:first-child { margin-top: 0; }
 		.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 		.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+		.proj-picker { position: relative; }
+		.proj-picker-inp { padding-right: 34px !important; }
+		.proj-picker-clear {
+			position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+			width: 24px; height: 24px; border-radius: 50%; border: 0;
+			background: #E2E8F0; color: #334155; font-size: 12px; font-weight: 800; cursor: pointer;
+			display: flex; align-items: center; justify-content: center;
+		}
+		.proj-picker-menu {
+			position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 65;
+			background: #fff; border: 1.5px solid #CBD5E1; border-radius: 12px;
+			max-height: 240px; overflow-y: auto; box-shadow: 0 12px 28px rgba(15,23,42,0.16);
+		}
+		.proj-picker-opt {
+			width: 100%; text-align: left; border: 0; background: #fff;
+			padding: 10px 12px; font-size: 13px; color: var(--text); cursor: pointer;
+			border-bottom: 1px solid #F1F5F9; display: block;
+		}
+		.proj-picker-opt:last-child { border-bottom: 0; }
+		.proj-picker-opt:hover, .proj-picker-opt.selected { background: #EFF6FF; color: var(--navy); font-weight: 700; }
+		.proj-picker-empty { padding: 12px; text-align: center; font-size: 12.5px; color: var(--muted); }
+		.dir-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+		.dir-chip {
+			border: 1.5px solid var(--border); background: #F8FAFC; color: #334155;
+			border-radius: 10px; padding: 9px 6px; font-size: 12.5px; font-weight: 700;
+			cursor: pointer; text-align: center; transition: all .12s;
+		}
+		.dir-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 2px 6px rgba(11,44,77,0.22); }
 		.photo-drop {
-			border: 2px dashed #94A3B8; border-radius: 14px; padding: 18px; text-align: center;
-			background: #F8FAFC; cursor: pointer; margin-bottom: 10px;
+			display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+			width: 100%; border: 2px dashed #94A3B8; border-radius: 14px; padding: 20px 16px;
+			text-align: center; background: #F8FAFC; cursor: pointer; margin-bottom: 12px;
+			transition: border-color .15s, background .15s;
+		}
+		.photo-drop:hover, .photo-drop:active { border-color: var(--navy); background: #EFF6FF; }
+		.photo-drop-cta {
+			display: inline-flex; align-items: center; gap: 7px;
+			background: #EFF6FF; color: var(--navy); border: 1px solid #BFDBFE;
+			padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 13.5px;
 		}
 		.photo-previews { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
 		.p-prev-item { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
@@ -1371,9 +1405,12 @@ self.addEventListener('fetch', (event) => {
 						<input class="f-input" type="search" id="f-search" placeholder="🔍 Tìm mã căn, dự án, SĐT chủ, ghi chú..." />
 					</div>
 					<div class="selects-row">
-						<select class="f-select" id="f-project">
-							<option value="">Tất cả Dự án</option>
-						</select>
+						<div class="proj-picker" id="f-project-picker">
+							<input type="hidden" id="f-project" value="" />
+							<input class="f-input proj-picker-inp" type="text" id="f-project-search" placeholder="🏢 Tìm / chọn Dự án (VD: kepler)..." autocomplete="off" />
+							<button type="button" class="proj-picker-clear hidden" id="f-project-clear" title="Bỏ chọn">✕</button>
+							<div class="proj-picker-menu hidden" id="f-project-menu"></div>
+						</div>
 						<select class="f-select" id="f-beds">
 							<option value="">Tất cả Số PN</option>
 							<option value="studio">Studio</option>
@@ -1433,10 +1470,13 @@ self.addEventListener('fetch', (event) => {
 
 						<div class="grid-2 f-group">
 							<div>
-								<label class="f-label">Chọn Dự án (trên Web)</label>
-								<select class="f-select" id="u-project-id">
-									<option value="0">-- Dự án ngoài / Nhà phố --</option>
-								</select>
+								<label class="f-label">Chọn Dự án (gõ để tìm nhanh)</label>
+								<div class="proj-picker" id="u-project-picker">
+									<input type="hidden" id="u-project-id" value="0" />
+									<input class="f-input proj-picker-inp" type="text" id="u-project-search" placeholder="Gõ tên dự án (VD: kepler)..." autocomplete="off" />
+									<button type="button" class="proj-picker-clear hidden" id="u-project-clear" title="Bỏ chọn">✕</button>
+									<div class="proj-picker-menu hidden" id="u-project-menu"></div>
+								</div>
 							</div>
 							<div>
 								<label class="f-label">Hoặc nhập Tên Dự án / Khu vực</label>
@@ -1483,11 +1523,22 @@ self.addEventListener('fetch', (event) => {
 							</div>
 						</div>
 
-						<div class="grid-3 f-group">
-							<div>
-								<label class="f-label">Hướng cửa/BC</label>
-								<input class="f-input" type="text" id="u-dir" placeholder="Đông Nam" />
+						<div class="f-group">
+							<label class="f-label">Hướng cửa / Ban công (Chạm để chọn)</label>
+							<input type="hidden" id="u-dir" value="" />
+							<div class="dir-grid" id="u-dir-chips">
+								<button type="button" class="dir-chip" data-dir="Đông">Đông</button>
+								<button type="button" class="dir-chip" data-dir="Tây">Tây</button>
+								<button type="button" class="dir-chip" data-dir="Nam">Nam</button>
+								<button type="button" class="dir-chip" data-dir="Bắc">Bắc</button>
+								<button type="button" class="dir-chip" data-dir="Đông Nam">Đông Nam</button>
+								<button type="button" class="dir-chip" data-dir="Đông Bắc">Đông Bắc</button>
+								<button type="button" class="dir-chip" data-dir="Tây Nam">Tây Nam</button>
+								<button type="button" class="dir-chip" data-dir="Tây Bắc">Tây Bắc</button>
 							</div>
+						</div>
+
+						<div class="grid-2 f-group">
 							<div>
 								<label class="f-label">Nội thất</label>
 								<select class="f-select" id="u-furniture">
@@ -1509,8 +1560,8 @@ self.addEventListener('fetch', (event) => {
 
 						<div class="grid-2 f-group">
 							<div>
-								<label class="f-label">Giá chào khách *</label>
-								<input class="f-input" type="text" id="u-price-ask" required placeholder="VD: 5.2 tỷ hoặc 16 tr/tháng" />
+								<label class="f-label">Giá chào khách (Không bắt buộc)</label>
+								<input class="f-input" type="text" id="u-price-ask" placeholder="VD: 5.2 tỷ hoặc 16 tr/tháng (bỏ trống = Thỏa thuận)" />
 							</div>
 							<div>
 								<label class="f-label">Giá số (Tỷ / Tr) để sắp xếp</label>
@@ -1550,9 +1601,8 @@ self.addEventListener('fetch', (event) => {
 
 						<div class="sec-title">4. Hình ảnh thực tế (Tự nén .WebP siêu nhẹ)</div>
 						<label class="photo-drop" for="u-photos">
-							<div style="font-size:24px;margin-bottom:4px;">📷</div>
-							<strong>Chạm để Chụp ảnh hoặc Chọn nhiều ảnh từ máy</strong>
-							<div style="font-size:12px;color:var(--muted);margin-top:3px;">Hỗ trợ JPG/PNG/WebP từ iPhone &amp; Android (tối đa 12 ảnh/lần)</div>
+							<span class="photo-drop-cta">📷 Thêm ảnh căn hộ (Chụp hoặc chọn từ máy)</span>
+							<span style="font-size:12px;color:var(--muted);">Hỗ trợ JPG/PNG/WebP từ iPhone &amp; Android (tối đa 12 ảnh/lần)</span>
 							<input type="file" id="u-photos" accept="image/*" multiple class="hidden" />
 						</label>
 						<div id="u-photo-previews" class="photo-previews"></div>
@@ -1774,7 +1824,7 @@ self.addEventListener('fetch', (event) => {
 			leads: [],
 			leadsLoaded: false,
 			includeWebRef: false,
-			filter: { search: '', projectId: '', beds: '', tx: '', status: '' },
+			filter: { search: '', projectId: '', projectQuery: '', beds: '', tx: '', status: '' },
 			leadFilter: { search: '', status: '' },
 			keptGallery: [],
 			newFiles: []
@@ -1882,19 +1932,106 @@ self.addEventListener('fetch', (event) => {
 			renderUnits();
 		}
 
-		function populateProjects() {
-			const fSel = document.getElementById('f-project');
-			const uSel = document.getElementById('u-project-id');
-			const curF = fSel.value;
-			const curU = uSel.value;
-			fSel.innerHTML = '<option value="">Tất cả Dự án</option>';
-			uSel.innerHTML = '<option value="0">-- Dự án ngoài / Nhà phố --</option>';
-			STATE.projects.forEach(p => {
-				fSel.insertAdjacentHTML('beforeend', `<option value="${p.id}">${esc(p.title)}</option>`);
-				uSel.insertAdjacentHTML('beforeend', `<option value="${p.id}">${esc(p.title)}</option>`);
+		function normText(s) {
+			return String(s || '')
+				.normalize('NFD')
+				.replace(/[\u0300-\u036f]/g, '')
+				.replace(/đ/gi, 'd')
+				.toLowerCase()
+				.trim();
+		}
+
+		function initProjectPicker(cfg) {
+			const wrap   = document.getElementById(cfg.wrapId);
+			const hidden = document.getElementById(cfg.hiddenId);
+			const inp    = document.getElementById(cfg.inputId);
+			const clr    = document.getElementById(cfg.clearId);
+			const menu   = document.getElementById(cfg.menuId);
+
+			function renderMenu(q) {
+				const nq = normText(q);
+				const matches = STATE.projects.filter(p => !nq || normText(p.title).includes(nq));
+				let html = `<button type="button" class="proj-picker-opt ${hidden.value === cfg.emptyVal ? 'selected' : ''}" data-pid="${cfg.emptyVal}">${esc(cfg.emptyLabel)}</button>`;
+				if (!matches.length) {
+					html += '<div class="proj-picker-empty">Không tìm thấy dự án phù hợp</div>';
+				} else {
+					html += matches.map(p => `<button type="button" class="proj-picker-opt ${String(hidden.value) === String(p.id) ? 'selected' : ''}" data-pid="${p.id}" data-ptitle="${esc(p.title)}">${esc(p.title)}</button>`).join('');
+				}
+				menu.innerHTML = html;
+			}
+
+			function setVal(id, title, silent) {
+				hidden.value = String(id != null ? id : cfg.emptyVal);
+				inp.value    = (hidden.value && hidden.value !== cfg.emptyVal) ? (title || '') : '';
+				clr.classList.toggle('hidden', !inp.value);
+				menu.classList.add('hidden');
+				if (!silent && cfg.onChange) cfg.onChange(hidden.value, title || '', '');
+			}
+
+			inp.addEventListener('focus', () => {
+				renderMenu(inp.value);
+				menu.classList.remove('hidden');
 			});
-			fSel.value = curF;
-			uSel.value = curU || '0';
+			inp.addEventListener('input', () => {
+				clr.classList.toggle('hidden', !inp.value);
+				if (!inp.value.trim()) hidden.value = cfg.emptyVal;
+				renderMenu(inp.value);
+				menu.classList.remove('hidden');
+				if (cfg.onType) cfg.onType(inp.value);
+			});
+			menu.addEventListener('click', (e) => {
+				const opt = e.target.closest('[data-pid]');
+				if (!opt) return;
+				const pid = opt.dataset.pid;
+				setVal(pid, pid === cfg.emptyVal ? '' : opt.dataset.ptitle, false);
+			});
+			clr.addEventListener('click', () => {
+				setVal(cfg.emptyVal, '', false);
+				if (cfg.onType) cfg.onType('');
+			});
+			document.addEventListener('click', (e) => {
+				if (!wrap.contains(e.target)) menu.classList.add('hidden');
+			});
+
+			return {
+				syncFromHidden() {
+					const found = STATE.projects.find(p => String(p.id) === String(hidden.value));
+					inp.value = found ? found.title : '';
+					clr.classList.toggle('hidden', !inp.value);
+				},
+				setVal
+			};
+		}
+
+		const fProjPicker = initProjectPicker({
+			wrapId: 'f-project-picker', hiddenId: 'f-project', inputId: 'f-project-search',
+			clearId: 'f-project-clear', menuId: 'f-project-menu',
+			emptyVal: '', emptyLabel: '🏢 Tất cả Dự án',
+			onChange(val) {
+				STATE.filter.projectId = val;
+				STATE.filter.projectQuery = '';
+				renderUnits();
+			},
+			onType(txt) {
+				STATE.filter.projectId = '';
+				STATE.filter.projectQuery = txt;
+				renderUnits();
+			}
+		});
+
+		const uProjPicker = initProjectPicker({
+			wrapId: 'u-project-picker', hiddenId: 'u-project-id', inputId: 'u-project-search',
+			clearId: 'u-project-clear', menuId: 'u-project-menu',
+			emptyVal: '0', emptyLabel: '-- Dự án ngoài / Nhà phố --',
+			onChange(val, title) {
+				const pn = document.getElementById('u-project-name');
+				if (val !== '0' && title && !pn.value.trim()) pn.value = title;
+			}
+		});
+
+		function populateProjects() {
+			fProjPicker.syncFromHidden();
+			uProjPicker.syncFromHidden();
 		}
 
 		function getFilteredUnits() {
@@ -1902,11 +2039,16 @@ self.addEventListener('fetch', (event) => {
 			if (STATE.includeWebRef && STATE.webUnits.length) {
 				list = list.concat(STATE.webUnits);
 			}
-			const q = STATE.filter.search.trim().toLowerCase();
+			const q  = normText(STATE.filter.search);
+			const pq = normText(STATE.filter.projectQuery);
 			return list.filter(u => {
 				if (STATE.filter.tx && u.tx !== STATE.filter.tx) return false;
 				if (STATE.filter.status && u.status !== STATE.filter.status) return false;
 				if (STATE.filter.projectId && String(u.project_id) !== String(STATE.filter.projectId)) return false;
+				if (pq) {
+					const projHay = normText((u.project_name || '') + ' ' + (u.title || ''));
+					if (!projHay.includes(pq)) return false;
+				}
 				if (STATE.filter.beds) {
 					const b = String(u.beds || '').toLowerCase();
 					if (STATE.filter.beds === '4') {
@@ -1916,7 +2058,7 @@ self.addEventListener('fetch', (event) => {
 					}
 				}
 				if (q) {
-					const hay = [u.title, u.project_name, u.code, u.owner_name, u.owner_phone, u.note, u.price_ask].join(' ').toLowerCase();
+					const hay = normText([u.title, u.project_name, u.code, u.owner_name, u.owner_phone, u.note, u.price_ask].join(' '));
 					if (!hay.includes(q)) return false;
 				}
 				return true;
@@ -1931,7 +2073,7 @@ self.addEventListener('fetch', (event) => {
 				`📐 Thông số: ${u.area ? u.area + 'm²' : ''}${u.beds ? ' · ' + u.beds + 'PN' : ''}${u.baths ? ' · ' + u.baths + 'WC' : ''}${u.dir ? ' · Hướng ' + u.dir : ''}`,
 				u.furniture ? `🛋️ Nội thất: ${FURN_MAP[u.furniture] || u.furniture}` : '',
 				u.legal ? `📄 Pháp lý: ${LEGAL_MAP[u.legal] || u.legal}` : '',
-				`💰 Giá chào: ${u.price_ask}`,
+				`💰 Giá chào: ${u.price_ask || 'Thỏa thuận / Liên hệ'}`,
 				u.note ? `✨ Ghi chú: ${u.note}` : '',
 				`📞 Anh/chị quan tâm inbox hoặc liên hệ em hỗ trợ xem nhà trực tiếp ạ!`
 			].filter(Boolean);
@@ -1995,7 +2137,7 @@ self.addEventListener('fetch', (event) => {
 								${u.dir ? ' · ' + esc(u.dir) : ''}
 							</div>
 							<div class="u-price-row">
-								<span class="u-price">${esc(u.price_ask)}</span>
+								<span class="u-price" style="${u.price_ask ? '' : 'color:var(--navy);font-size:14px;'}">${esc(u.price_ask || 'Giá: Thỏa thuận')}</span>
 								${u.price_net ? `<span class="u-net">Nét: ${esc(u.price_net)}</span>` : ''}
 							</div>
 						</div>
@@ -2084,7 +2226,7 @@ self.addEventListener('fetch', (event) => {
 				</div>
 				${galHtml}
 				<h2 style="margin:0 0 6px;font-size:17px;color:var(--navy);">${esc(u.title)}</h2>
-				<div style="font-size:19px;font-weight:900;color:#B91C1C;margin-bottom:8px;">${esc(u.price_ask)}</div>
+				<div style="font-size:19px;font-weight:900;color:#B91C1C;margin-bottom:8px;">${esc(u.price_ask || 'Giá: Thỏa thuận')}</div>
 				<div style="font-size:13px;color:#334155;line-height:1.6;">
 					<div><strong>Dự án:</strong> ${esc(u.project_name || 'Độc lập')} ${u.code ? `— <code>${esc(u.code)}</code>` : ''}</div>
 					<div><strong>Thông số:</strong> ${esc(u.area || '?')}m² · ${esc(u.beds || '?')}PN · ${esc(u.baths || '?')}WC · Hướng ${esc(u.dir || '—')}</div>
@@ -2153,14 +2295,26 @@ self.addEventListener('fetch', (event) => {
 		});
 
 		// FILTERS
-		['f-search', 'f-project', 'f-beds'].forEach(id => {
-			const el = document.getElementById(id);
-			el.addEventListener(id === 'f-search' ? 'input' : 'change', () => {
-				STATE.filter.search    = document.getElementById('f-search').value;
-				STATE.filter.projectId = document.getElementById('f-project').value;
-				STATE.filter.beds      = document.getElementById('f-beds').value;
-				renderUnits();
+		document.getElementById('f-search').addEventListener('input', (e) => {
+			STATE.filter.search = e.target.value;
+			renderUnits();
+		});
+		document.getElementById('f-beds').addEventListener('change', (e) => {
+			STATE.filter.beds = e.target.value;
+			renderUnits();
+		});
+
+		function setSelectedDir(dirVal) {
+			document.getElementById('u-dir').value = dirVal || '';
+			document.querySelectorAll('#u-dir-chips .dir-chip').forEach(btn => {
+				btn.classList.toggle('active', btn.dataset.dir === dirVal);
 			});
+		}
+		document.getElementById('u-dir-chips').addEventListener('click', (e) => {
+			const chip = e.target.closest('.dir-chip');
+			if (!chip) return;
+			const cur = document.getElementById('u-dir').value;
+			setSelectedDir(cur === chip.dataset.dir ? '' : chip.dataset.dir);
 		});
 
 		document.getElementById('f-chips').addEventListener('click', (e) => {
@@ -2188,6 +2342,8 @@ self.addEventListener('fetch', (event) => {
 		function resetForm() {
 			document.getElementById('kbds-unit-form').reset();
 			document.getElementById('u-id').value = '0';
+			uProjPicker.setVal('0', '', true);
+			setSelectedDir('');
 			document.getElementById('form-heading').textContent = '➕ Đăng Căn Mới (Nội Bộ)';
 			document.getElementById('btn-save-unit').textContent = '💾 Lưu Căn Vào Quỹ Nội Bộ';
 			STATE.keptGallery = [];
@@ -2203,6 +2359,7 @@ self.addEventListener('fetch', (event) => {
 			document.getElementById('u-tx').value           = u.tx || 'chuyen-nhuong';
 			document.getElementById('u-status').value       = u.status || 'available';
 			document.getElementById('u-project-id').value   = String(u.project_id || 0);
+			uProjPicker.syncFromHidden();
 			document.getElementById('u-project-name').value = u.project_name || '';
 			document.getElementById('u-title').value        = u.title || '';
 			document.getElementById('u-code').value         = u.code || '';
@@ -2210,7 +2367,7 @@ self.addEventListener('fetch', (event) => {
 			document.getElementById('u-area').value         = u.area || '';
 			document.getElementById('u-beds').value         = u.beds || '';
 			document.getElementById('u-baths').value        = u.baths || '';
-			document.getElementById('u-dir').value          = u.dir || '';
+			setSelectedDir(u.dir || '');
 			document.getElementById('u-furniture').value    = u.furniture || 'co-ban';
 			document.getElementById('u-legal').value        = u.legal || 'so-hong';
 			document.getElementById('u-price-ask').value    = u.price_ask || '';
