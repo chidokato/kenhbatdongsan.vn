@@ -1215,12 +1215,36 @@ self.addEventListener('fetch', (event) => {
 		.l-call { background: var(--green); color: #fff; }
 		.l-zalo { background: #0068FF; color: #fff; }
 
+		/* TOP TX SEGMENTED TABS (1. CHO THUÊ / 2. CHUYỂN NHƯỢNG) */
+		.tx-tabs {
+			display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+		}
+		.tx-tab-btn {
+			border: 1.5px solid var(--border); background: #fff; color: #334155;
+			border-radius: 14px; padding: 11px 10px; font-size: 13.5px; font-weight: 800;
+			cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+			box-shadow: 0 2px 6px rgba(15,23,42,0.04); transition: all .15s;
+		}
+		.tx-tab-cnt {
+			background: #F1F5F9; color: #475569; padding: 1px 8px; border-radius: 999px; font-size: 12px;
+		}
+		.tx-tab-btn.active-ct {
+			background: linear-gradient(135deg, #6B21A8 0%, #7E22CE 100%);
+			color: #fff; border-color: #6B21A8; box-shadow: 0 6px 16px rgba(126,34,206,0.25);
+		}
+		.tx-tab-btn.active-ct .tx-tab-cnt { background: rgba(255,255,255,0.22); color: #fff; }
+		.tx-tab-btn.active-cn {
+			background: linear-gradient(135deg, #0B2C4D 0%, #0369A1 100%);
+			color: #fff; border-color: #0B2C4D; box-shadow: 0 6px 16px rgba(11,44,77,0.25);
+		}
+		.tx-tab-btn.active-cn .tx-tab-cnt { background: rgba(255,255,255,0.22); color: #fff; }
+
 		/* BOTTOM NAV */
 		.bottom-nav {
 			position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
 			background: #fff; border-top: 1px solid var(--border);
-			padding: 6px 8px calc(6px + var(--safe-bot));
-			display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+			padding: 6px 4px calc(6px + var(--safe-bot));
+			display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
 			box-shadow: 0 -4px 20px rgba(15,23,42,0.08);
 		}
 		.nav-item {
@@ -1379,24 +1403,35 @@ self.addEventListener('fetch', (event) => {
 		</div>
 
 		<main class="container">
-			<!-- TAB 1: DANH SÁCH QUỸ CĂN -->
+			<!-- TAB 1 & 2: QUỸ CĂN CHO THUÊ / CHUYỂN NHƯỢNG -->
 			<section id="tab-units">
+				<div class="tx-tabs" id="tx-tabs">
+					<button type="button" class="tx-tab-btn active-ct" data-tx-tab="cho-thue">
+						<span>🔑 1. Cho Thuê</span>
+						<span class="tx-tab-cnt" id="cnt-tab-ct">0</span>
+					</button>
+					<button type="button" class="tx-tab-btn" data-tx-tab="chuyen-nhuong">
+						<span>🔄 2. Chuyển Nhượng</span>
+						<span class="tx-tab-cnt" id="cnt-tab-cn">0</span>
+					</button>
+				</div>
+
 				<div class="kpi-strip">
 					<div class="kpi-card">
 						<div class="kpi-num" id="kpi-total">0</div>
-						<div class="kpi-lbl">Tổng căn</div>
+						<div class="kpi-lbl" id="kpi-total-lbl">Tổng Cho thuê</div>
 					</div>
 					<div class="kpi-card">
 						<div class="kpi-num" id="kpi-avail" style="color:var(--green);">0</div>
 						<div class="kpi-lbl">Đang sẵn</div>
 					</div>
 					<div class="kpi-card">
-						<div class="kpi-num" id="kpi-cn" style="color:var(--blue);">0</div>
-						<div class="kpi-lbl">Chuyển nhượng</div>
+						<div class="kpi-num" id="kpi-dep" style="color:var(--amber);">0</div>
+						<div class="kpi-lbl">Giữ cọc</div>
 					</div>
 					<div class="kpi-card">
-						<div class="kpi-num" id="kpi-ct" style="color:#7E22CE;">0</div>
-						<div class="kpi-lbl">Cho thuê</div>
+						<div class="kpi-num" id="kpi-closed" style="color:var(--red);">0</div>
+						<div class="kpi-lbl">Đã chốt</div>
 					</div>
 				</div>
 
@@ -1421,9 +1456,7 @@ self.addEventListener('fetch', (event) => {
 						</select>
 					</div>
 					<div class="chip-scroll" id="f-chips">
-						<button type="button" class="chip active" data-filter="tx" data-val="">Tất cả loại</button>
-						<button type="button" class="chip" data-filter="tx" data-val="chuyen-nhuong">🔄 Chuyển nhượng</button>
-						<button type="button" class="chip" data-filter="tx" data-val="cho-thue">🔑 Cho thuê</button>
+						<button type="button" class="chip active" data-filter="status" data-val="">Tất cả trạng thái</button>
 						<button type="button" class="chip" data-filter="status" data-val="available">🟢 Đang sẵn</button>
 						<button type="button" class="chip" data-filter="status" data-val="deposited">🟡 Giữ cọc</button>
 						<button type="button" class="chip" data-filter="status" data-val="closed">🔴 Đã chốt</button>
@@ -1665,11 +1698,15 @@ self.addEventListener('fetch', (event) => {
 			</section>
 		</main>
 
-		<!-- BOTTOM NAVIGATION -->
+		<!-- BOTTOM NAVIGATION (5 MỤC TÁCH RÕ CHO THUÊ & CHUYỂN NHƯỢNG) -->
 		<nav class="bottom-nav">
-			<button type="button" class="nav-item active" data-tab="units">
-				<span class="nav-ico">🏢</span>
-				<span>Quỹ Căn</span>
+			<button type="button" class="nav-item active" data-tab="thue">
+				<span class="nav-ico">🔑</span>
+				<span>Cho Thuê</span>
+			</button>
+			<button type="button" class="nav-item" data-tab="ban">
+				<span class="nav-ico">🔄</span>
+				<span>Chuyển Nhượng</span>
 			</button>
 			<button type="button" class="nav-item" data-tab="form">
 				<span class="nav-ico">➕</span>
@@ -1677,7 +1714,7 @@ self.addEventListener('fetch', (event) => {
 			</button>
 			<button type="button" class="nav-item" data-tab="leads">
 				<span class="nav-ico">👥</span>
-				<span>Khách Lead</span>
+				<span>Lead</span>
 				<span class="nav-badge hidden" id="nav-lead-badge">0</span>
 			</button>
 			<button type="button" class="nav-item" data-tab="account">
@@ -1824,7 +1861,7 @@ self.addEventListener('fetch', (event) => {
 			leads: [],
 			leadsLoaded: false,
 			includeWebRef: false,
-			filter: { search: '', projectId: '', projectQuery: '', beds: '', tx: '', status: '' },
+			filter: { search: '', projectId: '', projectQuery: '', beds: '', tx: 'cho-thue', status: '' },
 			leadFilter: { search: '', status: '' },
 			keptGallery: [],
 			newFiles: []
@@ -1879,14 +1916,50 @@ self.addEventListener('fetch', (event) => {
 			return await r.json();
 		}
 
+		function updateTxSectionUI() {
+			const tx = STATE.filter.tx || 'cho-thue';
+			const isCT = tx === 'cho-thue';
+			let allUnits = [...STATE.units];
+			if (STATE.includeWebRef && STATE.webUnits.length) {
+				allUnits = allUnits.concat(STATE.webUnits);
+			}
+			const ctCount = allUnits.filter(u => u.tx === 'cho-thue').length;
+			const cnCount = allUnits.filter(u => u.tx !== 'cho-thue').length;
+			document.getElementById('cnt-tab-ct').textContent = ctCount;
+			document.getElementById('cnt-tab-cn').textContent = cnCount;
+
+			const curList = allUnits.filter(u => isCT ? u.tx === 'cho-thue' : u.tx !== 'cho-thue');
+			document.getElementById('kpi-total-lbl').textContent = isCT ? 'Tổng Cho thuê' : 'Tổng Chuyển nhượng';
+			document.getElementById('kpi-total').textContent     = curList.length;
+			document.getElementById('kpi-avail').textContent     = curList.filter(u => u.status === 'available').length;
+			document.getElementById('kpi-dep').textContent       = curList.filter(u => u.status === 'deposited').length;
+			document.getElementById('kpi-closed').textContent    = curList.filter(u => u.status === 'closed').length;
+
+			const btnCt = document.querySelector('#tx-tabs [data-tx-tab="cho-thue"]');
+			const btnCn = document.querySelector('#tx-tabs [data-tx-tab="chuyen-nhuong"]');
+			if (btnCt) btnCt.classList.toggle('active-ct', isCT);
+			if (btnCn) btnCn.classList.toggle('active-cn', !isCT);
+		}
+
 		function switchTab(tab) {
+			if (tab === 'thue') {
+				STATE.filter.tx = 'cho-thue';
+			} else if (tab === 'ban') {
+				STATE.filter.tx = 'chuyen-nhuong';
+			}
+			const domTab = (tab === 'thue' || tab === 'ban') ? 'units' : tab;
 			['units', 'form', 'leads', 'account'].forEach(t => {
-				document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+				document.getElementById('tab-' + t).classList.toggle('hidden', t !== domTab);
 			});
 			document.querySelectorAll('.nav-item').forEach(btn => {
 				btn.classList.toggle('active', btn.dataset.tab === tab);
 			});
-			if (tab === 'leads' && !STATE.leadsLoaded) {
+			if (tab === 'thue' || tab === 'ban') {
+				updateTxSectionUI();
+				renderUnits();
+			} else if (tab === 'form' && document.getElementById('u-id').value === '0') {
+				document.getElementById('u-tx').value = STATE.filter.tx || 'cho-thue';
+			} else if (tab === 'leads' && !STATE.leadsLoaded) {
 				loadLeads();
 			}
 			window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1894,6 +1967,11 @@ self.addEventListener('fetch', (event) => {
 
 		document.querySelectorAll('.nav-item').forEach(btn => {
 			btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+		});
+		document.getElementById('tx-tabs').addEventListener('click', (e) => {
+			const b = e.target.closest('[data-tx-tab]');
+			if (!b) return;
+			switchTab(b.dataset.txTab === 'cho-thue' ? 'thue' : 'ban');
 		});
 
 		async function bootstrap() {
@@ -1915,11 +1993,6 @@ self.addEventListener('fetch', (event) => {
 			document.getElementById('acc-role').textContent      = d.user.role_label;
 			document.getElementById('acc-admin-links').classList.toggle('hidden', !d.user.is_admin);
 
-			document.getElementById('kpi-total').textContent = d.stats.total;
-			document.getElementById('kpi-avail').textContent = d.stats.available;
-			document.getElementById('kpi-cn').textContent    = d.stats.cn;
-			document.getElementById('kpi-ct').textContent    = d.stats.ct;
-
 			const lb = document.getElementById('nav-lead-badge');
 			if (d.stats.leads_new > 0) {
 				lb.textContent = d.stats.leads_new;
@@ -1929,6 +2002,7 @@ self.addEventListener('fetch', (event) => {
 			}
 
 			populateProjects();
+			updateTxSectionUI();
 			renderUnits();
 		}
 
@@ -2101,7 +2175,11 @@ self.addEventListener('fetch', (event) => {
 			const wrap = document.getElementById('units-list');
 			const items = getFilteredUnits();
 			if (!items.length) {
-				wrap.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div style="font-size:28px;margin-bottom:6px;">🏘️</div><strong>Chưa có căn nào khớp bộ lọc</strong><div style="margin-top:6px;">Bấm <strong>➕ Đăng Căn</strong> ở thanh dưới để thêm căn đầu tiên vào Quỹ Nội Bộ.</div></div>';
+				const isCT = STATE.filter.tx === 'cho-thue';
+				const labelTx = isCT ? 'Cho thuê' : 'Chuyển nhượng';
+				wrap.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div style="font-size:28px;margin-bottom:6px;">${isCT ? '🔑' : '🔄'}</div><strong>Chưa có căn ${labelTx} nào khớp bộ lọc</strong><div style="margin-top:8px;"><button type="button" id="btn-empty-add" class="btn-gold">➕ Đăng căn ${labelTx} mới</button></div></div>`;
+				const addBtn = document.getElementById('btn-empty-add');
+				if (addBtn) addBtn.onclick = () => switchTab('form');
 				return;
 			}
 			wrap.innerHTML = items.map(u => {
@@ -2250,6 +2328,7 @@ self.addEventListener('fetch', (event) => {
 					if (res.success && res.data.unit) {
 						const idx = STATE.units.findIndex(x => x.id === res.data.unit.id);
 						if (idx >= 0) STATE.units[idx] = res.data.unit;
+						updateTxSectionUI();
 						renderUnits();
 						openUnitModal(res.data.unit);
 						toast('Đã cập nhật trạng thái!');
@@ -2283,6 +2362,7 @@ self.addEventListener('fetch', (event) => {
 					if (res.success) {
 						STATE.units = STATE.units.filter(x => x.id !== u.id);
 						modal.classList.add('hidden');
+						updateTxSectionUI();
 						renderUnits();
 						toast('Đã xóa căn!');
 					}
@@ -2328,13 +2408,10 @@ self.addEventListener('fetch', (event) => {
 			}
 			const kind = chip.dataset.filter;
 			const val  = chip.dataset.val;
-			if (kind === 'tx') {
-				STATE.filter.tx = val;
-			} else if (kind === 'status') {
-				STATE.filter.status = (STATE.filter.status === val) ? '' : val;
+			if (kind === 'status') {
+				STATE.filter.status = val;
 			}
-			document.querySelectorAll('#f-chips [data-filter="tx"]').forEach(c => c.classList.toggle('active', c.dataset.val === STATE.filter.tx));
-			document.querySelectorAll('#f-chips [data-filter="status"]').forEach(c => c.classList.toggle('active', STATE.filter.status && c.dataset.val === STATE.filter.status));
+			document.querySelectorAll('#f-chips [data-filter="status"]').forEach(c => c.classList.toggle('active', c.dataset.val === STATE.filter.status));
 			renderUnits();
 		});
 
@@ -2456,10 +2533,11 @@ self.addEventListener('fetch', (event) => {
 			const res = await postAjax('kbds_app_save_unit', fd);
 			btn.disabled = false;
 			if (res.success && res.data.unit) {
+				const savedTx = res.data.unit.tx || 'cho-thue';
 				toast(res.data.message);
 				resetForm();
 				await bootstrap();
-				switchTab('units');
+				switchTab(savedTx === 'cho-thue' ? 'thue' : 'ban');
 			} else {
 				btn.textContent = '💾 Lưu Căn Vào Quỹ Nội Bộ';
 				toast((res.data && res.data.message) || 'Lưu thất bại!');
