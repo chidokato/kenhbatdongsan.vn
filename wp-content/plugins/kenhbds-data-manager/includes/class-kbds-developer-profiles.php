@@ -379,6 +379,19 @@ class KBDS_Developer_Profiles {
 				'seo_title'       => 'Chủ Đầu Tư Tổng Công Ty Xây Dựng Thanh Hóa – Hồ Sơ & Dự Án Grand Era Số 9 Phạm Hùng | Kênh BĐS',
 				'seo_description' => 'Thông tin chủ đầu tư Tổng công ty Xây dựng Thanh Hóa – CTCP (thành lập 1961): lịch sử phát triển, pháp lý dự án tổ hợp Grand Era số 9 Phạm Hùng, phường Từ Liêm, TP. Hà Nội.',
 			),
+			'tsq-viet-nam' => array(
+				'name'            => 'TSQ Việt Nam',
+				'subtitle'        => 'TẬP ĐOÀN TSQ FINANCE BA LAN • EST. 2006',
+				'legal_name'      => 'Công ty TNHH TSQ Việt Nam (Thành viên Tập đoàn TSQ Finance Ba Lan)',
+				'founded'         => '2006',
+				'headquarters'    => 'Khu đô thị Mỗ Lao, phường Đại Mỗ (khu vực Hà Đông cũ), TP. Hà Nội',
+				'focus'           => 'Khu đô thị kiểu mẫu Châu Âu, tổ hợp căn hộ cao cấp, trung tâm thương mại & văn phòng hạng A',
+				'flagship'        => 'Kepler Tower (Tháp đôi Kepler Land HH-01 & HH-02), Làng Việt Kiều Châu Âu Euroland, Tòa tháp Thiên Niên Kỷ Hatay Millennium',
+				'reputation'      => 'Nhà phát triển bất động sản uy tín gắn liền với quá trình kiến tạo KĐT Mỗ Lao, nổi bật về chất lượng kết cấu, diện tích căn hộ thực chất và pháp lý sổ hồng minh bạch.',
+				'description'     => "Công ty TNHH TSQ Việt Nam (thành lập năm 2006, trực thuộc Tập đoàn tài chính – bất động sản TSQ Finance có trụ sở tại Ba Lan) là chủ đầu tư tiên phong kiến tạo chuẩn mực đô thị châu Âu tại khu vực phía Tây Nam Hà Nội với dấu ấn đầu tay là Khu đô thị Làng Việt Kiều Châu Âu (Euroland Mỗ Lao).\n\nTiếp nối thành công của Làng Việt Kiều Châu Âu và tổ hợp chung cư cao cấp Hatay Millennium (Số 4 Quang Trung), TSQ Việt Nam phát triển dự án Tháp đôi Trung tâm Tài chính – Thương mại – Chung cư cao cấp Kepler Tower (Kepler Land HH-01 41 tầng & HH-02 37 tầng) ngay trên trục đường huyết mạch Vũ Trọng Khánh.\n\nTrên Kênh Bất Động Sản, hồ sơ các dự án do TSQ Việt Nam đầu tư được cập nhật đầy đủ mặt bằng chi tiết từng tầng, bảng giá sơ cấp – chuyển nhượng – cho thuê xác thực cùng tiến độ bàn giao thực tế.",
+				'seo_title'       => 'Chủ Đầu Tư TSQ Việt Nam – Hồ Sơ Năng Lực & Dự Án Kepler Tower Mỗ Lao | Kênh BĐS',
+				'seo_description' => 'Tìm hiểu chủ đầu tư TSQ Việt Nam (TSQ Finance Ba Lan): lịch sử hình thành từ 2006, pháp lý và các dự án nổi bật Làng Việt Kiều Châu Âu, Hatay Millennium, Kepler Tower.',
+			),
 		);
 	}
 
