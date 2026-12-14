@@ -332,14 +332,14 @@ export const Map3D: React.FC<Map3DProps> = ({
       });
     }
 
-    // Apply 2D vs 3D backdrop visibility smoothly
+    // Apply 2D vs 3D backdrop visibility cleanly:
+    // Both 3D aerial peninsula + sharp local Thời Đại/Hưng Thịnh 2D cadastral layer align seamlessly
     if (map.getLayer(OVERLAY_3D_LYR)) {
-      const show3D = showOverlay && (is3DMode || !config.overlay_2d_image);
-      map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', show3D ? 0.92 : 0);
+      map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showOverlay ? 0.9 : 0);
     }
     if (map.getLayer(OVERLAY_2D_LYR)) {
-      const show2D = showOverlay && !is3DMode;
-      map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', show2D ? 0.96 : 0);
+      const opacity2D = showOverlay ? (is3DMode ? 0.88 : 0.97) : 0;
+      map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', opacity2D);
     }
 
     if (lastProjectRef.current !== projectId) {
@@ -559,7 +559,7 @@ export const Map3D: React.FC<Map3DProps> = ({
       )}
 
       {/* Right Utility Controls */}
-      <div className="absolute right-3 bottom-24 md:bottom-5 z-10 flex flex-col gap-1.5">
+      <div className="absolute right-3 bottom-24 md:bottom-11 z-10 flex flex-col gap-1.5">
         <button
           type="button"
           onClick={handleToggle3D}
@@ -722,6 +722,21 @@ export const Map3D: React.FC<Map3DProps> = ({
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#94a3b8]" />
                 Đã bán
+              </span>
+            </>
+          ) : colorMode === 'arch' ? (
+            <>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#3f3f46]" />
+                Mái ngói Liền kề
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#1e3a5f]" />
+                Mái Shophouse
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#7c2d12]" />
+                Mái Biệt thự
               </span>
             </>
           ) : (

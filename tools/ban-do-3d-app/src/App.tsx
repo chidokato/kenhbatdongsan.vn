@@ -222,6 +222,10 @@ export function App() {
         filteredCount={filteredCodes.size}
         filter={filter}
         onChangeFilter={setFilter}
+        onSearchSubmit={() => {
+          const first = Array.from(filteredCodes)[0];
+          if (first) setSelectedCode(first);
+        }}
         onOpenAdmin={() => {
           window.location.hash = '#/admin';
         }}

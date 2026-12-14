@@ -19,6 +19,7 @@ interface FilterBarProps {
   filteredCount: number;
   filter: FilterState;
   onChangeFilter: (next: FilterState) => void;
+  onSearchSubmit?: () => void;
   onOpenAdmin: () => void;
 }
 
@@ -31,6 +32,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   filteredCount,
   filter,
   onChangeFilter,
+  onSearchSubmit,
   onOpenAdmin,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -213,7 +215,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               type="text"
               value={filter.search}
               onChange={(e) => onChangeFilter({ ...filter, search: e.target.value })}
-              placeholder="Tìm mã căn (VD: A1-SH-01, T01-0302)..."
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && onSearchSubmit) {
+                  e.preventDefault();
+                  onSearchSubmit();
+                }
+              }}
+              placeholder="Tìm mã căn, tên đường, phân khu (VD: TD-001, HT-250)..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
             {filter.search && (
