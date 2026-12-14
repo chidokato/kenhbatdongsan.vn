@@ -1,0 +1,392 @@
+[
+    {
+        "code": "A1-SH-01",
+        "price": "14.5 tỷ",
+        "price_num": 14.5,
+        "area": "95 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-02",
+        "price": "15.7 tỷ",
+        "price_num": 15.7,
+        "area": "110 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-03",
+        "price": "16.9 tỷ",
+        "price_num": 16.9,
+        "area": "125 m²",
+        "direction": "Đông Bắc",
+        "status": "booked",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-04",
+        "price": "18.1 tỷ",
+        "price_num": 18.1,
+        "area": "95 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-05",
+        "price": "14.5 tỷ",
+        "price_num": 14.5,
+        "area": "110 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-06",
+        "price": "15.7 tỷ",
+        "price_num": 15.7,
+        "area": "125 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-07",
+        "price": "16.9 tỷ",
+        "price_num": 16.9,
+        "area": "95 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-08",
+        "price": "18.1 tỷ",
+        "price_num": 18.1,
+        "area": "110 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-09",
+        "price": "14.5 tỷ",
+        "price_num": 14.5,
+        "area": "125 m²",
+        "direction": "Đông Bắc",
+        "status": "booked",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-10",
+        "price": "15.7 tỷ",
+        "price_num": 15.7,
+        "area": "95 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-11",
+        "price": "16.9 tỷ",
+        "price_num": 16.9,
+        "area": "110 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A1-SH-12",
+        "price": "18.1 tỷ",
+        "price_num": 18.1,
+        "area": "125 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Shophouse mặt trục đại lộ cửa ngõ Phân khu A1 Thời Đại, thiết kế 5 tầng thuận tiện kinh doanh.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-trung-tam-thuong-mai-vincom-shophouse-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-LK-01",
+        "price": "11.2 tỷ",
+        "price_num": 11.2,
+        "area": "80 m²",
+        "direction": "Đông Bắc",
+        "status": "available",
+        "note": "Liền kề lõi xanh Phân khu A2, gần cụm công viên nội khu & VinWonders.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-tuyen-pho-biet-thu-tan-co-dien-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-LK-02",
+        "price": "12.1 tỷ",
+        "price_num": 12.1,
+        "area": "90 m²",
+        "direction": "Tây Nam",
+        "status": "booked",
+        "note": "Liền kề lõi xanh Phân khu A2, gần cụm công viên nội khu & VinWonders.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-tuyen-pho-biet-thu-tan-co-dien-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-LK-03",
+        "price": "13.0 tỷ",
+        "price_num": 13,
+        "area": "100 m²",
+        "direction": "Nam",
+        "status": "available",
+        "note": "Liền kề lõi xanh Phân khu A2, gần cụm công viên nội khu & VinWonders.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-tuyen-pho-biet-thu-tan-co-dien-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-LK-04",
+        "price": "11.2 tỷ",
+        "price_num": 11.2,
+        "area": "80 m²",
+        "direction": "Bắc",
+        "status": "sold",
+        "note": "Liền kề lõi xanh Phân khu A2, gần cụm công viên nội khu & VinWonders.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-tuyen-pho-biet-thu-tan-co-dien-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-LK-05",
+        "price": "12.1 tỷ",
+        "price_num": 12.1,
+        "area": "90 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Liền kề lõi xanh Phân khu A2, gần cụm công viên nội khu & VinWonders.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-tuyen-pho-biet-thu-tan-co-dien-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-LK-06",
+        "price": "13.0 tỷ",
+        "price_num": 13,
+        "area": "100 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Liền kề lõi xanh Phân khu A2, gần cụm công viên nội khu & VinWonders.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-tuyen-pho-biet-thu-tan-co-dien-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "A2-BT-01",
+        "price": "28.7 tỷ",
+        "price_num": 28.7,
+        "area": "220 m²",
+        "direction": "Đông Bắc",
+        "status": "available",
+        "note": "Biệt thự sinh thái ven sông Cầu, view công viên mặt nước rộng thoáng.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-kenh-dao-biet-thu-ven-song-vinhomes-king-park-bac-ninh.jpg"
+    },
+    {
+        "code": "A2-BT-02",
+        "price": "30.8 tỷ",
+        "price_num": 30.8,
+        "area": "250 m²",
+        "direction": "Tây Nam",
+        "status": "booked",
+        "note": "Biệt thự sinh thái ven sông Cầu, view công viên mặt nước rộng thoáng.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-kenh-dao-biet-thu-ven-song-vinhomes-king-park-bac-ninh.jpg"
+    },
+    {
+        "code": "A2-BT-03",
+        "price": "24.5 tỷ",
+        "price_num": 24.5,
+        "area": "280 m²",
+        "direction": "Nam",
+        "status": "available",
+        "note": "Biệt thự sinh thái ven sông Cầu, view công viên mặt nước rộng thoáng.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-kenh-dao-biet-thu-ven-song-vinhomes-king-park-bac-ninh.jpg"
+    },
+    {
+        "code": "A2-BT-04",
+        "price": "26.6 tỷ",
+        "price_num": 26.6,
+        "area": "220 m²",
+        "direction": "Bắc",
+        "status": "sold",
+        "note": "Biệt thự sinh thái ven sông Cầu, view công viên mặt nước rộng thoáng.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-kenh-dao-biet-thu-ven-song-vinhomes-king-park-bac-ninh.jpg"
+    },
+    {
+        "code": "A2-BT-05",
+        "price": "28.7 tỷ",
+        "price_num": 28.7,
+        "area": "250 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Biệt thự sinh thái ven sông Cầu, view công viên mặt nước rộng thoáng.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-kenh-dao-biet-thu-ven-song-vinhomes-king-park-bac-ninh.jpg"
+    },
+    {
+        "code": "A2-BT-06",
+        "price": "30.8 tỷ",
+        "price_num": 30.8,
+        "area": "280 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Biệt thự sinh thái ven sông Cầu, view công viên mặt nước rộng thoáng.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-kenh-dao-biet-thu-ven-song-vinhomes-king-park-bac-ninh.jpg"
+    },
+    {
+        "code": "T01-0101",
+        "price": "3.80 tỷ",
+        "price_num": 3.8,
+        "area": "72 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Tầng 1 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0102",
+        "price": "2.60 tỷ",
+        "price_num": 2.6,
+        "area": "48 m²",
+        "direction": "Đông Bắc",
+        "status": "booked",
+        "note": "Tầng 1 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0103",
+        "price": "5.50 tỷ",
+        "price_num": 5.5,
+        "area": "104 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Tầng 1 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0201",
+        "price": "3.95 tỷ",
+        "price_num": 3.95,
+        "area": "72 m²",
+        "direction": "Đông Bắc",
+        "status": "booked",
+        "note": "Tầng 2 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/quy-hoach-mat-bang-tong-the-vinhomes-king-park-bac-ninh-1-500.jpg"
+    },
+    {
+        "code": "T01-0202",
+        "price": "2.75 tỷ",
+        "price_num": 2.75,
+        "area": "48 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Tầng 2 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/quy-hoach-mat-bang-tong-the-vinhomes-king-park-bac-ninh-1-500.jpg"
+    },
+    {
+        "code": "T01-0203",
+        "price": "5.65 tỷ",
+        "price_num": 5.65,
+        "area": "104 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Tầng 2 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/quy-hoach-mat-bang-tong-the-vinhomes-king-park-bac-ninh-1-500.jpg"
+    },
+    {
+        "code": "T01-0301",
+        "price": "4.10 tỷ",
+        "price_num": 4.1,
+        "area": "72 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Tầng 3 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0302",
+        "price": "2.90 tỷ",
+        "price_num": 2.9,
+        "area": "48 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Tầng 3 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0303",
+        "price": "5.80 tỷ",
+        "price_num": 5.8,
+        "area": "104 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tầng 3 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0401",
+        "price": "4.25 tỷ",
+        "price_num": 4.25,
+        "area": "72 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Tầng 4 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/quy-hoach-mat-bang-tong-the-vinhomes-king-park-bac-ninh-1-500.jpg"
+    },
+    {
+        "code": "T01-0402",
+        "price": "3.05 tỷ",
+        "price_num": 3.05,
+        "area": "48 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tầng 4 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/quy-hoach-mat-bang-tong-the-vinhomes-king-park-bac-ninh-1-500.jpg"
+    },
+    {
+        "code": "T01-0403",
+        "price": "5.95 tỷ",
+        "price_num": 5.95,
+        "area": "104 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tầng 4 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/quy-hoach-mat-bang-tong-the-vinhomes-king-park-bac-ninh-1-500.jpg"
+    },
+    {
+        "code": "T01-0501",
+        "price": "4.40 tỷ",
+        "price_num": 4.4,
+        "area": "72 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tầng 5 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0502",
+        "price": "3.20 tỷ",
+        "price_num": 3.2,
+        "area": "48 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tầng 5 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    },
+    {
+        "code": "T01-0503",
+        "price": "6.10 tỷ",
+        "price_num": 6.1,
+        "area": "104 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Tầng 5 Tòa A1-T01 Vinhomes King Park, tầm nhìn bao trọn sông Cầu & bán đảo Hòa Long.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/11/phoi-canh-goc-cao-toan-canh-ban-dao-xanh-vinhomes-king-park.jpg"
+    }
+]

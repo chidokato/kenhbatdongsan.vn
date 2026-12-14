@@ -1,0 +1,83 @@
+export type UnitStatus = 'available' | 'booked' | 'sold';
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  location: string;
+}
+
+export interface ProjectConfig {
+  project_id?: string;
+  project_name: string;
+  project_subtitle?: string;
+  hotline: string;
+  zalo_url: string;
+  sheet_csv_url: string;
+  map_center: [number, number];
+  map_zoom: number;
+  map_pitch?: number;
+  map_bearing?: number;
+}
+
+export interface InventoryItem {
+  code: string;
+  price: string;
+  price_num: number;
+  area: string;
+  direction: string;
+  status: UnitStatus;
+  note: string;
+  floorplan_url: string;
+}
+
+export interface UnitGeometryProps {
+  code: string;
+  building: string;
+  type: string;
+  floor: number;
+  base_height: number;
+  height: number;
+}
+
+export interface GeoJsonPolygonGeometry {
+  type: 'Polygon';
+  coordinates: number[][][];
+}
+
+export interface UnitGeoJsonFeature {
+  type: 'Feature';
+  properties: UnitGeometryProps & Partial<InventoryItem> & { is_selected?: boolean };
+  geometry: GeoJsonPolygonGeometry;
+}
+
+export interface UnitGeoJsonCollection {
+  type: 'FeatureCollection';
+  features: UnitGeoJsonFeature[];
+}
+
+export interface MergedUnit extends UnitGeometryProps, InventoryItem {
+  center: [number, number];
+}
+
+export interface FilterState {
+  search: string;
+  building: string;
+  type: string;
+  floor: string;
+  onlyAvailable: boolean;
+}
+
+export interface SheetDiffRow {
+  code: string;
+  oldItem: InventoryItem;
+  newItem: InventoryItem;
+  changedFields: string[];
+}
+
+export interface SheetParseResult {
+  totalRows: number;
+  matchedCount: number;
+  unmatchedCodes: string[];
+  changedRows: SheetDiffRow[];
+  nextInventory: InventoryItem[];
+}

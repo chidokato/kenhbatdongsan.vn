@@ -1,0 +1,15 @@
+{
+    "project_id": "vinhomes-king-park",
+    "project_name": "Vinhomes King Park Bắc Ninh",
+    "project_subtitle": "Bán đảo Hòa Long, phường Kinh Bắc, TP. Bắc Ninh • Bản đồ 3D chọn căn",
+    "hotline": "0942.655.111",
+    "zalo_url": "https://zalo.me/0942655111",
+    "sheet_csv_url": "",
+    "map_center": [
+        106.0712,
+        21.217
+    ],
+    "map_zoom": 16.4,
+    "map_pitch": 54,
+    "map_bearing": -18
+}

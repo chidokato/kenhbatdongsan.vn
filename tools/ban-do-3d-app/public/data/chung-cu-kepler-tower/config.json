@@ -1,0 +1,15 @@
+{
+    "project_id": "chung-cu-kepler-tower",
+    "project_name": "Chung Cư Kepler Tower Mỗ Lao",
+    "project_subtitle": "Đường Vũ Trọng Khánh, KĐT Mỗ Lao, TP. Hà Nội",
+    "hotline": "0942.655.111",
+    "zalo_url": "https://zalo.me/0942655111",
+    "sheet_csv_url": "",
+    "map_center": [
+        105.7847,
+        20.9808
+    ],
+    "map_zoom": 17.2,
+    "map_pitch": 56,
+    "map_bearing": 20
+}

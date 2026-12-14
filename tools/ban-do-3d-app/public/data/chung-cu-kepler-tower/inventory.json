@@ -1,0 +1,302 @@
+[
+    {
+        "code": "HH-01-0101",
+        "price": "3.9 tỷ",
+        "price_num": 3.9,
+        "area": "45.6 m²",
+        "direction": "Đông Bắc",
+        "status": "booked",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0102",
+        "price": "5.7 tỷ",
+        "price_num": 5.7,
+        "area": "77.4 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0103",
+        "price": "8.6 tỷ",
+        "price_num": 8.6,
+        "area": "103 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-02-0101",
+        "price": "3.9 tỷ",
+        "price_num": 3.9,
+        "area": "45.6 m²",
+        "direction": "Đông Bắc",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0102",
+        "price": "5.7 tỷ",
+        "price_num": 5.7,
+        "area": "77.4 m²",
+        "direction": "Tây Nam",
+        "status": "sold",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0103",
+        "price": "8.6 tỷ",
+        "price_num": 8.6,
+        "area": "103 m²",
+        "direction": "Nam",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-01-0201",
+        "price": "4.0 tỷ",
+        "price_num": 4,
+        "area": "45.6 m²",
+        "direction": "Tây Nam",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0202",
+        "price": "5.8 tỷ",
+        "price_num": 5.8,
+        "area": "77.4 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0203",
+        "price": "8.7 tỷ",
+        "price_num": 8.7,
+        "area": "103 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-02-0201",
+        "price": "4.0 tỷ",
+        "price_num": 4,
+        "area": "45.6 m²",
+        "direction": "Tây Nam",
+        "status": "sold",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0202",
+        "price": "5.8 tỷ",
+        "price_num": 5.8,
+        "area": "77.4 m²",
+        "direction": "Nam",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0203",
+        "price": "8.7 tỷ",
+        "price_num": 8.7,
+        "area": "103 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-01-0301",
+        "price": "4.1 tỷ",
+        "price_num": 4.1,
+        "area": "45.6 m²",
+        "direction": "Nam",
+        "status": "sold",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0302",
+        "price": "5.9 tỷ",
+        "price_num": 5.9,
+        "area": "77.4 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0303",
+        "price": "8.8 tỷ",
+        "price_num": 8.8,
+        "area": "103 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-02-0301",
+        "price": "4.1 tỷ",
+        "price_num": 4.1,
+        "area": "45.6 m²",
+        "direction": "Nam",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0302",
+        "price": "5.9 tỷ",
+        "price_num": 5.9,
+        "area": "77.4 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0303",
+        "price": "8.8 tỷ",
+        "price_num": 8.8,
+        "area": "103 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-01-0401",
+        "price": "4.2 tỷ",
+        "price_num": 4.2,
+        "area": "45.6 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0402",
+        "price": "6.0 tỷ",
+        "price_num": 6,
+        "area": "77.4 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0403",
+        "price": "8.9 tỷ",
+        "price_num": 8.9,
+        "area": "103 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-02-0401",
+        "price": "4.2 tỷ",
+        "price_num": 4.2,
+        "area": "45.6 m²",
+        "direction": "Bắc",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0402",
+        "price": "6.0 tỷ",
+        "price_num": 6,
+        "area": "77.4 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0403",
+        "price": "8.9 tỷ",
+        "price_num": 8.9,
+        "area": "103 m²",
+        "direction": "Tây Bắc",
+        "status": "booked",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-01-0501",
+        "price": "4.3 tỷ",
+        "price_num": 4.3,
+        "area": "45.6 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0502",
+        "price": "6.1 tỷ",
+        "price_num": 6.1,
+        "area": "77.4 m²",
+        "direction": "Tây Bắc",
+        "status": "available",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-01-0503",
+        "price": "9.0 tỷ",
+        "price_num": 9,
+        "area": "103 m²",
+        "direction": "Đông Bắc",
+        "status": "booked",
+        "note": "Tòa HH-01 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh01-tang-11-41.webp"
+    },
+    {
+        "code": "HH-02-0501",
+        "price": "4.3 tỷ",
+        "price_num": 4.3,
+        "area": "45.6 m²",
+        "direction": "Đông Nam",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0502",
+        "price": "6.1 tỷ",
+        "price_num": 6.1,
+        "area": "77.4 m²",
+        "direction": "Tây Bắc",
+        "status": "booked",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    },
+    {
+        "code": "HH-02-0503",
+        "price": "9.0 tỷ",
+        "price_num": 9,
+        "area": "103 m²",
+        "direction": "Đông Bắc",
+        "status": "available",
+        "note": "Tòa HH-02 Kepler Tower Vũ Trọng Khánh — bàn giao nội thất cao cấp, sổ hồng lâu dài.",
+        "floorplan_url": "https://kenhbatdongsan.vn/wp-content/uploads/2026/12/mat-bang-kepler-tower-toa-hh02-tang-6.webp"
+    }
+]
