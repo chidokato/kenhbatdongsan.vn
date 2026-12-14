@@ -134,9 +134,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           <div className="flex items-center gap-2">
             {/* Desktop Quick Stats */}
-            <div className="hidden xl:flex items-center gap-2 text-xs">
+            <div className="hidden xl:flex flex-wrap items-center justify-end gap-1.5 text-xs">
               {config.price_mode === 'contact_to_view' ? (
-                buildingCounts.slice(0, 3).map(([bName, cnt]) => (
+                buildingCounts.map(([bName, cnt]) => (
                   <button
                     key={bName}
                     type="button"
@@ -146,13 +146,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                         building: filter.building === bName ? 'all' : bName,
                       })
                     }
-                    className={`rounded-lg px-2.5 py-1 font-semibold border transition ${
+                    className={`rounded-lg px-2 py-1 font-semibold border transition whitespace-nowrap ${
                       filter.building === bName
                         ? 'bg-orange-600 text-white border-orange-600'
                         : 'bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100'
                     }`}
                   >
-                    {bName}: {cnt}
+                    {bName.replace(/^Phân khu\s+/i, '')}: {cnt}
                   </button>
                 ))
               ) : (
