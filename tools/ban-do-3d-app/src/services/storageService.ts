@@ -193,6 +193,12 @@ export function mergeUnitsData(
       street: inv.street || feat.properties.street || '',
       road_width: inv.road_width || feat.properties.road_width || '',
       house_model: inv.house_model || feat.properties.house_model || '',
+      lot_size: inv.lot_size || feat.properties.lot_size || '',
+      build_area: inv.build_area || feat.properties.build_area || '',
+      total_floor_area: inv.total_floor_area || feat.properties.total_floor_area || '',
+      variant: inv.variant || feat.properties.variant || '',
+      floors_count: inv.floors_count || feat.properties.floors_count || '',
+      arch_style: inv.arch_style || feat.properties.arch_style || '',
       lot_width_m: Number(feat.properties.lot_width_m) || 0,
       lot_depth_m: Number(feat.properties.lot_depth_m) || 0,
       angle_deg: Number(feat.properties.angle_deg) || 0,
@@ -383,6 +389,31 @@ export async function apiGetLeads(projectId: string): Promise<LeadItem[]> {
   }
 }
 
+export async function apiFetchSheetCsv(
+  rawUrl: string
+): Promise<{ csv: string; resolvedUrl: string }> {
+  const token = getSavedToken();
+  try {
+    const res = await postApi<{ csv: string; resolved_url: string }>({
+      action: 'fetch_sheet_proxy',
+      token,
+      url: rawUrl,
+    });
+    return { csv: res.csv, resolvedUrl: res.resolved_url || rawUrl };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    if (msg === 'PHP_NOT_EXECUTED' && import.meta.env.DEV) {
+      const sep = rawUrl.includes('?') ? '&' : '?';
+      const r = await fetch(`${rawUrl}${sep}t=${Date.now()}`);
+      if (!r.ok) {
+        throw new Error(`Không tải được CSV trực tiếp (HTTP ${r.status}).`);
+      }
+      return { csv: await r.text(), resolvedUrl: rawUrl };
+    }
+    throw err;
+  }
+}
+
 /**
  * RFC-4180 CSV parser: supports quoted fields with embedded commas, escaped double quotes, and CRLF/LF.
  */
@@ -457,6 +488,15 @@ export function computeSheetDiff(
   const statusIdx = findCol(['status', 'trạng thái', 'trang_thai']);
   const noteIdx = findCol(['note', 'ghi chú', 'ghi_chu']);
   const fpIdx = findCol(['floorplan_url', 'mặt bằng', 'link ảnh', 'image']);
+  const streetIdx = findCol(['street', 'mặt đường', 'mat_duong', 'đường']);
+  const roadWIdx = findCol(['road_width', 'lộ giới', 'lo_gioi']);
+  const modelIdx = findCol(['house_model', 'mẫu nhà', 'mẫu', 'mau_nha']);
+  const lotSizeIdx = findCol(['lot_size', 'kích thước lô', 'kich_thuoc_lo']);
+  const buildIdx = findCol(['build_area', 'diện tích xây dựng', 'dien_tich_xay_dung']);
+  const totalFlIdx = findCol(['total_floor_area', 'tổng diện tích sàn', 'tong_dien_tich_san']);
+  const variantIdx = findCol(['variant', 'biến thể', 'bien_the']);
+  const floorsIdx = findCol(['floors_count', 'số tầng', 'so_tang']);
+  const styleIdx = findCol(['arch_style', 'phong cách', 'phong_cach']);
 
   const invByCode = new Map<string, InventoryItem>();
   currentInventory.forEach((it) => invByCode.set(it.code.trim(), { ...it }));
@@ -521,6 +561,26 @@ export function computeSheetDiff(
       changedFields.push('Ảnh mặt bằng');
     }
 
+    const optUpdates: Array<[number, keyof InventoryItem, string]> = [
+      [streetIdx, 'street', 'Mặt đường'],
+      [roadWIdx, 'road_width', 'Lộ giới'],
+      [modelIdx, 'house_model', 'Mẫu nhà'],
+      [lotSizeIdx, 'lot_size', 'Kích thước lô'],
+      [buildIdx, 'build_area', 'DT xây dựng'],
+      [totalFlIdx, 'total_floor_area', 'Tổng DT sàn'],
+      [variantIdx, 'variant', 'Biến thể'],
+      [floorsIdx, 'floors_count', 'Số tầng'],
+      [styleIdx, 'arch_style', 'Phong cách'],
+    ];
+    for (const [colIdx, key, label] of optUpdates) {
+      if (colIdx !== -1 && cols[colIdx] !== undefined && cols[colIdx] !== '') {
+        if (cols[colIdx] !== (existing[key] || '')) {
+          (updated as unknown as Record<string, string>)[key as string] = cols[colIdx];
+          changedFields.push(label);
+        }
+      }
+    }
+
     if (changedFields.length > 0) {
       invByCode.set(code, updated);
       changedRows.push({
@@ -560,6 +620,12 @@ export function exportInventoryToCsv(projectId: string, inventory: InventoryItem
     'street',
     'road_width',
     'house_model',
+    'lot_size',
+    'build_area',
+    'total_floor_area',
+    'variant',
+    'floors_count',
+    'arch_style',
     'note',
     'floorplan_url',
   ];
@@ -576,6 +642,12 @@ export function exportInventoryToCsv(projectId: string, inventory: InventoryItem
         it.street || '',
         it.road_width || '',
         it.house_model || '',
+        it.lot_size || '',
+        it.build_area || '',
+        it.total_floor_area || '',
+        it.variant || '',
+        it.floors_count || '',
+        it.arch_style || '',
         it.note,
         it.floorplan_url,
       ]

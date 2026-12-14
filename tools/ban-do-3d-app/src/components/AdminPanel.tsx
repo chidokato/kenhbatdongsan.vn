@@ -29,6 +29,7 @@ import {
 } from '../types';
 import {
   STATUS_META,
+  apiFetchSheetCsv,
   apiGetLeads,
   apiLogin,
   apiSaveConfig,
@@ -337,26 +338,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const handleFetchAndPreviewSheet = async () => {
     const trimmed = sheetUrl.trim();
     if (!trimmed) {
-      showToast('error', 'Vui lòng dán link CSV công khai từ Google Sheets.');
+      showToast('error', 'Vui lòng dán link Google Drive (.csv) hoặc link Google Sheets.');
       return;
     }
     setSheetLoading(true);
     setNotice(null);
     try {
-      const sep = trimmed.includes('?') ? '&' : '?';
-      const res = await fetch(`${trimmed}${sep}t=${Date.now()}`);
-      if (!res.ok) {
-        throw new Error(`Không tải được Google Sheets CSV (HTTP ${res.status}). Hãy kiểm tra đã bật "Xuất bản lên web" ở định dạng CSV.`);
-      }
-      const csvText = await res.text();
-      const parsed = computeSheetDiff(csvText, draftInventory);
+      const { csv } = await apiFetchSheetCsv(trimmed);
+      const parsed = computeSheetDiff(csv, draftInventory);
       setSheetResult(parsed);
       showToast(
         'success',
         `Đã đọc ${parsed.totalRows} dòng: khớp ${parsed.matchedCount} căn, phát hiện ${parsed.changedRows.length} căn thay đổi.`
       );
     } catch (err) {
-      showToast('error', err instanceof Error ? err.message : 'Lỗi tải hoặc đọc CSV.');
+      showToast('error', err instanceof Error ? err.message : 'Lỗi tải hoặc đọc dữ liệu từ Google Drive / Sheets.');
     } finally {
       setSheetLoading(false);
     }
@@ -1044,10 +1040,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
-                    Đồng bộ 2 chiều với Google Sheets / Excel CSV
+                    Đồng bộ 2 chiều qua Google Drive / Google Sheets
                   </h2>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Trong Google Sheets: chọn <strong>Tệp → Chia sẻ → Công bố lên web → Chọn trang tính → Định dạng CSV</strong> rồi dán link vào ô bên dưới. Đối chiếu tự động theo cột <code className="rounded bg-slate-100 px-1">code</code>.
+                  <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+                    Dán trực tiếp <strong>Link Google Sheets</strong> (<code className="rounded bg-slate-100 px-1">/edit</code> hoặc <code className="rounded bg-slate-100 px-1">pub?output=csv</code>) hoặc <strong>Link file CSV trên Google Drive</strong> (để quyền xem công khai). Hệ thống tự đối chiếu theo cột <code className="rounded bg-slate-100 px-1">code</code> và cập nhật cả <strong>Giá, Trạng thái, Diện tích, Mặt đường, Lộ giới, Mẫu nhà, Kích thước lô, DT xây dựng, Tổng DT sàn, Biến thể, Số tầng, Phong cách</strong>.
                   </p>
                 </div>
 
@@ -1448,7 +1444,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Mẫu nhà kiến trúc
+                  Mẫu nhà điển hình
                 </label>
                 <input
                   type="text"
@@ -1456,9 +1452,87 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   onChange={(e) =>
                     setEditingUnit({ ...editingUnit, house_model: e.target.value })
                   }
-                  placeholder="VD: Mẫu LKA • 5 tầng"
+                  placeholder="VD: K3A-LKA · Liền kề"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Kích thước lô / Số tầng
+                </label>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={editingUnit.lot_size || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, lot_size: e.target.value })
+                    }
+                    placeholder="5 × 12 m"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={editingUnit.floors_count || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, floors_count: e.target.value })
+                    }
+                    placeholder="5 tầng"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  DT xây dựng / Tổng DT sàn
+                </label>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={editingUnit.build_area || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, build_area: e.target.value })
+                    }
+                    placeholder="48,7 – 48,9 m²"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={editingUnit.total_floor_area || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, total_floor_area: e.target.value })
+                    }
+                    placeholder="233,7 – 243,9 m²"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Biến thể / Phong cách
+                </label>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={editingUnit.variant || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, variant: e.target.value })
+                    }
+                    placeholder="A, B"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={editingUnit.arch_style || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, arch_style: e.target.value })
+                    }
+                    placeholder="Tân cổ điển"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                </div>
               </div>
             </div>
 

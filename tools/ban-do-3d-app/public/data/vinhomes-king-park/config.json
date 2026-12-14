@@ -13,7 +13,7 @@
     "map_zoom": 16.05,
     "map_pitch": 52,
     "map_bearing": -10,
-    "overlay_image": "./images/vinhomes-king-park-mat-bang.jpg",
+    "overlay_image": "./images/vinhomes-king-park-mat-bang-feathered.png",
     "overlay_coords": [
         [
             106.0312,
@@ -32,7 +32,7 @@
             21.1997
         ]
     ],
-    "overlay_2d_image": "./images/vinhomes-king-park-thoi-dai-hung-thinh-2d.jpg",
+    "overlay_2d_image": "./images/vinhomes-king-park-thoi-dai-hung-thinh-2d.png",
     "overlay_2d_coords": [
         [
             106.051762,
@@ -60,7 +60,7 @@
                 106.0547578,
                 21.2107284
             ],
-            "color": "#ea580c"
+            "color": "#b91c1c"
         },
         {
             "id": "hung-thinh",
@@ -70,7 +70,7 @@
                 106.0600527,
                 21.2101827
             ],
-            "color": "#ea580c"
+            "color": "#b91c1c"
         }
     ],
     "road_labels": [
@@ -99,15 +99,23 @@
             "highlight": true
         },
         {
-            "text": "Trường Học Liên Cấp",
+            "text": "HƯNG THỊNH 4 · 16,5M",
             "coords": [
-                106.0594911,
-                21.2117454
+                106.0594964,
+                21.2114627
+            ],
+            "highlight": true
+        },
+        {
+            "text": "TRƯỜNG HỌC",
+            "coords": [
+                106.0594901,
+                21.2117992
             ],
             "highlight": false
         },
         {
-            "text": "Vườn Tâm Hoa",
+            "text": "VƯỜN TÂM HOA",
             "coords": [
                 106.0609802,
                 21.2109739
@@ -115,10 +123,10 @@
             "highlight": false
         },
         {
-            "text": "Vườn Thanh Cơ",
+            "text": "SÂN GOLF",
             "coords": [
-                106.0548226,
-                21.2138656
+                106.0548,
+                21.2226
             ],
             "highlight": false
         }
@@ -126,7 +134,7 @@
     "tour_stops": [
         {
             "title": "Toàn cảnh Bán đảo Hòa Long ôm sông Cầu",
-            "subtitle": "Đại đô thị sinh thái quy mô chuẩn Vinhomes tại phường Kinh Bắc, TP. Bắc Ninh.",
+            "subtitle": "Đại đô thị sinh thái xanh đồng bộ tại phường Kinh Bắc, TP. Bắc Ninh.",
             "center": [
                 106.0568,
                 21.2155
@@ -136,48 +144,37 @@
             "bearing": -14
         },
         {
-            "title": "Đảo Tròn Sân Golf 18 Hố & Trục Đại Lộ Di Sản 40M",
-            "subtitle": "Quần thể sân golf bao quanh bởi mặt nước tự nhiên kết nối thẳng vào 2 phân khu mở bán.",
-            "center": [
-                106.056,
-                21.2195
-            ],
-            "zoom": 15.6,
-            "pitch": 58,
-            "bearing": 5
-        },
-        {
-            "title": "Phân khu Thời Đại — 535 sản phẩm mở bán đợt 1",
-            "subtitle": "Tọa lạc phía Tây Đại Lộ Di Sản 40m, quy tụ dãy Shophouse sầm uất & Liền kề 5 tầng.",
+            "title": "Phân khu Thời Đại — 535 lô mở bán đợt 1",
+            "subtitle": "Các dãy liền kề & Shophouse mặt tiền Đại Lộ Di Sản 40m và Đại Lộ Tinh Hoa 32m.",
             "center": [
                 106.0547349,
                 21.2119668
             ],
-            "zoom": 16.8,
+            "zoom": 16.9,
             "pitch": 56,
-            "bearing": -15
+            "bearing": -12
         },
         {
-            "title": "Phân khu Hưng Thịnh — 675 sản phẩm Đại Lộ Tinh Hoa",
-            "subtitle": "Ôm trọn Trường học liên cấp, Vườn Tâm Hoa & cánh cung Biệt thự song lập/đơn lập.",
+            "title": "Phân khu Hưng Thịnh — 675 lô trung tâm Trường học",
+            "subtitle": "Đầy đủ mã lô thực tế HT1–HT14, kích thước 5×12m, 6×16m & Biệt thự Vườn Tinh Hà.",
             "center": [
-                106.0605503,
-                21.2109645
+                106.0600384,
+                21.21095
             ],
-            "zoom": 16.6,
+            "zoom": 17,
             "pitch": 56,
-            "bearing": 18
+            "bearing": 14
         },
         {
-            "title": "Dãy Biệt Thự & Liền Kề công viên Vườn Tinh Hà",
-            "subtitle": "Click trực tiếp vào bất kỳ mái nhà 3D nào để xem thông số và nhận báo giá CĐT.",
+            "title": "Dãy Biệt Thự & Liền Kề Vườn Tinh Hà",
+            "subtitle": "Click trực tiếp vào bất kỳ căn nào để xem Mẫu nhà điển hình & đăng ký nhận bảng giá.",
             "center": [
                 106.0630317,
                 21.2097011
             ],
             "zoom": 17.2,
             "pitch": 58,
-            "bearing": -35
+            "bearing": -32
         }
     ]
 }

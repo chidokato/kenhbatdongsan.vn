@@ -350,9 +350,9 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
       hex = STATUS_META[unit.status].color;
     } else {
       const t = unit.type.toLowerCase();
-      if (t.includes('shophouse')) hex = '#1e3a5f';
-      else if (t.includes('biệt thự')) hex = '#7c2d12';
-      else hex = '#3f3f46';
+      if (t.includes('shophouse')) hex = '#2f3640';
+      else if (t.includes('biệt thự')) hex = '#3b4252';
+      else hex = '#383d47';
     }
     const c = new THREE.Color(hex);
     if (dimmed) {

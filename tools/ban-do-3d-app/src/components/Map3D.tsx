@@ -70,7 +70,7 @@ export const Map3D: React.FC<Map3DProps> = ({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(true);
   const [showOverlay, setShowOverlay] = useState(true);
-  const [colorMode, setColorMode] = useState<ColorMode>('type');
+  const [colorMode, setColorMode] = useState<ColorMode>('arch');
 
   // Tour state
   const tourStops = config.tour_stops || [];
@@ -138,6 +138,39 @@ export const Map3D: React.FC<Map3DProps> = ({
     threeLayerRef.current = threeLayer;
 
     map.on('load', () => {
+      // Restyle surrounding vector basemap to deep forest green & river teal to blend seamlessly with masterplan
+      try {
+        const layers = map.getStyle().layers || [];
+        for (const lyr of layers) {
+          const id = lyr.id.toLowerCase();
+          if (lyr.type === 'background') {
+            map.setPaintProperty(lyr.id, 'background-color', '#35683a');
+          } else if (id.includes('water')) {
+            if (lyr.type === 'fill') map.setPaintProperty(lyr.id, 'fill-color', '#267294');
+            if (lyr.type === 'line') map.setPaintProperty(lyr.id, 'line-color', '#267294');
+          } else if (
+            lyr.type === 'fill' &&
+            (id.includes('land') || id.includes('park') || id.includes('wood') || id.includes('grass') || id.includes('aeroway'))
+          ) {
+            map.setPaintProperty(lyr.id, 'fill-color', '#2f5f34');
+            map.setPaintProperty(lyr.id, 'fill-opacity', 0.85);
+          } else if (lyr.type === 'fill' && id.includes('building')) {
+            map.setPaintProperty(lyr.id, 'fill-opacity', 0.08);
+          } else if (lyr.type === 'line' && (id.includes('road') || id.includes('highway') || id.includes('street') || id.includes('bridge') || id.includes('rail'))) {
+            map.setPaintProperty(lyr.id, 'line-color', 'rgba(220, 240, 224, 0.34)');
+          } else if (lyr.type === 'symbol') {
+            try {
+              map.setPaintProperty(lyr.id, 'text-color', '#ecfdf5');
+              map.setPaintProperty(lyr.id, 'text-halo-color', '#1a381d');
+            } catch {
+              // some symbol layers may not have text paint props
+            }
+          }
+        }
+      } catch {
+        // fallback cleanly
+      }
+
       map.addSource(SOURCE_ID, {
         type: 'geojson',
         data: enrichedGeojson as unknown as GeoJSON.FeatureCollection,
@@ -305,12 +338,12 @@ export const Map3D: React.FC<Map3DProps> = ({
         const el = document.createElement('button');
         el.type = 'button';
         el.className =
-          'kbds-zone-pill rounded-full px-3 py-1 text-[11px] font-extrabold text-white shadow-lg border border-white/80 cursor-pointer hover:scale-105 transition whitespace-nowrap flex items-center gap-1.5';
-        el.style.backgroundColor = z.color || '#ea580c';
+          'kbds-zone-pill rounded-lg px-3 py-1 text-[11px] font-extrabold text-white shadow-lg border border-white/80 cursor-pointer hover:scale-105 transition whitespace-nowrap flex items-center gap-1.5';
+        el.style.backgroundColor = z.color || '#c2410c';
         el.innerHTML = `<span>${z.name}</span><span style="background:rgba(255,255,255,0.22);padding:1px 6px;border-radius:999px;font-size:10px">${z.count_label}</span>`;
         el.addEventListener('click', (ev) => {
           ev.stopPropagation();
-          map.flyTo({ center: z.coords, zoom: 16.9, pitch: is3DMode ? 55 : 0, duration: 750 });
+          map.flyTo({ center: z.coords, zoom: 17.1, pitch: is3DMode ? 55 : 0, duration: 750 });
           if (onZoneFilterRef.current) onZoneFilterRef.current(z.name);
         });
         const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
@@ -322,8 +355,8 @@ export const Map3D: React.FC<Map3DProps> = ({
       (config.road_labels || []).forEach((r) => {
         const el = document.createElement('div');
         el.className = r.highlight
-          ? 'pointer-events-none rounded-md bg-slate-900/85 px-2 py-0.5 text-[10px] font-bold text-amber-300 shadow border border-amber-400/40 whitespace-nowrap'
-          : 'pointer-events-none rounded-md bg-emerald-700/90 px-2 py-0.5 text-[10px] font-bold text-white shadow border border-white/50 whitespace-nowrap';
+          ? 'pointer-events-none rounded-md bg-red-700/90 px-2 py-0.5 text-[10px] font-bold text-white shadow border border-white/50 whitespace-nowrap'
+          : 'pointer-events-none rounded-md bg-red-800/90 px-2.5 py-0.5 text-[10px] font-bold text-white shadow border border-white/60 whitespace-nowrap';
         el.textContent = r.text;
         const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
           .setLngLat(r.coords)
@@ -335,10 +368,10 @@ export const Map3D: React.FC<Map3DProps> = ({
     // Apply 2D vs 3D backdrop visibility cleanly:
     // Both 3D aerial peninsula + sharp local Thời Đại/Hưng Thịnh 2D cadastral layer align seamlessly
     if (map.getLayer(OVERLAY_3D_LYR)) {
-      map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showOverlay ? 0.9 : 0);
+      map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showOverlay ? 0.96 : 0);
     }
     if (map.getLayer(OVERLAY_2D_LYR)) {
-      const opacity2D = showOverlay ? (is3DMode ? 0.88 : 0.97) : 0;
+      const opacity2D = showOverlay ? (is3DMode ? 0.94 : 0.98) : 0;
       map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', opacity2D);
     }
 

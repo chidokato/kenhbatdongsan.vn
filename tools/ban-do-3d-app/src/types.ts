@@ -70,6 +70,12 @@ export interface InventoryItem {
   street?: string;
   road_width?: string;
   house_model?: string;
+  lot_size?: string;
+  build_area?: string;
+  total_floor_area?: string;
+  variant?: string;
+  floors_count?: string;
+  arch_style?: string;
 }
 
 export interface UnitGeometryProps {
@@ -82,6 +88,12 @@ export interface UnitGeometryProps {
   street?: string;
   road_width?: string;
   house_model?: string;
+  lot_size?: string;
+  build_area?: string;
+  total_floor_area?: string;
+  variant?: string;
+  floors_count?: string;
+  arch_style?: string;
   lot_width_m?: number;
   lot_depth_m?: number;
   angle_deg?: number;

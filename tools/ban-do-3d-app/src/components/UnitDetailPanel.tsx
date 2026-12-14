@@ -1,16 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
-  Compass,
   Expand,
   Home,
-  Layers,
-  MapPin,
-  Maximize,
-  MessageCircle,
   Phone,
+  MessageCircle,
   Send,
-  Tag,
   X,
 } from 'lucide-react';
 import { MergedUnit, ProjectConfig } from '../types';
@@ -61,7 +56,7 @@ export const UnitDetailPanel: React.FC<UnitDetailPanelProps> = ({
     setLightboxOpen(false);
     setLeadFeedback(null);
     if (unit) {
-      setLeadNote(`Quan tâm lô ${unit.code} (${unit.building} • ${unit.area})`);
+      setLeadNote(`Quan tâm Lô ${unit.code} (${unit.building} • ${unit.area})`);
     }
   }, [unit?.code, unit?.building, unit?.area]);
 
@@ -71,6 +66,15 @@ export const UnitDetailPanel: React.FC<UnitDetailPanelProps> = ({
   const statusMeta = STATUS_META[unit.status];
   const currentImgSrc = imageCandidates[Math.min(candidateIndex, imageCandidates.length - 1)];
   const sanitizedPhone = (config.hotline || '').replace(/[^0-9+]/g, '');
+
+  const typeDotColor =
+    unit.type.toLowerCase().includes('shophouse')
+      ? '#2563eb'
+      : unit.type.toLowerCase().includes('song lập')
+      ? '#8b5cf6'
+      : unit.type.toLowerCase().includes('đơn lập')
+      ? '#f43f5e'
+      : '#facc15';
 
   const handleImageError = () => {
     if (candidateIndex < imageCandidates.length - 1) {
@@ -104,137 +108,170 @@ export const UnitDetailPanel: React.FC<UnitDetailPanelProps> = ({
 
   return (
     <>
-      <aside className="fixed inset-x-0 bottom-0 md:inset-x-auto md:top-[122px] md:right-3 md:bottom-3 z-30 flex flex-col w-full md:w-[375px] max-h-[64dvh] md:max-h-none rounded-t-2xl md:rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden overscroll-contain">
+      <aside className="fixed inset-x-0 bottom-0 md:inset-x-auto md:top-[122px] md:right-3 md:bottom-3 z-30 flex flex-col w-full md:w-[380px] max-h-[66dvh] md:max-h-none rounded-t-2xl md:rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden overscroll-contain">
         {/* Mobile drag handle */}
         <div className="md:hidden flex justify-center pt-2 pb-1 bg-white">
           <span className="h-1 w-10 rounded-full bg-slate-300" />
         </div>
 
-        {/* Sticky Panel Header */}
-        <div className="flex items-start justify-between gap-2 border-b border-slate-100 px-4 py-3 bg-white">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">
-                Lô {unit.code}
-              </h2>
-              {isContactMode ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
-                  Liên hệ kiểm tra căn
-                </span>
-              ) : (
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusMeta.badgeClass}`}
-                >
-                  <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dotClass}`} />
-                  {statusMeta.label}
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-slate-500 mt-0.5 truncate">
-              {unit.type} • {unit.building}
-            </p>
-          </div>
-
+        {/* Scrollable Content matching Image 3 layout */}
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3.5 relative">
+          {/* Close button floating cleanly top-right */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng chi tiết căn"
-            className="rounded-xl p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition"
+            className="absolute right-5 top-5 z-10 rounded-full bg-white/95 p-1.5 text-slate-600 shadow-md border border-slate-200 hover:bg-slate-100 hover:text-slate-900 transition"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
-        </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3.5">
-          {/* Floorplan / Perspective Hero Image */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(true)}
-              className="group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
-            >
-              <img
-                src={currentImgSrc}
-                alt={`Phối cảnh ${unit.code}`}
-                onError={handleImageError}
-                className="h-40 w-full object-cover transition duration-300 group-hover:scale-105"
+          {/* Hero Architectural Image */}
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            className="group relative block w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+          >
+            <img
+              src={currentImgSrc}
+              alt={`Phối cảnh ${unit.code}`}
+              onError={handleImageError}
+              className="h-44 w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <span className="absolute left-2.5 bottom-2 rounded-lg bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+              {unit.house_model || unit.type} • Phối cảnh
+            </span>
+            <span className="absolute right-2.5 bottom-2 inline-flex items-center gap-1 rounded-lg bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+              <Expand className="h-3 w-3" />
+              Phóng to
+            </span>
+          </button>
+
+          {/* Title Header */}
+          <div>
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-sm shrink-0"
+                style={{ backgroundColor: typeDotColor }}
               />
-              <span className="absolute left-2.5 bottom-2 rounded-lg bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-                {unit.house_model || unit.type} • Phối cảnh
+              <span>
+                {unit.type} · {unit.building}
               </span>
-              <span className="absolute right-2.5 bottom-2 inline-flex items-center gap-1 rounded-lg bg-slate-900/75 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-                <Expand className="h-3 w-3" />
-                Phóng to
-              </span>
-            </button>
-          </div>
-
-          {/* Price / Lead Box Banner */}
-          <div className="flex items-center justify-between rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 px-3.5 py-2.5 border border-blue-100">
-            <div>
-              <div className="text-[11px] font-medium uppercase tracking-wide text-blue-700">
-                {isContactMode ? 'Giá bán & Chính sách CĐT' : 'Giá niêm yết / Tham chiếu'}
-              </div>
-              <div className="text-base font-extrabold text-blue-900 mt-0.5">
-                {isContactMode ? 'Liên hệ nhận bảng giá trực tiếp' : unit.price}
-              </div>
             </div>
-            <Tag className="h-5 w-5 text-blue-500 shrink-0" />
+            <h2 className="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">
+              Lô {unit.code}
+            </h2>
           </div>
 
-          {/* 6 Architectural Spec Cards (Greathouse-style clarity) */}
+          {/* 6 Parcel Specs Cards (matching Image 3) */}
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
-              <div className="flex items-center gap-1 text-[11px] text-slate-500">
-                <Maximize className="h-3 w-3" />
-                <span>Diện tích đất</span>
-              </div>
-              <div className="mt-0.5 text-xs font-bold text-slate-900">{unit.area}</div>
+              <div className="text-[11px] text-slate-500">Diện tích đất</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900">{unit.area}</div>
             </div>
 
             <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
-              <div className="flex items-center gap-1 text-[11px] text-slate-500">
-                <Compass className="h-3 w-3" />
-                <span>Hướng cửa</span>
-              </div>
-              <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
-                {unit.direction}
+              <div className="text-[11px] text-slate-500">Mặt đường</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900 truncate">
+                {unit.street || '--'}
               </div>
             </div>
 
             <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
-              <div className="flex items-center gap-1 text-[11px] text-slate-500">
-                <MapPin className="h-3 w-3" />
-                <span>Mặt đường</span>
-              </div>
-              <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
-                {unit.street || unit.building}
+              <div className="text-[11px] text-slate-500">Lộ giới</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900 truncate">
+                {unit.road_width || '--'}
               </div>
             </div>
 
             <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
-              <div className="flex items-center gap-1 text-[11px] text-slate-500">
-                <Layers className="h-3 w-3" />
-                <span>Lộ giới / Tầng</span>
-              </div>
-              <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
-                {unit.road_width ? unit.road_width : `Tầng ${unit.floor}`}
+              <div className="text-[11px] text-slate-500">Loại hình</div>
+              <div className="mt-0.5 text-sm font-bold text-slate-900 truncate">
+                {unit.type}
               </div>
             </div>
 
-            <div className="col-span-2 rounded-xl bg-slate-50 p-2.5 border border-slate-100 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                <Home className="h-3.5 w-3.5 text-slate-400" />
-                <span>Mẫu kiến trúc:</span>
+            <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+              <div className="text-[11px] text-slate-500">Tình trạng</div>
+              <div className="mt-0.5 text-xs font-bold text-slate-900">
+                {isContactMode ? 'Liên hệ để kiểm tra' : statusMeta.label}
               </div>
-              <div className="text-xs font-bold text-slate-900 truncate">
-                {unit.house_model || '5 tầng • Hiện đại'}
+            </div>
+
+            <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+              <div className="text-[11px] text-slate-500">Giá bán</div>
+              <div className="mt-0.5 text-sm font-bold text-blue-700">
+                {isContactMode ? 'Liên hệ' : unit.price}
               </div>
             </div>
           </div>
 
-          {/* Note */}
+          {/* Section: Mẫu nhà điển hình (matching Image 3) */}
+          <div className="pt-1 border-t border-slate-100 space-y-2">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
+              <Home className="h-4 w-4 text-orange-600" />
+              <span>Mẫu nhà điển hình</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Mẫu</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.house_model || 'K3A-LKA · Liền kề'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Kích thước lô</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.lot_size || '5 × 12 m'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Diện tích xây dựng</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.build_area || '48,7 – 48,9 m²'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Tổng diện tích sàn</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.total_floor_area || '233,7 – 243,9 m²'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Biến thể</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.variant || 'A, B'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Số tầng</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.floors_count || '5 tầng'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Phong cách</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.arch_style || 'Tân cổ điển'}
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-100">
+                <div className="text-[11px] text-slate-500">Hướng cửa</div>
+                <div className="mt-0.5 text-xs font-bold text-slate-900 truncate">
+                  {unit.direction}
+                </div>
+              </div>
+            </div>
+          </div>
+
           {unit.note && (
             <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-200/70">
               <p className="text-xs leading-relaxed text-slate-700">{unit.note}</p>
@@ -299,17 +336,17 @@ export const UnitDetailPanel: React.FC<UnitDetailPanelProps> = ({
           <a
             href={`tel:${sanitizedPhone}`}
             target="_top"
-            className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 transition"
+            className="flex items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-red-700 transition"
           >
             <Phone className="h-4 w-4" />
-            <span>Gọi {config.hotline}</span>
+            <span>{config.hotline}</span>
           </a>
 
           <a
             href={config.zalo_url || `https://zalo.me/${sanitizedPhone}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition"
+            className="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-blue-700 transition"
           >
             <MessageCircle className="h-4 w-4" />
             <span>Nhắn Zalo</span>

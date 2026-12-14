@@ -221,7 +221,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   onSearchSubmit();
                 }
               }}
-              placeholder="Tìm mã căn, tên đường, phân khu (VD: TD-001, HT-250)..."
+              placeholder="Tìm mã lô, tên đường, phân khu (VD: HT4-85, TD7-24)..."
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
             {filter.search && (

@@ -216,5 +216,68 @@ if ( 'get_leads' === $action ) {
 	exit;
 }
 
+if ( 'fetch_sheet_proxy' === $action ) {
+	$raw_url = trim( (string) ( $payload['url'] ?? '' ) );
+	if ( '' === $raw_url || ! preg_match( '#^https?://#i', $raw_url ) ) {
+		http_response_code( 400 );
+		echo json_encode( array( 'success' => false, 'message' => 'Link Google Drive / Google Sheets không hợp lệ.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	// Normalize common Google Sheets / Google Drive sharing links to direct CSV export URL
+	$fetch_url = $raw_url;
+	if ( preg_match( '#docs\.google\.com/spreadsheets/d/([a-zA-Z0-9_-]+)#i', $raw_url, $m ) ) {
+		$sheet_id = $m[1];
+		if ( ! str_contains( $raw_url, 'output=csv' ) && ! str_contains( $raw_url, 'format=csv' ) ) {
+			$gid = '0';
+			if ( preg_match( '#gid=([0-9]+)#', $raw_url, $gm ) ) {
+				$gid = $gm[1];
+			}
+			$fetch_url = "https://docs.google.com/spreadsheets/d/{$sheet_id}/export?format=csv&gid={$gid}";
+		}
+	} elseif ( preg_match( '#drive\.google\.com/(?:file/d/|open\?id=)([a-zA-Z0-9_-]+)#i', $raw_url, $m ) ) {
+		$fetch_url = 'https://drive.google.com/uc?export=download&id=' . $m[1];
+	}
+
+	$csv_text = false;
+	if ( function_exists( 'curl_init' ) ) {
+		$ch = curl_init( $fetch_url );
+		curl_setopt_array( $ch, array(
+			CURLOPT_RETURNTRANSFER => true,
+			CURLOPT_FOLLOWLOCATION => true,
+			CURLOPT_MAXREDIRS      => 5,
+			CURLOPT_TIMEOUT        => 20,
+			CURLOPT_USERAGENT      => 'KenhBDS-3D-SheetSync/1.0',
+		) );
+		$resp = curl_exec( $ch );
+		$code = (int) curl_getinfo( $ch, CURLINFO_HTTP_CODE );
+		if ( 200 === $code && is_string( $resp ) ) {
+			$csv_text = $resp;
+		}
+	} else {
+		$ctx      = stream_context_create( array( 'http' => array( 'timeout' => 20, 'follow_location' => 1 ) ) );
+		$csv_text = @file_get_contents( $fetch_url, false, $ctx );
+	}
+
+	if ( false === $csv_text || '' === trim( $csv_text ) ) {
+		http_response_code( 502 );
+		echo json_encode( array( 'success' => false, 'message' => 'Không tải được dữ liệu từ link Driver/Sheets. Hãy kiểm tra quyền chia sẻ "Bất kỳ ai có đường liên kết đều có thể xem".' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	if ( preg_match( '/^\s*<!DOCTYPE|^\s*<html/i', $csv_text ) ) {
+		http_response_code( 422 );
+		echo json_encode( array( 'success' => false, 'message' => 'Link Google Drive/Sheets đang trả về trang HTML thay vì CSV (hãy dùng link Google Sheets công bố CSV hoặc file .csv trên Drive).' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	echo json_encode( array(
+		'success'      => true,
+		'resolved_url' => $fetch_url,
+		'csv'          => $csv_text,
+	), JSON_UNESCAPED_UNICODE );
+	exit;
+}
+
 http_response_code( 400 );
 echo json_encode( array( 'success' => false, 'message' => 'Action không hợp lệ.' ), JSON_UNESCAPED_UNICODE );
