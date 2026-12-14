@@ -4,76 +4,93 @@ import { ColorMode, MergedUnit } from '../types';
 import { getProductTypeColor, STATUS_META } from '../services/storageService';
 
 /**
- * Creates a crisp procedural architectural facade texture (windows, balconies, ground-floor vitrines).
+ * High-contrast 512x512 Neo-classical facade texture:
+ * Ivory limestone pilasters, crisp 5-story French balconies/windows, and sunlit ground-floor shopfront.
  */
 function createFacadeTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 256;
+  canvas.width = 512;
+  canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
 
-  // Base warm limestone / ivory plaster
-  ctx.fillStyle = '#f5f1e8';
-  ctx.fillRect(0, 0, 256, 256);
+  // Bright warm limestone base
+  ctx.fillStyle = '#fcfaf5';
+  ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle vertical pilasters
-  ctx.fillStyle = '#e7e0d2';
-  for (let x = 0; x < 256; x += 64) {
-    ctx.fillRect(x, 0, 6, 256);
+  // Corner & bay Neo-classical vertical pilasters
+  ctx.fillStyle = '#ece6d8';
+  for (let x = 0; x < 512; x += 128) {
+    ctx.fillRect(x, 0, 14, 512);
+    ctx.fillRect(x + 114, 0, 14, 512);
   }
 
-  // 4 upper residential/commercial floors
+  // 4 upper residential floors
   const floors = 4;
-  const upperHeight = 192;
-  const floorH = upperHeight / floors;
+  const upperH = 384;
+  const floorH = upperH / floors;
 
   for (let f = 0; f < floors; f++) {
     const fy = f * floorH;
-    // Floor cornice ledge
-    ctx.fillStyle = '#e2dcd0';
-    ctx.fillRect(0, fy + floorH - 5, 256, 5);
 
-    // 4 bays of windows per face
+    // Horizontal white molded slab ledge
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, fy + floorH - 8, 512, 6);
+    ctx.fillStyle = '#d6cfc2';
+    ctx.fillRect(0, fy + floorH - 2, 512, 2);
+
+    // 4 window bays per side
     for (let col = 0; col < 4; col++) {
-      const wx = col * 64 + 12;
-      const wy = fy + 8;
-      const ww = 40;
-      const wh = floorH - 16;
+      const wx = col * 128 + 26;
+      const wy = fy + 12;
+      const ww = 76;
+      const wh = floorH - 24;
 
-      // White window frame
+      // Crisp bright window surround
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(wx - 2, wy - 2, ww + 4, wh + 4);
+      ctx.fillRect(wx - 4, wy - 4, ww + 8, wh + 8);
 
-      // Glass gradient
+      // Glass interior gradient
       const grad = ctx.createLinearGradient(wx, wy, wx, wy + wh);
-      grad.addColorStop(0, '#1e3a5f');
-      grad.addColorStop(0.55, '#334155');
-      grad.addColorStop(1, '#0f172a');
+      grad.addColorStop(0, '#274059');
+      grad.addColorStop(0.5, '#1e293b');
+      grad.addColorStop(1, '#334155');
       ctx.fillStyle = grad;
       ctx.fillRect(wx, wy, ww, wh);
 
-      // Mullion + balcony bar
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillRect(wx + ww / 2 - 1, wy, 2, wh);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(wx - 1, wy + wh - 6, ww + 2, 2);
+      // Fine mullions
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(wx + ww / 2 - 1.5, wy, 3, wh);
+      ctx.fillRect(wx, wy + wh * 0.42, ww, 2);
+
+      // Dark wrought-iron balcony railing bottom third
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(wx - 2, wy + wh - 14, ww + 4, 2);
+      for (let bx = wx + 4; bx < wx + ww; bx += 10) {
+        ctx.fillRect(bx, wy + wh - 13, 2, 13);
+      }
     }
   }
 
-  // Ground floor commercial storefront (bottom 64px)
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(0, 192, 256, 64);
+  // Ground floor commercial storefront (bottom 128px)
+  ctx.fillStyle = '#e7e1d3';
+  ctx.fillRect(0, 384, 512, 128);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.fillRect(0, 384, 512, 6);
+
   for (let col = 0; col < 4; col++) {
-    const sx = col * 64 + 8;
-    const gGrad = ctx.createLinearGradient(sx, 200, sx, 252);
-    gGrad.addColorStop(0, '#0f172a');
+    const sx = col * 128 + 20;
+    const gGrad = ctx.createLinearGradient(sx, 398, sx, 500);
+    gGrad.addColorStop(0, '#1e293b');
     gGrad.addColorStop(1, '#475569');
     ctx.fillStyle = gGrad;
-    ctx.fillRect(sx, 200, 48, 52);
+    ctx.fillRect(sx, 398, 88, 102);
 
-    // Warm interior lighting hint
-    ctx.fillStyle = 'rgba(253, 230, 138, 0.28)';
-    ctx.fillRect(sx + 6, 208, 36, 36);
+    // Warm golden retail interior glow
+    ctx.fillStyle = 'rgba(254, 243, 199, 0.36)';
+    ctx.fillRect(sx + 10, 412, 68, 76);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(sx + 43, 398, 2, 102);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -85,52 +102,56 @@ function createFacadeTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Creates a unit 1x1x1 box with origin at bottom center (Z from 0 to 1)
- * and clean UV orientation so walls show vertical building facades.
+ * Unit 1x1x1 body box with base at Z=0 and top at Z=1.
  */
 function createUnitBodyGeometry(): THREE.BufferGeometry {
   const geom = new THREE.BoxGeometry(1, 1, 1);
-  // Rotate from Three's Y-up so height is Z-up while UVs point vertically
   geom.rotateX(Math.PI / 2);
   geom.translate(0, 0, 0.5);
   return geom;
 }
 
 /**
- * Creates a pitched gable architectural roof sitting from Z=0 to Z=1 across (-0.54..+0.54).
+ * White Neo-classical cornice collar (1.06 x 1.06 overhang) framing the Mansard roof base.
  */
-function createPitchedRoofGeometry(): THREE.BufferGeometry {
-  const hx = 0.54;
-  const hy = 0.54;
-  const rz = 1.0;
-  // Vertices for triangular gable roof along X-axis ridge (or Y-axis ridge)
+function createCorniceGeometry(): THREE.BufferGeometry {
+  const geom = new THREE.BoxGeometry(1.06, 1.06, 1.0);
+  geom.translate(0, 0, 0.5);
+  return geom;
+}
+
+/**
+ * Truncated Neo-classical Mansard roof frustum (Z=0..1, tapered from ±0.53 to ±0.34).
+ * Leaves a sunlit flat crown plateau + 4 bevelled slate slopes so every individual house reads clearly!
+ */
+function createMansardRoofGeometry(): THREE.BufferGeometry {
+  const b = 0.53;
+  const t = 0.34;
+  const z0 = 0.0;
+  const z1 = 1.0;
+
+  const p0 = [-b, -b, z0];
+  const p1 = [ b, -b, z0];
+  const p2 = [ b,  b, z0];
+  const p3 = [-b,  b, z0];
+
+  const q0 = [-t, -t, z1];
+  const q1 = [ t, -t, z1];
+  const q2 = [ t,  t, z1];
+  const q3 = [-t,  t, z1];
+
   const positions: number[] = [];
-  const pushTri = (a: number[], b: number[], c: number[]) => {
-    positions.push(...a, ...b, ...c);
+  const pushQuad = (a: number[], bPt: number[], c: number[], d: number[]) => {
+    positions.push(...a, ...bPt, ...c, ...a, ...c, ...d);
   };
 
-  // Ridge endpoints along X-axis at (-0.36..+0.36) -> slight hipped bevel looks great on both townhouses & villas!
-  const rx = 0.34;
-  const pBL = [-hx, -hy, 0];
-  const pBR = [ hx, -hy, 0];
-  const pTR = [ hx,  hy, 0];
-  const pTL = [-hx,  hy, 0];
-  const rL  = [-rx,  0, rz];
-  const rR  = [ rx,  0, rz];
-
-  // South slope
-  pushTri(pBL, pBR, rR);
-  pushTri(pBL, rR, rL);
-  // North slope
-  pushTri(pTR, pTL, rL);
-  pushTri(pTR, rL, rR);
-  // West hip
-  pushTri(pTL, pBL, rL);
-  // East hip
-  pushTri(pBR, pTR, rR);
-  // Bottom cap
-  pushTri(pBL, pTL, pTR);
-  pushTri(pBL, pTR, pBR);
+  // 4 sloped Mansard skirts
+  pushQuad(p0, p1, q1, q0); // South
+  pushQuad(p1, p2, q2, q1); // East
+  pushQuad(p2, p3, q3, q2); // North
+  pushQuad(p3, p0, q0, q3); // West
+  // Flat sunlit crown terrace
+  pushQuad(q0, q1, q2, q3);
 
   const geom = new THREE.BufferGeometry();
   geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
@@ -146,6 +167,7 @@ interface PlacedInstance {
   depthM: number;
   baseM: number;
   bodyHeightM: number;
+  corniceHeightM: number;
   roofHeightM: number;
   angleRad: number;
 }
@@ -161,6 +183,7 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
   private renderer: THREE.WebGLRenderer | null = null;
 
   private bodiesMesh: THREE.InstancedMesh | null = null;
+  private corniceMesh: THREE.InstancedMesh | null = null;
   private roofsMesh: THREE.InstancedMesh | null = null;
   private facadeTex: THREE.CanvasTexture | null = null;
 
@@ -175,7 +198,7 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
   private filteredCodes = new Set<string>();
   private selectedCode: string | null = null;
   private hoveredCode: string | null = null;
-  private colorMode: ColorMode = 'type';
+  private colorMode: ColorMode = 'arch';
   private maxFloorByBuilding = new Map<string, number>();
   private visible = true;
 
@@ -207,15 +230,15 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
   onAdd(map: maplibregl.Map, gl: WebGLRenderingContext) {
     this.map = map;
 
-    const hemi = new THREE.HemisphereLight(0xf8fafc, 0x94a3b8, 0.95);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.15);
     this.scene.add(hemi);
 
-    const sun = new THREE.DirectionalLight(0xfff7ed, 1.05);
-    sun.position.set(120, -90, 220);
+    const sun = new THREE.DirectionalLight(0xfffaf0, 0.95);
+    sun.position.set(140, -110, 260);
     this.scene.add(sun);
 
     const fill = new THREE.DirectionalLight(0xe0f2fe, 0.45);
-    fill.position.set(-140, 110, 120);
+    fill.position.set(-140, 120, 140);
     this.scene.add(fill);
 
     this.facadeTex = createFacadeTexture();
@@ -239,18 +262,16 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
   }
 
   private clearMeshes() {
-    if (this.bodiesMesh) {
-      this.scene.remove(this.bodiesMesh);
-      this.bodiesMesh.geometry.dispose();
-      (this.bodiesMesh.material as THREE.Material).dispose();
-      this.bodiesMesh = null;
-    }
-    if (this.roofsMesh) {
-      this.scene.remove(this.roofsMesh);
-      this.roofsMesh.geometry.dispose();
-      (this.roofsMesh.material as THREE.Material).dispose();
-      this.roofsMesh = null;
-    }
+    [this.bodiesMesh, this.corniceMesh, this.roofsMesh].forEach((mesh) => {
+      if (mesh) {
+        this.scene.remove(mesh);
+        mesh.geometry.dispose();
+        (mesh.material as THREE.Material).dispose();
+      }
+    });
+    this.bodiesMesh = null;
+    this.corniceMesh = null;
+    this.roofsMesh = null;
   }
 
   public setUnits(units: MergedUnit[], centerLngLat: [number, number]) {
@@ -266,17 +287,16 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
       this.unitIndexByCode.set(u.code, idx);
       const m = maplibregl.MercatorCoordinate.fromLngLat(u.center, 0);
       const xMeters = (m.x - this.originMerc.x) / this.meterScale;
-      // Since local +Y is North and Mercator Y increases South:
       const yMeters = (this.originMerc.y - m.y) / this.meterScale;
 
       const totalH = Math.max(4, u.height - u.base_height);
       const isHighRise = u.height > 26 || (this.maxFloorByBuilding.get(u.building) || 1) > 1;
-      const roofH = isHighRise ? Math.min(2.2, totalH * 0.14) : Math.min(3.4, totalH * 0.24);
-      const bodyH = Math.max(2.5, totalH - roofH);
+      const corniceH = isHighRise ? 0.35 : 0.45;
+      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(2.1, totalH * 0.18);
+      const bodyH = Math.max(2.5, totalH - roofH - corniceH);
 
-      const widthM = u.lot_width_m && u.lot_width_m > 0 ? u.lot_width_m : 6.0;
-      const depthM = u.lot_depth_m && u.lot_depth_m > 0 ? u.lot_depth_m : 14.0;
-      // Positive CSS clockwise angle_deg maps to negative rotation around +Z North-up
+      const widthM = u.lot_width_m && u.lot_width_m > 0 ? u.lot_width_m : 5.0;
+      const depthM = u.lot_depth_m && u.lot_depth_m > 0 ? u.lot_depth_m : 8.6;
       const angleRad = -((u.angle_deg || 0) * Math.PI) / 180;
 
       return {
@@ -287,6 +307,7 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
         depthM,
         baseM: u.base_height || 0,
         bodyHeightM: bodyH,
+        corniceHeightM: corniceH,
         roofHeightM: roofH,
         angleRad,
       };
@@ -302,26 +323,33 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
     const count = this.instances.length;
     if (count === 0) return;
 
-    const bodyGeom = createUnitBodyGeometry();
     const bodyMat = new THREE.MeshLambertMaterial({
       map: this.facadeTex,
       color: 0xffffff,
       side: THREE.DoubleSide,
     });
-    this.bodiesMesh = new THREE.InstancedMesh(bodyGeom, bodyMat, count);
+    this.bodiesMesh = new THREE.InstancedMesh(createUnitBodyGeometry(), bodyMat, count);
     this.bodiesMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.bodiesMesh.frustumCulled = false;
 
-    const roofGeom = createPitchedRoofGeometry();
+    const corniceMat = new THREE.MeshLambertMaterial({
+      color: 0xffffff,
+      side: THREE.DoubleSide,
+    });
+    this.corniceMesh = new THREE.InstancedMesh(createCorniceGeometry(), corniceMat, count);
+    this.corniceMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.corniceMesh.frustumCulled = false;
+
     const roofMat = new THREE.MeshLambertMaterial({
       color: 0xffffff,
       side: THREE.DoubleSide,
     });
-    this.roofsMesh = new THREE.InstancedMesh(roofGeom, roofMat, count);
+    this.roofsMesh = new THREE.InstancedMesh(createMansardRoofGeometry(), roofMat, count);
     this.roofsMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     this.roofsMesh.frustumCulled = false;
 
     this.scene.add(this.bodiesMesh);
+    this.scene.add(this.corniceMesh);
     this.scene.add(this.roofsMesh);
     this.applyAppearance();
   }
@@ -339,30 +367,37 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
     this.applyAppearance();
   }
 
-  private getRoofColor(unit: MergedUnit, isSelected: boolean, isHovered: boolean, dimmed: boolean): THREE.Color {
+  private getRoofColor(
+    unit: MergedUnit,
+    idx: number,
+    isSelected: boolean,
+    isHovered: boolean,
+    dimmed: boolean
+  ): THREE.Color {
     if (isSelected) return new THREE.Color('#dc2626');
-    if (isHovered) return new THREE.Color('#3b82f6');
+    if (isHovered) return new THREE.Color('#2563eb');
 
-    let hex = '#334155';
+    let hex = '#475569';
     if (this.colorMode === 'type') {
       hex = getProductTypeColor(unit.type);
     } else if (this.colorMode === 'status') {
       hex = STATUS_META[unit.status].color;
     } else {
+      // Neo-classical slate blue-charcoal variation between Variant A & B so every house reads crisply
       const t = unit.type.toLowerCase();
-      if (t.includes('shophouse')) hex = '#2f3640';
-      else if (t.includes('biệt thự')) hex = '#3b4252';
-      else hex = '#383d47';
+      if (t.includes('shophouse')) hex = idx % 2 === 0 ? '#334155' : '#3e4c5e';
+      else if (t.includes('biệt thự')) hex = idx % 2 === 0 ? '#475569' : '#57534e';
+      else hex = idx % 2 === 0 ? '#4b5563' : '#5b6575';
     }
     const c = new THREE.Color(hex);
     if (dimmed) {
-      c.lerp(new THREE.Color('#cbd5e1'), 0.72);
+      c.lerp(new THREE.Color('#cbd5e1'), 0.65);
     }
     return c;
   }
 
   private applyAppearance() {
-    if (!this.bodiesMesh || !this.roofsMesh) return;
+    if (!this.bodiesMesh || !this.corniceMesh || !this.roofsMesh) return;
 
     const selectedInst = this.selectedCode
       ? this.instances[this.unitIndexByCode.get(this.selectedCode) ?? -1]
@@ -388,24 +423,32 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
 
       if (!visibleByFilter || !visibleByFloorCut) {
         this.bodiesMesh.setMatrixAt(i, zeroScale);
+        this.corniceMesh.setMatrixAt(i, zeroScale);
         this.roofsMesh.setMatrixAt(i, zeroScale);
         continue;
       }
 
-      const boost = isSelected ? 1.06 : isHovered ? 1.03 : 1.0;
+      const boost = isSelected ? 1.07 : isHovered ? 1.03 : 1.0;
 
-      // Body transform
+      // 1. Body
       dummy.position.set(inst.xMeters, inst.yMeters, inst.baseM);
       dummy.rotation.set(0, 0, inst.angleRad);
       dummy.scale.set(inst.widthM * boost, inst.depthM * boost, inst.bodyHeightM * boost);
       dummy.updateMatrix();
       this.bodiesMesh.setMatrixAt(i, dummy.matrix);
 
-      // Roof transform
+      // 2. White Neo-classical eave/cornice collar
+      dummy.position.set(inst.xMeters, inst.yMeters, inst.baseM + inst.bodyHeightM * boost);
+      dummy.rotation.set(0, 0, inst.angleRad);
+      dummy.scale.set(inst.widthM * boost, inst.depthM * boost, inst.corniceHeightM * boost);
+      dummy.updateMatrix();
+      this.corniceMesh.setMatrixAt(i, dummy.matrix);
+
+      // 3. Truncated Mansard roof
       dummy.position.set(
         inst.xMeters,
         inst.yMeters,
-        inst.baseM + inst.bodyHeightM * boost
+        inst.baseM + (inst.bodyHeightM + inst.corniceHeightM) * boost
       );
       dummy.rotation.set(0, 0, inst.angleRad);
       dummy.scale.set(inst.widthM * boost, inst.depthM * boost, inst.roofHeightM * boost);
@@ -414,21 +457,30 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
 
       const dimmed = Boolean(this.selectedCode) && !isSelected;
       const bodyColor = isSelected
-        ? new THREE.Color('#fff1f2')
+        ? new THREE.Color('#ffe4e6')
         : isHovered
         ? new THREE.Color('#dbeafe')
         : dimmed
-        ? new THREE.Color('#94a3b8')
-        : new THREE.Color('#faf7f0');
+        ? new THREE.Color('#cbd5e1')
+        : new THREE.Color(i % 2 === 0 ? '#ffffff' : '#f1ede4');
       this.bodiesMesh.setColorAt(i, bodyColor);
 
-      const roofColor = this.getRoofColor(inst.unit, isSelected, isHovered, dimmed);
+      const corniceColor = isSelected
+        ? new THREE.Color('#fecaca')
+        : dimmed
+        ? new THREE.Color('#cbd5e1')
+        : new THREE.Color('#ffffff');
+      this.corniceMesh.setColorAt(i, corniceColor);
+
+      const roofColor = this.getRoofColor(inst.unit, i, isSelected, isHovered, dimmed);
       this.roofsMesh.setColorAt(i, roofColor);
     }
 
     this.bodiesMesh.instanceMatrix.needsUpdate = true;
+    this.corniceMesh.instanceMatrix.needsUpdate = true;
     this.roofsMesh.instanceMatrix.needsUpdate = true;
     if (this.bodiesMesh.instanceColor) this.bodiesMesh.instanceColor.needsUpdate = true;
+    if (this.corniceMesh.instanceColor) this.corniceMesh.instanceColor.needsUpdate = true;
     if (this.roofsMesh.instanceColor) this.roofsMesh.instanceColor.needsUpdate = true;
 
     this.map?.triggerRepaint();
