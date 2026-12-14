@@ -4,36 +4,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "A1-SH-01",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
+                "code": "CT1-T07",
+                "building": "Cao tầng - Tháp CT1",
+                "type": "Căn hộ Cao tầng",
                 "floor": 1,
                 "base_height": 0,
-                "height": 18
+                "height": 21
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0694132,
-                            21.2164006
+                            106.0550727,
+                            21.2166446
                         ],
                         [
-                            106.0695868,
-                            21.2164006
+                            106.0556184,
+                            21.2166393
                         ],
                         [
-                            106.0695868,
-                            21.2165994
+                            106.0556381,
+                            21.2160926
                         ],
                         [
-                            106.0694132,
-                            21.2165994
+                            106.0550924,
+                            21.216098
                         ],
                         [
-                            106.0694132,
-                            21.2164006
+                            106.0550727,
+                            21.2166446
                         ]
                     ]
                 ]
@@ -42,1024 +42,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "A1-SH-02",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0696532,
-                            21.2164006
-                        ],
-                        [
-                            106.0698268,
-                            21.2164006
-                        ],
-                        [
-                            106.0698268,
-                            21.2165994
-                        ],
-                        [
-                            106.0696532,
-                            21.2165994
-                        ],
-                        [
-                            106.0696532,
-                            21.2164006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-03",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0698932,
-                            21.2164006
-                        ],
-                        [
-                            106.0700668,
-                            21.2164006
-                        ],
-                        [
-                            106.0700668,
-                            21.2165994
-                        ],
-                        [
-                            106.0698932,
-                            21.2165994
-                        ],
-                        [
-                            106.0698932,
-                            21.2164006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-04",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0701332,
-                            21.2164006
-                        ],
-                        [
-                            106.0703068,
-                            21.2164006
-                        ],
-                        [
-                            106.0703068,
-                            21.2165994
-                        ],
-                        [
-                            106.0701332,
-                            21.2165994
-                        ],
-                        [
-                            106.0701332,
-                            21.2164006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-05",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0703732,
-                            21.2164006
-                        ],
-                        [
-                            106.0705468,
-                            21.2164006
-                        ],
-                        [
-                            106.0705468,
-                            21.2165994
-                        ],
-                        [
-                            106.0703732,
-                            21.2165994
-                        ],
-                        [
-                            106.0703732,
-                            21.2164006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-06",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0706132,
-                            21.2164006
-                        ],
-                        [
-                            106.0707868,
-                            21.2164006
-                        ],
-                        [
-                            106.0707868,
-                            21.2165994
-                        ],
-                        [
-                            106.0706132,
-                            21.2165994
-                        ],
-                        [
-                            106.0706132,
-                            21.2164006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-07",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0694132,
-                            21.2167006
-                        ],
-                        [
-                            106.0695868,
-                            21.2167006
-                        ],
-                        [
-                            106.0695868,
-                            21.2168994
-                        ],
-                        [
-                            106.0694132,
-                            21.2168994
-                        ],
-                        [
-                            106.0694132,
-                            21.2167006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-08",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0696532,
-                            21.2167006
-                        ],
-                        [
-                            106.0698268,
-                            21.2167006
-                        ],
-                        [
-                            106.0698268,
-                            21.2168994
-                        ],
-                        [
-                            106.0696532,
-                            21.2168994
-                        ],
-                        [
-                            106.0696532,
-                            21.2167006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-09",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0698932,
-                            21.2167006
-                        ],
-                        [
-                            106.0700668,
-                            21.2167006
-                        ],
-                        [
-                            106.0700668,
-                            21.2168994
-                        ],
-                        [
-                            106.0698932,
-                            21.2168994
-                        ],
-                        [
-                            106.0698932,
-                            21.2167006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-10",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0701332,
-                            21.2167006
-                        ],
-                        [
-                            106.0703068,
-                            21.2167006
-                        ],
-                        [
-                            106.0703068,
-                            21.2168994
-                        ],
-                        [
-                            106.0701332,
-                            21.2168994
-                        ],
-                        [
-                            106.0701332,
-                            21.2167006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-11",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0703732,
-                            21.2167006
-                        ],
-                        [
-                            106.0705468,
-                            21.2167006
-                        ],
-                        [
-                            106.0705468,
-                            21.2168994
-                        ],
-                        [
-                            106.0703732,
-                            21.2168994
-                        ],
-                        [
-                            106.0703732,
-                            21.2167006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A1-SH-12",
-                "building": "Phân khu A1 - Thời Đại",
-                "type": "Shophouse",
-                "floor": 1,
-                "base_height": 0,
-                "height": 18
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0706132,
-                            21.2167006
-                        ],
-                        [
-                            106.0707868,
-                            21.2167006
-                        ],
-                        [
-                            106.0707868,
-                            21.2168994
-                        ],
-                        [
-                            106.0706132,
-                            21.2168994
-                        ],
-                        [
-                            106.0706132,
-                            21.2167006
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-LK-01",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Liền kề",
-                "floor": 1,
-                "base_height": 0,
-                "height": 16
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0717132,
-                            21.2177097
-                        ],
-                        [
-                            106.0718868,
-                            21.2177097
-                        ],
-                        [
-                            106.0718868,
-                            21.2178903
-                        ],
-                        [
-                            106.0717132,
-                            21.2178903
-                        ],
-                        [
-                            106.0717132,
-                            21.2177097
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-LK-02",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Liền kề",
-                "floor": 1,
-                "base_height": 0,
-                "height": 16
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0720132,
-                            21.2177097
-                        ],
-                        [
-                            106.0721868,
-                            21.2177097
-                        ],
-                        [
-                            106.0721868,
-                            21.2178903
-                        ],
-                        [
-                            106.0720132,
-                            21.2178903
-                        ],
-                        [
-                            106.0720132,
-                            21.2177097
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-LK-03",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Liền kề",
-                "floor": 1,
-                "base_height": 0,
-                "height": 16
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0723132,
-                            21.2177097
-                        ],
-                        [
-                            106.0724868,
-                            21.2177097
-                        ],
-                        [
-                            106.0724868,
-                            21.2178903
-                        ],
-                        [
-                            106.0723132,
-                            21.2178903
-                        ],
-                        [
-                            106.0723132,
-                            21.2177097
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-LK-04",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Liền kề",
-                "floor": 1,
-                "base_height": 0,
-                "height": 16
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0726132,
-                            21.2177097
-                        ],
-                        [
-                            106.0727868,
-                            21.2177097
-                        ],
-                        [
-                            106.0727868,
-                            21.2178903
-                        ],
-                        [
-                            106.0726132,
-                            21.2178903
-                        ],
-                        [
-                            106.0726132,
-                            21.2177097
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-LK-05",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Liền kề",
-                "floor": 1,
-                "base_height": 0,
-                "height": 16
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0729132,
-                            21.2177097
-                        ],
-                        [
-                            106.0730868,
-                            21.2177097
-                        ],
-                        [
-                            106.0730868,
-                            21.2178903
-                        ],
-                        [
-                            106.0729132,
-                            21.2178903
-                        ],
-                        [
-                            106.0729132,
-                            21.2177097
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-LK-06",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Liền kề",
-                "floor": 1,
-                "base_height": 0,
-                "height": 16
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0732132,
-                            21.2177097
-                        ],
-                        [
-                            106.0733868,
-                            21.2177097
-                        ],
-                        [
-                            106.0733868,
-                            21.2178903
-                        ],
-                        [
-                            106.0732132,
-                            21.2178903
-                        ],
-                        [
-                            106.0732132,
-                            21.2177097
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-BT-01",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Biệt thự",
-                "floor": 1,
-                "base_height": 0,
-                "height": 14
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0716843,
-                            21.2180426
-                        ],
-                        [
-                            106.0719157,
-                            21.2180426
-                        ],
-                        [
-                            106.0719157,
-                            21.2182774
-                        ],
-                        [
-                            106.0716843,
-                            21.2182774
-                        ],
-                        [
-                            106.0716843,
-                            21.2180426
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-BT-02",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Biệt thự",
-                "floor": 1,
-                "base_height": 0,
-                "height": 14
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0719843,
-                            21.2180426
-                        ],
-                        [
-                            106.0722157,
-                            21.2180426
-                        ],
-                        [
-                            106.0722157,
-                            21.2182774
-                        ],
-                        [
-                            106.0719843,
-                            21.2182774
-                        ],
-                        [
-                            106.0719843,
-                            21.2180426
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-BT-03",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Biệt thự",
-                "floor": 1,
-                "base_height": 0,
-                "height": 14
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0722843,
-                            21.2180426
-                        ],
-                        [
-                            106.0725157,
-                            21.2180426
-                        ],
-                        [
-                            106.0725157,
-                            21.2182774
-                        ],
-                        [
-                            106.0722843,
-                            21.2182774
-                        ],
-                        [
-                            106.0722843,
-                            21.2180426
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-BT-04",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Biệt thự",
-                "floor": 1,
-                "base_height": 0,
-                "height": 14
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0725843,
-                            21.2180426
-                        ],
-                        [
-                            106.0728157,
-                            21.2180426
-                        ],
-                        [
-                            106.0728157,
-                            21.2182774
-                        ],
-                        [
-                            106.0725843,
-                            21.2182774
-                        ],
-                        [
-                            106.0725843,
-                            21.2180426
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-BT-05",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Biệt thự",
-                "floor": 1,
-                "base_height": 0,
-                "height": 14
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0728843,
-                            21.2180426
-                        ],
-                        [
-                            106.0731157,
-                            21.2180426
-                        ],
-                        [
-                            106.0731157,
-                            21.2182774
-                        ],
-                        [
-                            106.0728843,
-                            21.2182774
-                        ],
-                        [
-                            106.0728843,
-                            21.2180426
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "A2-BT-06",
-                "building": "Phân khu A2 - Sinh Thái",
-                "type": "Biệt thự",
-                "floor": 1,
-                "base_height": 0,
-                "height": 14
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0731843,
-                            21.2180426
-                        ],
-                        [
-                            106.0734157,
-                            21.2180426
-                        ],
-                        [
-                            106.0734157,
-                            21.2182774
-                        ],
-                        [
-                            106.0731843,
-                            21.2182774
-                        ],
-                        [
-                            106.0731843,
-                            21.2180426
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "T01-0101",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 2PN",
-                "floor": 1,
-                "base_height": 0,
-                "height": 4.2
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0704836,
-                            21.2151826
-                        ],
-                        [
-                            106.0706764,
-                            21.2151826
-                        ],
-                        [
-                            106.0706764,
-                            21.2154174
-                        ],
-                        [
-                            106.0704836,
-                            21.2154174
-                        ],
-                        [
-                            106.0704836,
-                            21.2151826
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "T01-0102",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 1PN+",
-                "floor": 1,
-                "base_height": 0,
-                "height": 4.2
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0707036,
-                            21.2151826
-                        ],
-                        [
-                            106.0708964,
-                            21.2151826
-                        ],
-                        [
-                            106.0708964,
-                            21.2154174
-                        ],
-                        [
-                            106.0707036,
-                            21.2154174
-                        ],
-                        [
-                            106.0707036,
-                            21.2151826
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "T01-0103",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 3PN",
-                "floor": 1,
-                "base_height": 0,
-                "height": 4.2
-            },
-            "geometry": {
-                "type": "Polygon",
-                "coordinates": [
-                    [
-                        [
-                            106.0709236,
-                            21.2151826
-                        ],
-                        [
-                            106.0711164,
-                            21.2151826
-                        ],
-                        [
-                            106.0711164,
-                            21.2154174
-                        ],
-                        [
-                            106.0709236,
-                            21.2154174
-                        ],
-                        [
-                            106.0709236,
-                            21.2151826
-                        ]
-                    ]
-                ]
-            }
-        },
-        {
-            "type": "Feature",
-            "properties": {
-                "code": "T01-0201",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 2PN",
+                "code": "CT1-T14",
+                "building": "Cao tầng - Tháp CT1",
+                "type": "Căn hộ Cao tầng",
                 "floor": 2,
-                "base_height": 4.5,
-                "height": 8.7
+                "base_height": 22,
+                "height": 43
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0550727,
+                            21.2166446
                         ],
                         [
-                            106.0706764,
-                            21.2151826
+                            106.0556184,
+                            21.2166393
                         ],
                         [
-                            106.0706764,
-                            21.2154174
+                            106.0556381,
+                            21.2160926
                         ],
                         [
-                            106.0704836,
-                            21.2154174
+                            106.0550924,
+                            21.216098
                         ],
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0550727,
+                            21.2166446
                         ]
                     ]
                 ]
@@ -1068,36 +80,150 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0202",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 1PN+",
+                "code": "CT1-T21",
+                "building": "Cao tầng - Tháp CT1",
+                "type": "Căn hộ Cao tầng",
+                "floor": 3,
+                "base_height": 44,
+                "height": 65
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0550727,
+                            21.2166446
+                        ],
+                        [
+                            106.0556184,
+                            21.2166393
+                        ],
+                        [
+                            106.0556381,
+                            21.2160926
+                        ],
+                        [
+                            106.0550924,
+                            21.216098
+                        ],
+                        [
+                            106.0550727,
+                            21.2166446
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT1-T28",
+                "building": "Cao tầng - Tháp CT1",
+                "type": "Penthouse / Duplex",
+                "floor": 4,
+                "base_height": 66,
+                "height": 87
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0550727,
+                            21.2166446
+                        ],
+                        [
+                            106.0556184,
+                            21.2166393
+                        ],
+                        [
+                            106.0556381,
+                            21.2160926
+                        ],
+                        [
+                            106.0550924,
+                            21.216098
+                        ],
+                        [
+                            106.0550727,
+                            21.2166446
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT2-T07",
+                "building": "Cao tầng - Tháp CT2",
+                "type": "Căn hộ Cao tầng",
+                "floor": 1,
+                "base_height": 0,
+                "height": 21
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0551023,
+                            21.2158247
+                        ],
+                        [
+                            106.055648,
+                            21.2158193
+                        ],
+                        [
+                            106.0556677,
+                            21.2152726
+                        ],
+                        [
+                            106.055122,
+                            21.215278
+                        ],
+                        [
+                            106.0551023,
+                            21.2158247
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT2-T14",
+                "building": "Cao tầng - Tháp CT2",
+                "type": "Căn hộ Cao tầng",
                 "floor": 2,
-                "base_height": 4.5,
-                "height": 8.7
+                "base_height": 22,
+                "height": 43
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0551023,
+                            21.2158247
                         ],
                         [
-                            106.0708964,
-                            21.2151826
+                            106.055648,
+                            21.2158193
                         ],
                         [
-                            106.0708964,
-                            21.2154174
+                            106.0556677,
+                            21.2152726
                         ],
                         [
-                            106.0707036,
-                            21.2154174
+                            106.055122,
+                            21.215278
                         ],
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0551023,
+                            21.2158247
                         ]
                     ]
                 ]
@@ -1106,36 +232,150 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0203",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 3PN",
+                "code": "CT2-T21",
+                "building": "Cao tầng - Tháp CT2",
+                "type": "Căn hộ Cao tầng",
+                "floor": 3,
+                "base_height": 44,
+                "height": 65
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0551023,
+                            21.2158247
+                        ],
+                        [
+                            106.055648,
+                            21.2158193
+                        ],
+                        [
+                            106.0556677,
+                            21.2152726
+                        ],
+                        [
+                            106.055122,
+                            21.215278
+                        ],
+                        [
+                            106.0551023,
+                            21.2158247
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT2-T28",
+                "building": "Cao tầng - Tháp CT2",
+                "type": "Penthouse / Duplex",
+                "floor": 4,
+                "base_height": 66,
+                "height": 87
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0551023,
+                            21.2158247
+                        ],
+                        [
+                            106.055648,
+                            21.2158193
+                        ],
+                        [
+                            106.0556677,
+                            21.2152726
+                        ],
+                        [
+                            106.055122,
+                            21.215278
+                        ],
+                        [
+                            106.0551023,
+                            21.2158247
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT3-T07",
+                "building": "Cao tầng - Tháp CT3",
+                "type": "Căn hộ Cao tầng",
+                "floor": 1,
+                "base_height": 0,
+                "height": 21
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0551318,
+                            21.2150047
+                        ],
+                        [
+                            106.0556775,
+                            21.2149993
+                        ],
+                        [
+                            106.0556972,
+                            21.2144527
+                        ],
+                        [
+                            106.0551515,
+                            21.214458
+                        ],
+                        [
+                            106.0551318,
+                            21.2150047
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT3-T14",
+                "building": "Cao tầng - Tháp CT3",
+                "type": "Căn hộ Cao tầng",
                 "floor": 2,
-                "base_height": 4.5,
-                "height": 8.7
+                "base_height": 22,
+                "height": 43
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0551318,
+                            21.2150047
                         ],
                         [
-                            106.0711164,
-                            21.2151826
+                            106.0556775,
+                            21.2149993
                         ],
                         [
-                            106.0711164,
-                            21.2154174
+                            106.0556972,
+                            21.2144527
                         ],
                         [
-                            106.0709236,
-                            21.2154174
+                            106.0551515,
+                            21.214458
                         ],
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0551318,
+                            21.2150047
                         ]
                     ]
                 ]
@@ -1144,36 +384,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0301",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 2PN",
+                "code": "CT3-T21",
+                "building": "Cao tầng - Tháp CT3",
+                "type": "Căn hộ Cao tầng",
                 "floor": 3,
-                "base_height": 9,
-                "height": 13.2
+                "base_height": 44,
+                "height": 65
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0551318,
+                            21.2150047
                         ],
                         [
-                            106.0706764,
-                            21.2151826
+                            106.0556775,
+                            21.2149993
                         ],
                         [
-                            106.0706764,
-                            21.2154174
+                            106.0556972,
+                            21.2144527
                         ],
                         [
-                            106.0704836,
-                            21.2154174
+                            106.0551515,
+                            21.214458
                         ],
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0551318,
+                            21.2150047
                         ]
                     ]
                 ]
@@ -1182,36 +422,150 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0302",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 1PN+",
+                "code": "CT3-T28",
+                "building": "Cao tầng - Tháp CT3",
+                "type": "Penthouse / Duplex",
+                "floor": 4,
+                "base_height": 66,
+                "height": 87
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0551318,
+                            21.2150047
+                        ],
+                        [
+                            106.0556775,
+                            21.2149993
+                        ],
+                        [
+                            106.0556972,
+                            21.2144527
+                        ],
+                        [
+                            106.0551515,
+                            21.214458
+                        ],
+                        [
+                            106.0551318,
+                            21.2150047
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT4-T07",
+                "building": "Cao tầng - Tháp CT4",
+                "type": "Căn hộ Cao tầng",
+                "floor": 1,
+                "base_height": 0,
+                "height": 21
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0571563,
+                            21.2166241
+                        ],
+                        [
+                            106.057702,
+                            21.2166187
+                        ],
+                        [
+                            106.0577217,
+                            21.2160721
+                        ],
+                        [
+                            106.057176,
+                            21.2160775
+                        ],
+                        [
+                            106.0571563,
+                            21.2166241
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT4-T14",
+                "building": "Cao tầng - Tháp CT4",
+                "type": "Căn hộ Cao tầng",
+                "floor": 2,
+                "base_height": 22,
+                "height": 43
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0571563,
+                            21.2166241
+                        ],
+                        [
+                            106.057702,
+                            21.2166187
+                        ],
+                        [
+                            106.0577217,
+                            21.2160721
+                        ],
+                        [
+                            106.057176,
+                            21.2160775
+                        ],
+                        [
+                            106.0571563,
+                            21.2166241
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT4-T21",
+                "building": "Cao tầng - Tháp CT4",
+                "type": "Căn hộ Cao tầng",
                 "floor": 3,
-                "base_height": 9,
-                "height": 13.2
+                "base_height": 44,
+                "height": 65
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0571563,
+                            21.2166241
                         ],
                         [
-                            106.0708964,
-                            21.2151826
+                            106.057702,
+                            21.2166187
                         ],
                         [
-                            106.0708964,
-                            21.2154174
+                            106.0577217,
+                            21.2160721
                         ],
                         [
-                            106.0707036,
-                            21.2154174
+                            106.057176,
+                            21.2160775
                         ],
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0571563,
+                            21.2166241
                         ]
                     ]
                 ]
@@ -1220,36 +574,150 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0303",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 3PN",
+                "code": "CT4-T28",
+                "building": "Cao tầng - Tháp CT4",
+                "type": "Penthouse / Duplex",
+                "floor": 4,
+                "base_height": 66,
+                "height": 87
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0571563,
+                            21.2166241
+                        ],
+                        [
+                            106.057702,
+                            21.2166187
+                        ],
+                        [
+                            106.0577217,
+                            21.2160721
+                        ],
+                        [
+                            106.057176,
+                            21.2160775
+                        ],
+                        [
+                            106.0571563,
+                            21.2166241
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT5-T07",
+                "building": "Cao tầng - Tháp CT5",
+                "type": "Căn hộ Cao tầng",
+                "floor": 1,
+                "base_height": 0,
+                "height": 21
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0571859,
+                            21.2158041
+                        ],
+                        [
+                            106.0577316,
+                            21.2157988
+                        ],
+                        [
+                            106.0577513,
+                            21.2152521
+                        ],
+                        [
+                            106.0572056,
+                            21.2152575
+                        ],
+                        [
+                            106.0571859,
+                            21.2158041
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT5-T14",
+                "building": "Cao tầng - Tháp CT5",
+                "type": "Căn hộ Cao tầng",
+                "floor": 2,
+                "base_height": 22,
+                "height": 43
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0571859,
+                            21.2158041
+                        ],
+                        [
+                            106.0577316,
+                            21.2157988
+                        ],
+                        [
+                            106.0577513,
+                            21.2152521
+                        ],
+                        [
+                            106.0572056,
+                            21.2152575
+                        ],
+                        [
+                            106.0571859,
+                            21.2158041
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT5-T21",
+                "building": "Cao tầng - Tháp CT5",
+                "type": "Căn hộ Cao tầng",
                 "floor": 3,
-                "base_height": 9,
-                "height": 13.2
+                "base_height": 44,
+                "height": 65
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0571859,
+                            21.2158041
                         ],
                         [
-                            106.0711164,
-                            21.2151826
+                            106.0577316,
+                            21.2157988
                         ],
                         [
-                            106.0711164,
-                            21.2154174
+                            106.0577513,
+                            21.2152521
                         ],
                         [
-                            106.0709236,
-                            21.2154174
+                            106.0572056,
+                            21.2152575
                         ],
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0571859,
+                            21.2158041
                         ]
                     ]
                 ]
@@ -1258,36 +726,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0401",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 2PN",
+                "code": "CT5-T28",
+                "building": "Cao tầng - Tháp CT5",
+                "type": "Penthouse / Duplex",
                 "floor": 4,
-                "base_height": 13.5,
-                "height": 17.7
+                "base_height": 66,
+                "height": 87
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0571859,
+                            21.2158041
                         ],
                         [
-                            106.0706764,
-                            21.2151826
+                            106.0577316,
+                            21.2157988
                         ],
                         [
-                            106.0706764,
-                            21.2154174
+                            106.0577513,
+                            21.2152521
                         ],
                         [
-                            106.0704836,
-                            21.2154174
+                            106.0572056,
+                            21.2152575
                         ],
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0571859,
+                            21.2158041
                         ]
                     ]
                 ]
@@ -1296,36 +764,150 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0402",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 1PN+",
+                "code": "CT6-T07",
+                "building": "Cao tầng - Tháp CT6",
+                "type": "Căn hộ Cao tầng",
+                "floor": 1,
+                "base_height": 0,
+                "height": 21
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0572154,
+                            21.2149842
+                        ],
+                        [
+                            106.0577611,
+                            21.2149788
+                        ],
+                        [
+                            106.0577808,
+                            21.2144322
+                        ],
+                        [
+                            106.0572351,
+                            21.2144375
+                        ],
+                        [
+                            106.0572154,
+                            21.2149842
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT6-T14",
+                "building": "Cao tầng - Tháp CT6",
+                "type": "Căn hộ Cao tầng",
+                "floor": 2,
+                "base_height": 22,
+                "height": 43
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0572154,
+                            21.2149842
+                        ],
+                        [
+                            106.0577611,
+                            21.2149788
+                        ],
+                        [
+                            106.0577808,
+                            21.2144322
+                        ],
+                        [
+                            106.0572351,
+                            21.2144375
+                        ],
+                        [
+                            106.0572154,
+                            21.2149842
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT6-T21",
+                "building": "Cao tầng - Tháp CT6",
+                "type": "Căn hộ Cao tầng",
+                "floor": 3,
+                "base_height": 44,
+                "height": 65
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0572154,
+                            21.2149842
+                        ],
+                        [
+                            106.0577611,
+                            21.2149788
+                        ],
+                        [
+                            106.0577808,
+                            21.2144322
+                        ],
+                        [
+                            106.0572351,
+                            21.2144375
+                        ],
+                        [
+                            106.0572154,
+                            21.2149842
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "CT6-T28",
+                "building": "Cao tầng - Tháp CT6",
+                "type": "Penthouse / Duplex",
                 "floor": 4,
-                "base_height": 13.5,
-                "height": 17.7
+                "base_height": 66,
+                "height": 87
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0572154,
+                            21.2149842
                         ],
                         [
-                            106.0708964,
-                            21.2151826
+                            106.0577611,
+                            21.2149788
                         ],
                         [
-                            106.0708964,
-                            21.2154174
+                            106.0577808,
+                            21.2144322
                         ],
                         [
-                            106.0707036,
-                            21.2154174
+                            106.0572351,
+                            21.2144375
                         ],
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0572154,
+                            21.2149842
                         ]
                     ]
                 ]
@@ -1334,36 +916,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0403",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 3PN",
-                "floor": 4,
-                "base_height": 13.5,
-                "height": 17.7
+                "code": "TT-SH-01",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0532503,
+                            21.2162983
                         ],
                         [
-                            106.0711164,
-                            21.2151826
+                            106.0539944,
+                            21.2162909
                         ],
                         [
-                            106.0711164,
-                            21.2154174
+                            106.0540273,
+                            21.2153799
                         ],
                         [
-                            106.0709236,
-                            21.2154174
+                            106.0532831,
+                            21.2153872
                         ],
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0532503,
+                            21.2162983
                         ]
                     ]
                 ]
@@ -1372,36 +954,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0501",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 2PN",
-                "floor": 5,
-                "base_height": 18,
-                "height": 22.2
+                "code": "TT-SH-02",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0542425,
+                            21.2162885
                         ],
                         [
-                            106.0706764,
-                            21.2151826
+                            106.0549866,
+                            21.2162812
                         ],
                         [
-                            106.0706764,
-                            21.2154174
+                            106.0550195,
+                            21.2153701
                         ],
                         [
-                            106.0704836,
-                            21.2154174
+                            106.0542753,
+                            21.2153774
                         ],
                         [
-                            106.0704836,
-                            21.2151826
+                            106.0542425,
+                            21.2162885
                         ]
                     ]
                 ]
@@ -1410,36 +992,36 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0502",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 1PN+",
-                "floor": 5,
-                "base_height": 18,
-                "height": 22.2
+                "code": "TT-SH-03",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0533061,
+                            21.2147494
                         ],
                         [
-                            106.0708964,
-                            21.2151826
+                            106.0540503,
+                            21.2147421
                         ],
                         [
-                            106.0708964,
-                            21.2154174
+                            106.0540831,
+                            21.213831
                         ],
                         [
-                            106.0707036,
-                            21.2154174
+                            106.053339,
+                            21.2138383
                         ],
                         [
-                            106.0707036,
-                            21.2151826
+                            106.0533061,
+                            21.2147494
                         ]
                     ]
                 ]
@@ -1448,36 +1030,1480 @@
         {
             "type": "Feature",
             "properties": {
-                "code": "T01-0503",
-                "building": "Tòa Tháp A1-T01",
-                "type": "Căn hộ 3PN",
-                "floor": 5,
-                "base_height": 18,
-                "height": 22.2
+                "code": "TT-SH-04",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
             },
             "geometry": {
                 "type": "Polygon",
                 "coordinates": [
                     [
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0542983,
+                            21.2147397
                         ],
                         [
-                            106.0711164,
-                            21.2151826
+                            106.0550425,
+                            21.2147323
                         ],
                         [
-                            106.0711164,
-                            21.2154174
+                            106.0550753,
+                            21.2138212
                         ],
                         [
-                            106.0709236,
-                            21.2154174
+                            106.0543311,
+                            21.2138286
                         ],
                         [
-                            106.0709236,
-                            21.2151826
+                            106.0542983,
+                            21.2147397
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-SH-05",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0533619,
+                            21.2132006
+                        ],
+                        [
+                            106.0541061,
+                            21.2131933
+                        ],
+                        [
+                            106.0541389,
+                            21.2122822
+                        ],
+                        [
+                            106.0533948,
+                            21.2122895
+                        ],
+                        [
+                            106.0533619,
+                            21.2132006
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-SH-06",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0543541,
+                            21.2131908
+                        ],
+                        [
+                            106.0550983,
+                            21.2131835
+                        ],
+                        [
+                            106.0551311,
+                            21.2122724
+                        ],
+                        [
+                            106.054387,
+                            21.2122797
+                        ],
+                        [
+                            106.0543541,
+                            21.2131908
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-SH-07",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0534178,
+                            21.2116517
+                        ],
+                        [
+                            106.0541619,
+                            21.2116444
+                        ],
+                        [
+                            106.0541947,
+                            21.2107333
+                        ],
+                        [
+                            106.0534506,
+                            21.2107407
+                        ],
+                        [
+                            106.0534178,
+                            21.2116517
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-SH-08",
+                "building": "Phân khu Trung Tâm",
+                "type": "Shophouse Đại Lộ",
+                "floor": 1,
+                "base_height": 0,
+                "height": 18
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0544099,
+                            21.211642
+                        ],
+                        [
+                            106.0551541,
+                            21.2116347
+                        ],
+                        [
+                            106.0551869,
+                            21.2107236
+                        ],
+                        [
+                            106.0544428,
+                            21.2107309
+                        ],
+                        [
+                            106.0544099,
+                            21.211642
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-01",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0570266,
+                            21.2140297
+                        ],
+                        [
+                            106.0581181,
+                            21.214019
+                        ],
+                        [
+                            106.058141,
+                            21.2133812
+                        ],
+                        [
+                            106.0570496,
+                            21.213392
+                        ],
+                        [
+                            106.0570266,
+                            21.2140297
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-02",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0585149,
+                            21.2140151
+                        ],
+                        [
+                            106.0596063,
+                            21.2140043
+                        ],
+                        [
+                            106.0596293,
+                            21.2133666
+                        ],
+                        [
+                            106.0585379,
+                            21.2133773
+                        ],
+                        [
+                            106.0585149,
+                            21.2140151
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-03",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0570628,
+                            21.2130275
+                        ],
+                        [
+                            106.0581542,
+                            21.2130168
+                        ],
+                        [
+                            106.0581771,
+                            21.212379
+                        ],
+                        [
+                            106.0570857,
+                            21.2123898
+                        ],
+                        [
+                            106.0570628,
+                            21.2130275
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-04",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.058551,
+                            21.2130129
+                        ],
+                        [
+                            106.0596424,
+                            21.2130022
+                        ],
+                        [
+                            106.0596654,
+                            21.2123644
+                        ],
+                        [
+                            106.058574,
+                            21.2123751
+                        ],
+                        [
+                            106.058551,
+                            21.2130129
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-05",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0570989,
+                            21.2120254
+                        ],
+                        [
+                            106.0581903,
+                            21.2120146
+                        ],
+                        [
+                            106.0582133,
+                            21.2113769
+                        ],
+                        [
+                            106.0571219,
+                            21.2113876
+                        ],
+                        [
+                            106.0570989,
+                            21.2120254
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-06",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0585872,
+                            21.2120107
+                        ],
+                        [
+                            106.0596786,
+                            21.212
+                        ],
+                        [
+                            106.0597015,
+                            21.2113622
+                        ],
+                        [
+                            106.0586101,
+                            21.211373
+                        ],
+                        [
+                            106.0585872,
+                            21.2120107
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-07",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.057135,
+                            21.2110232
+                        ],
+                        [
+                            106.0582264,
+                            21.2110124
+                        ],
+                        [
+                            106.0582494,
+                            21.2103747
+                        ],
+                        [
+                            106.057158,
+                            21.2103854
+                        ],
+                        [
+                            106.057135,
+                            21.2110232
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "TT-LK-08",
+                "building": "Phân khu Trung Tâm",
+                "type": "Liền Kề",
+                "floor": 1,
+                "base_height": 0,
+                "height": 15
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0586233,
+                            21.2110085
+                        ],
+                        [
+                            106.0597147,
+                            21.2109978
+                        ],
+                        [
+                            106.0597377,
+                            21.21036
+                        ],
+                        [
+                            106.0586463,
+                            21.2103708
+                        ],
+                        [
+                            106.0586233,
+                            21.2110085
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-01",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0603745,
+                            21.2158352
+                        ],
+                        [
+                            106.060906,
+                            21.2154034
+                        ],
+                        [
+                            106.0603305,
+                            21.2147999
+                        ],
+                        [
+                            106.0597989,
+                            21.2152318
+                        ],
+                        [
+                            106.0603745,
+                            21.2158352
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-02",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0613499,
+                            21.2149149
+                        ],
+                        [
+                            106.0618814,
+                            21.2144831
+                        ],
+                        [
+                            106.0613059,
+                            21.2138796
+                        ],
+                        [
+                            106.0607744,
+                            21.2143114
+                        ],
+                        [
+                            106.0613499,
+                            21.2149149
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-03",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0623749,
+                            21.213994
+                        ],
+                        [
+                            106.0629064,
+                            21.2135622
+                        ],
+                        [
+                            106.0623309,
+                            21.2129587
+                        ],
+                        [
+                            106.0617994,
+                            21.2133906
+                        ],
+                        [
+                            106.0623749,
+                            21.213994
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-04",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0633999,
+                            21.2130732
+                        ],
+                        [
+                            106.0639315,
+                            21.2126414
+                        ],
+                        [
+                            106.0633559,
+                            21.2120379
+                        ],
+                        [
+                            106.0628244,
+                            21.2124697
+                        ],
+                        [
+                            106.0633999,
+                            21.2130732
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-05",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.064425,
+                            21.2121523
+                        ],
+                        [
+                            106.0649565,
+                            21.2117205
+                        ],
+                        [
+                            106.0643809,
+                            21.211117
+                        ],
+                        [
+                            106.0638494,
+                            21.2115489
+                        ],
+                        [
+                            106.064425,
+                            21.2121523
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-06",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.06545,
+                            21.2112315
+                        ],
+                        [
+                            106.0659815,
+                            21.2107997
+                        ],
+                        [
+                            106.0654059,
+                            21.2101962
+                        ],
+                        [
+                            106.0648744,
+                            21.210628
+                        ],
+                        [
+                            106.06545,
+                            21.2112315
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-07",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0637962,
+                            21.2161217
+                        ],
+                        [
+                            106.0643576,
+                            21.2157236
+                        ],
+                        [
+                            106.0638311,
+                            21.2150829
+                        ],
+                        [
+                            106.0632697,
+                            21.2154809
+                        ],
+                        [
+                            106.0637962,
+                            21.2161217
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-08",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.065044,
+                            21.215058
+                        ],
+                        [
+                            106.0655514,
+                            21.2146022
+                        ],
+                        [
+                            106.0649408,
+                            21.2140286
+                        ],
+                        [
+                            106.0644335,
+                            21.2144844
+                        ],
+                        [
+                            106.065044,
+                            21.215058
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-09",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0669938,
+                            21.2137521
+                        ],
+                        [
+                            106.0674395,
+                            21.2132453
+                        ],
+                        [
+                            106.066754,
+                            21.2127474
+                        ],
+                        [
+                            106.0663083,
+                            21.2132542
+                        ],
+                        [
+                            106.0669938,
+                            21.2137521
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "KD-BT-10",
+                "building": "Phân khu Kênh Đào",
+                "type": "Biệt Thự Kênh Đào",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0684149,
+                            21.2120029
+                        ],
+                        [
+                            106.0688417,
+                            21.2114829
+                        ],
+                        [
+                            106.0681366,
+                            21.2110081
+                        ],
+                        [
+                            106.0677098,
+                            21.2115281
+                        ],
+                        [
+                            106.0684149,
+                            21.2120029
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-01",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0483237,
+                            21.2225908
+                        ],
+                        [
+                            106.0488765,
+                            21.2230915
+                        ],
+                        [
+                            106.0493398,
+                            21.2226611
+                        ],
+                        [
+                            106.0487871,
+                            21.2221604
+                        ],
+                        [
+                            106.0483237,
+                            21.2225908
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-02",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0475563,
+                            21.2218698
+                        ],
+                        [
+                            106.048109,
+                            21.2223705
+                        ],
+                        [
+                            106.0485723,
+                            21.2219401
+                        ],
+                        [
+                            106.0480196,
+                            21.2214394
+                        ],
+                        [
+                            106.0475563,
+                            21.2218698
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-03",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0467424,
+                            21.2210581
+                        ],
+                        [
+                            106.0472952,
+                            21.2215588
+                        ],
+                        [
+                            106.0477585,
+                            21.2211284
+                        ],
+                        [
+                            106.0472058,
+                            21.2206277
+                        ],
+                        [
+                            106.0467424,
+                            21.2210581
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-04",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0459286,
+                            21.2202464
+                        ],
+                        [
+                            106.0464814,
+                            21.2207471
+                        ],
+                        [
+                            106.0469447,
+                            21.2203167
+                        ],
+                        [
+                            106.046392,
+                            21.219816
+                        ],
+                        [
+                            106.0459286,
+                            21.2202464
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-05",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.044847,
+                            21.2189173
+                        ],
+                        [
+                            106.0453149,
+                            21.2194869
+                        ],
+                        [
+                            106.0458363,
+                            21.2191173
+                        ],
+                        [
+                            106.0453683,
+                            21.2185477
+                        ],
+                        [
+                            106.044847,
+                            21.2189173
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-06",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0440863,
+                            21.2173897
+                        ],
+                        [
+                            106.0444358,
+                            21.2180296
+                        ],
+                        [
+                            106.0450152,
+                            21.217746
+                        ],
+                        [
+                            106.0446658,
+                            21.2171061
+                        ],
+                        [
+                            106.0440863,
+                            21.2173897
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-07",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0434759,
+                            21.2157122
+                        ],
+                        [
+                            106.0437489,
+                            21.2163851
+                        ],
+                        [
+                            106.0443548,
+                            21.2161573
+                        ],
+                        [
+                            106.0440818,
+                            21.2154845
+                        ],
+                        [
+                            106.0434759,
+                            21.2157122
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "VS-BT-08",
+                "building": "Phân khu Ven Sông Tây Bắc",
+                "type": "Biệt Thự Ven Sông",
+                "floor": 1,
+                "base_height": 0,
+                "height": 13
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.042976,
+                            21.2138539
+                        ],
+                        [
+                            106.0431696,
+                            21.2145524
+                        ],
+                        [
+                            106.0437954,
+                            21.214383
+                        ],
+                        [
+                            106.0436018,
+                            21.2136846
+                        ],
+                        [
+                            106.042976,
+                            21.2138539
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "DG-BT-01",
+                "building": "Đảo Golf 18 Hố",
+                "type": "Biệt Thự Đảo Golf",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0533697,
+                            21.2205739
+                        ],
+                        [
+                            106.0541027,
+                            21.2204246
+                        ],
+                        [
+                            106.0539895,
+                            21.2198467
+                        ],
+                        [
+                            106.0532565,
+                            21.2199959
+                        ],
+                        [
+                            106.0533697,
+                            21.2205739
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "DG-BT-02",
+                "building": "Đảo Golf 18 Hố",
+                "type": "Biệt Thự Đảo Golf",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.054334,
+                            21.2200731
+                        ],
+                        [
+                            106.0550774,
+                            21.2200063
+                        ],
+                        [
+                            106.0550425,
+                            21.2194169
+                        ],
+                        [
+                            106.054299,
+                            21.2194837
+                        ],
+                        [
+                            106.054334,
+                            21.2200731
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "DG-BT-03",
+                "building": "Đảo Golf 18 Hố",
+                "type": "Biệt Thự Đảo Golf",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0563635,
+                            21.2199936
+                        ],
+                        [
+                            106.0571027,
+                            21.2200459
+                        ],
+                        [
+                            106.0571802,
+                            21.2194554
+                        ],
+                        [
+                            106.056441,
+                            21.2194031
+                        ],
+                        [
+                            106.0563635,
+                            21.2199936
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "DG-BT-04",
+                "building": "Đảo Golf 18 Hố",
+                "type": "Biệt Thự Đảo Golf",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0573087,
+                            21.2203931
+                        ],
+                        [
+                            106.0580315,
+                            21.220528
+                        ],
+                        [
+                            106.0581865,
+                            21.2199474
+                        ],
+                        [
+                            106.0574637,
+                            21.2198125
+                        ],
+                        [
+                            106.0573087,
+                            21.2203931
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "HC-BT-01",
+                "building": "Phân khu Hữu Chấp",
+                "type": "Biệt Thự Song Lập",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.062956,
+                            21.2225498
+                        ],
+                        [
+                            106.0636128,
+                            21.2222018
+                        ],
+                        [
+                            106.0633088,
+                            21.2216921
+                        ],
+                        [
+                            106.062652,
+                            21.2220401
+                        ],
+                        [
+                            106.062956,
+                            21.2225498
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "HC-BT-02",
+                "building": "Phân khu Hữu Chấp",
+                "type": "Biệt Thự Song Lập",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0638687,
+                            21.2219943
+                        ],
+                        [
+                            106.0645254,
+                            21.2216463
+                        ],
+                        [
+                            106.0642215,
+                            21.2211366
+                        ],
+                        [
+                            106.0635647,
+                            21.2214846
+                        ],
+                        [
+                            106.0638687,
+                            21.2219943
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "HC-BT-03",
+                "building": "Phân khu Hữu Chấp",
+                "type": "Biệt Thự Song Lập",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0627937,
+                            21.2215495
+                        ],
+                        [
+                            106.0634505,
+                            21.2212015
+                        ],
+                        [
+                            106.0631465,
+                            21.2206918
+                        ],
+                        [
+                            106.0624897,
+                            21.2210398
+                        ],
+                        [
+                            106.0627937,
+                            21.2215495
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "code": "HC-BT-04",
+                "building": "Phân khu Hữu Chấp",
+                "type": "Biệt Thự Song Lập",
+                "floor": 1,
+                "base_height": 0,
+                "height": 12
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            106.0637064,
+                            21.2209941
+                        ],
+                        [
+                            106.0643631,
+                            21.2206461
+                        ],
+                        [
+                            106.0640591,
+                            21.2201364
+                        ],
+                        [
+                            106.0634024,
+                            21.2204844
+                        ],
+                        [
+                            106.0637064,
+                            21.2209941
                         ]
                     ]
                 ]

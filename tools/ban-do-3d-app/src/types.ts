@@ -17,6 +17,8 @@ export interface ProjectConfig {
   map_zoom: number;
   map_pitch?: number;
   map_bearing?: number;
+  overlay_image?: string;
+  overlay_coords?: [[number, number], [number, number], [number, number], [number, number]];
 }
 
 export interface InventoryItem {

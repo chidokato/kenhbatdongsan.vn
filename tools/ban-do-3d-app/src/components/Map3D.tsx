@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl, { FilterSpecification, GeoJSONSource, MapLayerMouseEvent } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { Compass, ExternalLink, Layers, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
+import { Compass, ExternalLink, Layers, Map as MapIcon, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 import { MergedUnit, ProjectConfig, UnitGeoJsonCollection } from '../types';
 import { STATUS_META } from '../services/storageService';
 
@@ -19,6 +19,8 @@ interface Map3DProps {
 const SOURCE_ID = 'units-source';
 const EXTRUSION_LAYER_ID = 'units-extrusion';
 const OUTLINE_LAYER_ID = 'units-outline';
+const OVERLAY_SOURCE_ID = 'masterplan-overlay-source';
+const OVERLAY_LAYER_ID = 'masterplan-overlay-layer';
 
 export const Map3D: React.FC<Map3DProps> = ({
   projectId,
@@ -39,6 +41,7 @@ export const Map3D: React.FC<Map3DProps> = ({
   const [mapReady, setMapReady] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(true);
+  const [showOverlay, setShowOverlay] = useState(true);
   const [hoveredUnit, setHoveredUnit] = useState<{
     unit: MergedUnit;
     x: number;
@@ -216,11 +219,46 @@ export const Map3D: React.FC<Map3DProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Recenter camera when switching project
+  // Recenter camera when switching project & sync calibrated masterplan overlay
   const lastProjectRef = useRef<string>(projectId);
+  const lastOverlayKeyRef = useRef<string>('');
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
+
+    const overlayKey =
+      config.overlay_image && config.overlay_coords
+        ? `${config.overlay_image}|${JSON.stringify(config.overlay_coords)}`
+        : '';
+
+    if (lastOverlayKeyRef.current !== overlayKey) {
+      lastOverlayKeyRef.current = overlayKey;
+      if (map.getLayer(OVERLAY_LAYER_ID)) map.removeLayer(OVERLAY_LAYER_ID);
+      if (map.getSource(OVERLAY_SOURCE_ID)) map.removeSource(OVERLAY_SOURCE_ID);
+
+      if (config.overlay_image && config.overlay_coords) {
+        map.addSource(OVERLAY_SOURCE_ID, {
+          type: 'image',
+          url: config.overlay_image,
+          coordinates: config.overlay_coords,
+        });
+        map.addLayer(
+          {
+            id: OVERLAY_LAYER_ID,
+            type: 'raster',
+            source: OVERLAY_SOURCE_ID,
+            paint: {
+              'raster-opacity': showOverlay ? 0.9 : 0,
+              'raster-fade-duration': 200,
+            },
+          },
+          EXTRUSION_LAYER_ID
+        );
+      }
+    } else if (map.getLayer(OVERLAY_LAYER_ID)) {
+      map.setPaintProperty(OVERLAY_LAYER_ID, 'raster-opacity', showOverlay ? 0.9 : 0);
+    }
+
     if (lastProjectRef.current !== projectId) {
       lastProjectRef.current = projectId;
       setIs3DMode(true);
@@ -233,7 +271,7 @@ export const Map3D: React.FC<Map3DProps> = ({
         essential: true,
       });
     }
-  }, [projectId, config, mapReady]);
+  }, [projectId, config, mapReady, showOverlay]);
 
   // Sync GeoJSON data & Isolate Mode / Filter expression
   useEffect(() => {
@@ -402,6 +440,22 @@ export const Map3D: React.FC<Map3DProps> = ({
             {isFullscreen ? 'Thu gọn' : 'Toàn màn hình'}
           </span>
         </button>
+
+        {config.overlay_image && config.overlay_coords && (
+          <button
+            type="button"
+            onClick={() => setShowOverlay((v) => !v)}
+            title="Bật / tắt lớp ảnh mặt bằng 3D trên bản đồ"
+            className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg border transition ${
+              showOverlay
+                ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                : 'bg-white/95 text-slate-700 border-slate-200 hover:bg-white'
+            }`}
+          >
+            <MapIcon className="h-4 w-4" />
+            <span className="hidden sm:inline">Mặt bằng nền</span>
+          </button>
+        )}
 
         <button
           type="button"
