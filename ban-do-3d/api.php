@@ -72,6 +72,49 @@ function kbds3d_write_json( $path, $data ) {
 
 $data_root = __DIR__ . '/data';
 
+if ( 'submit_lead' === $action ) {
+	$lead_project = kbds3d_sanitize_project( $payload['project'] ?? 'vinhomes-king-park' ) ?: 'vinhomes-king-park';
+	$lead_name    = trim( (string) ( $payload['name'] ?? '' ) );
+	$lead_phone   = preg_replace( '/[^0-9+\s\.\-]/', '', trim( (string) ( $payload['phone'] ?? '' ) ) );
+	$lead_unit    = trim( (string) ( $payload['unit_code'] ?? '' ) );
+	$lead_note    = trim( (string) ( $payload['note'] ?? '' ) );
+
+	if ( '' === $lead_name || strlen( preg_replace( '/\D/', '', $lead_phone ) ) < 8 ) {
+		http_response_code( 400 );
+		echo json_encode( array( 'success' => false, 'message' => 'Vui lòng nhập đầy đủ Họ tên và Số điện thoại hợp lệ.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	$leads_file = $data_root . '/' . $lead_project . '/leads.json';
+	$existing   = file_exists( $leads_file ) ? json_decode( (string) @file_get_contents( $leads_file ), true ) : array();
+	if ( ! is_array( $existing ) ) {
+		$existing = array();
+	}
+
+	$entry = array(
+		'id'         => uniqid( 'lead_', false ),
+		'created_at' => gmdate( 'Y-m-d H:i:s', time() + 7 * 3600 ),
+		'project_id' => $lead_project,
+		'unit_code'  => $lead_unit,
+		'name'       => $lead_name,
+		'phone'      => $lead_phone,
+		'note'       => $lead_note,
+	);
+	array_unshift( $existing, $entry );
+	if ( ! kbds3d_write_json( $leads_file, $existing ) ) {
+		http_response_code( 500 );
+		echo json_encode( array( 'success' => false, 'message' => 'Không lưu được thông tin đăng ký. Vui lòng thử gọi Hotline.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	echo json_encode( array(
+		'success' => true,
+		'message' => 'Đã gửi thông tin thành công! Chuyên viên sẽ gửi bảng giá & mặt bằng chi tiết qua Zalo/SĐT cho bạn ngay.',
+		'lead'    => $entry,
+	), JSON_UNESCAPED_UNICODE );
+	exit;
+}
+
 if ( 'login' === $action ) {
 	$password = isset( $payload['password'] ) ? (string) $payload['password'] : '';
 	if ( '' === $password || ! hash_equals( ADMIN_PASSWORD, $password ) ) {
@@ -155,6 +198,20 @@ if ( 'save_config' === $action ) {
 	echo json_encode( array(
 		'success' => true,
 		'message' => 'Đã lưu cấu hình dự án thành công.',
+	), JSON_UNESCAPED_UNICODE );
+	exit;
+}
+
+if ( 'get_leads' === $action ) {
+	$target_dir = $project ? ( $data_root . '/' . $project ) : $data_root;
+	$leads_file = $target_dir . '/leads.json';
+	$leads      = file_exists( $leads_file ) ? json_decode( (string) @file_get_contents( $leads_file ), true ) : array();
+	if ( ! is_array( $leads ) ) {
+		$leads = array();
+	}
+	echo json_encode( array(
+		'success' => true,
+		'leads'   => $leads,
 	), JSON_UNESCAPED_UNICODE );
 	exit;
 }

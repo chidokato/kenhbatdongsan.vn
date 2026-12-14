@@ -1,10 +1,41 @@
 export type UnitStatus = 'available' | 'booked' | 'sold';
+export type ColorMode = 'arch' | 'type' | 'status';
 
 export interface ProjectSummary {
   id: string;
   name: string;
   location: string;
 }
+
+export interface ZoneLabel {
+  id: string;
+  name: string;
+  count_label: string;
+  coords: [number, number];
+  color?: string;
+}
+
+export interface RoadLabel {
+  text: string;
+  coords: [number, number];
+  highlight?: boolean;
+}
+
+export interface TourStop {
+  title: string;
+  subtitle: string;
+  center: [number, number];
+  zoom: number;
+  pitch: number;
+  bearing: number;
+}
+
+export type OverlayCorners = [
+  [number, number],
+  [number, number],
+  [number, number],
+  [number, number]
+];
 
 export interface ProjectConfig {
   project_id?: string;
@@ -13,12 +44,18 @@ export interface ProjectConfig {
   hotline: string;
   zalo_url: string;
   sheet_csv_url: string;
+  price_mode?: 'contact_to_view' | 'show_price';
   map_center: [number, number];
   map_zoom: number;
   map_pitch?: number;
   map_bearing?: number;
   overlay_image?: string;
-  overlay_coords?: [[number, number], [number, number], [number, number], [number, number]];
+  overlay_coords?: OverlayCorners;
+  overlay_2d_image?: string;
+  overlay_2d_coords?: OverlayCorners;
+  zone_labels?: ZoneLabel[];
+  road_labels?: RoadLabel[];
+  tour_stops?: TourStop[];
 }
 
 export interface InventoryItem {
@@ -30,6 +67,9 @@ export interface InventoryItem {
   status: UnitStatus;
   note: string;
   floorplan_url: string;
+  street?: string;
+  road_width?: string;
+  house_model?: string;
 }
 
 export interface UnitGeometryProps {
@@ -39,6 +79,12 @@ export interface UnitGeometryProps {
   floor: number;
   base_height: number;
   height: number;
+  street?: string;
+  road_width?: string;
+  house_model?: string;
+  lot_width_m?: number;
+  lot_depth_m?: number;
+  angle_deg?: number;
 }
 
 export interface GeoJsonPolygonGeometry {
@@ -67,6 +113,16 @@ export interface FilterState {
   type: string;
   floor: string;
   onlyAvailable: boolean;
+}
+
+export interface LeadItem {
+  id: string;
+  created_at: string;
+  project_id: string;
+  unit_code: string;
+  name: string;
+  phone: string;
+  note: string;
 }
 
 export interface SheetDiffRow {

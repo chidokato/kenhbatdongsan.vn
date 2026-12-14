@@ -15,10 +15,12 @@ import {
   Search,
   Settings,
   Table2,
+  Users,
   X,
 } from 'lucide-react';
 import {
   InventoryItem,
+  LeadItem,
   MergedUnit,
   ProjectConfig,
   ProjectSummary,
@@ -27,11 +29,13 @@ import {
 } from '../types';
 import {
   STATUS_META,
+  apiGetLeads,
   apiLogin,
   apiSaveConfig,
   apiSaveInventory,
   computeSheetDiff,
   exportInventoryToCsv,
+  exportLeadsToCsv,
   getSavedToken,
   setSavedToken,
 } from '../services/storageService';
@@ -47,7 +51,8 @@ interface AdminPanelProps {
   onExitAdmin: () => void;
 }
 
-type AdminTab = 'inventory' | 'sheets' | 'config';
+type AdminTab = 'inventory' | 'sheets' | 'leads' | 'config';
+const PAGE_SIZE = 100;
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({
   projects,
@@ -81,12 +86,40 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setDraftConfig(config);
   }, [config, currentProjectId]);
 
-  // Inventory table filters
+  // Inventory table filters & pagination
   const [search, setSearch] = useState('');
   const [filterBuilding, setFilterBuilding] = useState('all');
   const [filterType, setFilterType] = useState('all');
   const [filterFloor, setFilterFloor] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
+  const [page, setPage] = useState(1);
+
+  // Leads state
+  const [leads, setLeads] = useState<LeadItem[]>([]);
+  const [leadsLoading, setLeadsLoading] = useState(false);
+
+  const loadLeads = React.useCallback(async () => {
+    if (!token) return;
+    setLeadsLoading(true);
+    try {
+      const list = await apiGetLeads(currentProjectId);
+      setLeads(list);
+    } catch {
+      // ignore initial errors
+    } finally {
+      setLeadsLoading(false);
+    }
+  }, [currentProjectId, token]);
+
+  React.useEffect(() => {
+    if (activeTab === 'leads' && token) {
+      loadLeads();
+    }
+  }, [activeTab, token, loadLeads]);
+
+  React.useEffect(() => {
+    setPage(1);
+  }, [search, filterBuilding, filterType, filterFloor, filterStatus, currentProjectId]);
 
   // Multi-select state
   const [selectedCodes, setSelectedCodes] = useState<Set<string>>(new Set());
@@ -585,6 +618,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           <button
             type="button"
+            onClick={() => setActiveTab('leads')}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === 'leads'
+                ? 'bg-indigo-700 text-white shadow-sm'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            <Users className="h-4 w-4" />
+            <span>Khách đăng ký ({leads.length})</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab('config')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === 'config'
@@ -827,7 +873,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredRows.map((row) => {
+                  {filteredRows
+                    .slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+                    .map((row) => {
                     const st = STATUS_META[row.status];
                     const checked = selectedCodes.has(row.code);
                     return (
@@ -886,6 +934,100 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     <tr>
                       <td colSpan={10} className="p-8 text-center text-xs text-slate-500">
                         Không có căn nào khớp bộ lọc hiện tại.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {filteredRows.length > PAGE_SIZE && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white px-4 py-3 text-xs border border-slate-200">
+                <span className="text-slate-600">
+                  Trang <strong>{page}</strong> / {Math.ceil(filteredRows.length / PAGE_SIZE)} (Tổng {filteredRows.length} căn)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={page <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    className="rounded-lg border border-slate-200 px-3 py-1 font-semibold disabled:opacity-40 hover:bg-slate-50"
+                  >
+                    Trang trước
+                  </button>
+                  <button
+                    type="button"
+                    disabled={page * PAGE_SIZE >= filteredRows.length}
+                    onClick={() => setPage((p) => p + 1)}
+                    className="rounded-lg border border-slate-200 px-3 py-1 font-semibold disabled:opacity-40 hover:bg-slate-50"
+                  >
+                    Trang sau
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* TAB LEADS */}
+        {activeTab === 'leads' && (
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm border border-slate-200">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Danh sách khách đăng ký nhận bảng giá từ Bản đồ 3D
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Khách hàng điền form trên từng lô sẽ tự động lưu tại đây ({leads.length} khách).
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={loadLeads}
+                  disabled={leadsLoading}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${leadsLoading ? 'animate-spin' : ''}`} />
+                  <span>Tải lại</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={leads.length === 0}
+                  onClick={() => exportLeadsToCsv(currentProjectId, leads)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Xuất CSV Leads</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl bg-white shadow-sm border border-slate-200">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50 text-[11px] uppercase text-slate-500 border-b border-slate-200">
+                  <tr>
+                    <th className="p-3">Thời gian</th>
+                    <th className="p-3">Mã lô quan tâm</th>
+                    <th className="p-3">Họ tên khách</th>
+                    <th className="p-3">Số điện thoại</th>
+                    <th className="p-3">Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {leads.map((l) => (
+                    <tr key={l.id} className="hover:bg-slate-50">
+                      <td className="p-3 whitespace-nowrap text-slate-500">{l.created_at}</td>
+                      <td className="p-3 font-bold text-blue-700 whitespace-nowrap">{l.unit_code || '--'}</td>
+                      <td className="p-3 font-semibold text-slate-900">{l.name}</td>
+                      <td className="p-3 font-bold text-emerald-700 whitespace-nowrap">{l.phone}</td>
+                      <td className="p-3 text-slate-600">{l.note}</td>
+                    </tr>
+                  ))}
+                  {leads.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="p-8 text-center text-slate-500">
+                        {leadsLoading ? 'Đang tải danh sách khách đăng ký...' : 'Chưa có khách nào gửi thông tin từ bản đồ 3D.'}
                       </td>
                     </tr>
                   )}
@@ -1102,6 +1244,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
               </div>
 
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Chế độ hiển thị Giá & Tình trạng trên Bản đồ 3D
+                </label>
+                <select
+                  value={draftConfig.price_mode || 'show_price'}
+                  onChange={(e) =>
+                    setDraftConfig({
+                      ...draftConfig,
+                      price_mode: e.target.value as 'contact_to_view' | 'show_price',
+                    })
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-blue-500 focus:outline-none"
+                >
+                  <option value="contact_to_view">Liên hệ để kiểm tra & Thu data khách (Khuyên dùng khi chưa mở giá)</option>
+                  <option value="show_price">Hiển thị giá bán & Còn/Cọc/Bán trực tiếp</option>
+                </select>
+              </div>
+
               <button
                 type="submit"
                 disabled={saving}
@@ -1255,6 +1416,47 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     setEditingUnit({ ...editingUnit, floorplan_url: e.target.value })
                   }
                   placeholder="./images/units/... hoặc https://..."
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Mặt đường / Lộ giới
+                </label>
+                <div className="flex gap-1.5">
+                  <input
+                    type="text"
+                    value={editingUnit.street || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, street: e.target.value })
+                    }
+                    placeholder="VD: Thời Đại 5"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                  <input
+                    type="text"
+                    value={editingUnit.road_width || ''}
+                    onChange={(e) =>
+                      setEditingUnit({ ...editingUnit, road_width: e.target.value })
+                    }
+                    placeholder="VD: 13 m"
+                    className="w-1/2 rounded-xl border border-slate-300 px-2.5 py-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Mẫu nhà kiến trúc
+                </label>
+                <input
+                  type="text"
+                  value={editingUnit.house_model || ''}
+                  onChange={(e) =>
+                    setEditingUnit({ ...editingUnit, house_model: e.target.value })
+                  }
+                  placeholder="VD: Mẫu LKA • 5 tầng"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
                 />
               </div>

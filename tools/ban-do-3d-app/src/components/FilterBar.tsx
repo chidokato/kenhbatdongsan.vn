@@ -51,6 +51,14 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     [units]
   );
 
+  const buildingCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    units.forEach((u) => {
+      if (u.building) map.set(u.building, (map.get(u.building) || 0) + 1);
+    });
+    return Array.from(map.entries());
+  }, [units]);
+
   const stats = useMemo(() => {
     let available = 0;
     let booked = 0;
@@ -125,15 +133,39 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           <div className="flex items-center gap-2">
             {/* Desktop Quick Stats */}
             <div className="hidden xl:flex items-center gap-2 text-xs">
-              <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700 border border-emerald-200">
-                Còn hàng: {stats.available}
-              </span>
-              <span className="rounded-lg bg-amber-50 px-2.5 py-1 font-semibold text-amber-700 border border-amber-200">
-                Đã cọc: {stats.booked}
-              </span>
-              <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-600 border border-slate-200">
-                Đã bán: {stats.sold}
-              </span>
+              {config.price_mode === 'contact_to_view' ? (
+                buildingCounts.slice(0, 3).map(([bName, cnt]) => (
+                  <button
+                    key={bName}
+                    type="button"
+                    onClick={() =>
+                      onChangeFilter({
+                        ...filter,
+                        building: filter.building === bName ? 'all' : bName,
+                      })
+                    }
+                    className={`rounded-lg px-2.5 py-1 font-semibold border transition ${
+                      filter.building === bName
+                        ? 'bg-orange-600 text-white border-orange-600'
+                        : 'bg-orange-50 text-orange-800 border-orange-200 hover:bg-orange-100'
+                    }`}
+                  >
+                    {bName}: {cnt}
+                  </button>
+                ))
+              ) : (
+                <>
+                  <span className="rounded-lg bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700 border border-emerald-200">
+                    Còn hàng: {stats.available}
+                  </span>
+                  <span className="rounded-lg bg-amber-50 px-2.5 py-1 font-semibold text-amber-700 border border-amber-200">
+                    Đã cọc: {stats.booked}
+                  </span>
+                  <span className="rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-600 border border-slate-200">
+                    Đã bán: {stats.sold}
+                  </span>
+                </>
+              )}
             </div>
 
             {/* Mobile Filter Expand Button */}

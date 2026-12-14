@@ -1,17 +1,18 @@
 {
     "project_id": "vinhomes-king-park",
     "project_name": "Vinhomes King Park Bắc Ninh",
-    "project_subtitle": "Bán đảo Hòa Long, phường Kinh Bắc, TP. Bắc Ninh • Định vị chuẩn 1/500 & Bản đồ 3D",
+    "project_subtitle": "Phân khu Thời Đại (535 lô) & Phân khu Hưng Thịnh (675 lô) • Mở bán đợt 1",
     "hotline": "0942.655.111",
     "zalo_url": "https://zalo.me/0942655111",
     "sheet_csv_url": "",
+    "price_mode": "contact_to_view",
     "map_center": [
-        106.0568,
-        21.2155
+        106.0586,
+        21.2116
     ],
-    "map_zoom": 14.95,
+    "map_zoom": 16.05,
     "map_pitch": 52,
-    "map_bearing": -14,
+    "map_bearing": -10,
     "overlay_image": "./images/vinhomes-king-park-mat-bang.jpg",
     "overlay_coords": [
         [
@@ -30,5 +31,161 @@
             106.0324,
             21.1997
         ]
+    ],
+    "overlay_2d_image": "./images/vinhomes-king-park-thoi-dai-hung-thinh-2d.jpg",
+    "overlay_2d_coords": [
+        [
+            106.051762,
+            21.2154305
+        ],
+        [
+            106.0661279,
+            21.2139501
+        ],
+        [
+            106.0662546,
+            21.2071118
+        ],
+        [
+            106.0518887,
+            21.2085922
+        ]
+    ],
+    "zone_labels": [
+        {
+            "id": "thoi-dai",
+            "name": "Phân khu Thời Đại",
+            "count_label": "535 lô",
+            "coords": [
+                106.0547578,
+                21.2107284
+            ],
+            "color": "#ea580c"
+        },
+        {
+            "id": "hung-thinh",
+            "name": "Phân khu Hưng Thịnh",
+            "count_label": "675 lô",
+            "coords": [
+                106.0600527,
+                21.2101827
+            ],
+            "color": "#ea580c"
+        }
+    ],
+    "road_labels": [
+        {
+            "text": "ĐẠI LỘ DI SẢN · 40M",
+            "coords": [
+                106.0569078,
+                21.2118773
+            ],
+            "highlight": true
+        },
+        {
+            "text": "ĐẠI LỘ TINH HOA · 32M",
+            "coords": [
+                106.0546308,
+                21.2131599
+            ],
+            "highlight": true
+        },
+        {
+            "text": "ĐẠI LỘ TINH HOA · 32M",
+            "coords": [
+                106.0611575,
+                21.2113587
+            ],
+            "highlight": true
+        },
+        {
+            "text": "Đảo Tròn Sân Golf 18 Hố",
+            "coords": [
+                106.0548,
+                21.2226
+            ],
+            "highlight": false
+        },
+        {
+            "text": "Trường Học Liên Cấp",
+            "coords": [
+                106.0594911,
+                21.2117454
+            ],
+            "highlight": false
+        },
+        {
+            "text": "Vườn Tâm Hoa",
+            "coords": [
+                106.0609802,
+                21.2109739
+            ],
+            "highlight": false
+        },
+        {
+            "text": "Vườn Thanh Cơ",
+            "coords": [
+                106.0548226,
+                21.2138656
+            ],
+            "highlight": false
+        }
+    ],
+    "tour_stops": [
+        {
+            "title": "Toàn cảnh Bán đảo Hòa Long ôm sông Cầu",
+            "subtitle": "Đại đô thị sinh thái quy mô chuẩn Vinhomes tại phường Kinh Bắc, TP. Bắc Ninh.",
+            "center": [
+                106.0568,
+                21.2155
+            ],
+            "zoom": 14.8,
+            "pitch": 52,
+            "bearing": -14
+        },
+        {
+            "title": "Đảo Tròn Sân Golf 18 Hố & Trục Đại Lộ Di Sản 40M",
+            "subtitle": "Quần thể sân golf bao quanh bởi mặt nước tự nhiên kết nối thẳng vào 2 phân khu mở bán.",
+            "center": [
+                106.056,
+                21.2195
+            ],
+            "zoom": 15.6,
+            "pitch": 58,
+            "bearing": 5
+        },
+        {
+            "title": "Phân khu Thời Đại — 535 sản phẩm mở bán đợt 1",
+            "subtitle": "Tọa lạc phía Tây Đại Lộ Di Sản 40m, quy tụ dãy Shophouse sầm uất & Liền kề 5 tầng.",
+            "center": [
+                106.0547349,
+                21.2119668
+            ],
+            "zoom": 16.8,
+            "pitch": 56,
+            "bearing": -15
+        },
+        {
+            "title": "Phân khu Hưng Thịnh — 675 sản phẩm Đại Lộ Tinh Hoa",
+            "subtitle": "Ôm trọn Trường học liên cấp, Vườn Tâm Hoa & cánh cung Biệt thự song lập/đơn lập.",
+            "center": [
+                106.0605503,
+                21.2109645
+            ],
+            "zoom": 16.6,
+            "pitch": 56,
+            "bearing": 18
+        },
+        {
+            "title": "Dãy Biệt Thự & Liền Kề công viên Vườn Tinh Hà",
+            "subtitle": "Click trực tiếp vào bất kỳ mái nhà 3D nào để xem thông số và nhận báo giá CĐT.",
+            "center": [
+                106.0630317,
+                21.2097011
+            ],
+            "zoom": 17.2,
+            "pitch": 58,
+            "bearing": -35
+        }
     ]
 }

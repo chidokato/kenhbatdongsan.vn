@@ -204,6 +204,12 @@ export function App() {
         filteredCodes={filteredCodes}
         selectedUnit={selectedUnit}
         onSelectUnit={setSelectedCode}
+        onSelectZoneFilter={(zoneName) => {
+          setFilter((prev) => ({
+            ...prev,
+            building: prev.building === zoneName ? 'all' : zoneName,
+          }));
+        }}
         isIframe={isIframe}
       />
 
@@ -222,6 +228,7 @@ export function App() {
       />
 
       <UnitDetailPanel
+        projectId={currentProjectId}
         unit={selectedUnit}
         config={config}
         onClose={() => setSelectedCode(null)}

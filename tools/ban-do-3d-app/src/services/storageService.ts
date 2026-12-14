@@ -1,5 +1,6 @@
 import {
   InventoryItem,
+  LeadItem,
   MergedUnit,
   ProjectConfig,
   ProjectSummary,
@@ -12,7 +13,18 @@ import {
 const TOKEN_STORAGE_KEY = 'kbds3d_admin_token';
 const DEV_INV_PREFIX = 'kbds3d_dev_inventory_';
 const DEV_CFG_PREFIX = 'kbds3d_dev_config_';
+const DEV_LEADS_PREFIX = 'kbds3d_dev_leads_';
 const DEV_FALLBACK_PASSWORD = 'admin123';
+
+export function getProductTypeColor(type: string): string {
+  const t = String(type || '').toLowerCase();
+  if (t.includes('liền kề') || t.includes('lien ke')) return '#facc15';
+  if (t.includes('shophouse')) return '#2563eb';
+  if (t.includes('song lập') || t.includes('song lap')) return '#8b5cf6';
+  if (t.includes('đơn lập') || t.includes('don lap')) return '#f43f5e';
+  if (t.includes('căn hộ') || t.includes('cao tầng') || t.includes('penthouse')) return '#0ea5e9';
+  return '#64748b';
+}
 
 export const STATUS_META: Record<
   UnitStatus,
@@ -178,6 +190,12 @@ export function mergeUnitsData(
       floor: Number(feat.properties.floor) || 1,
       base_height: Number(feat.properties.base_height) || 0,
       height: Number(feat.properties.height) || 12,
+      street: inv.street || feat.properties.street || '',
+      road_width: inv.road_width || feat.properties.road_width || '',
+      house_model: inv.house_model || feat.properties.house_model || '',
+      lot_width_m: Number(feat.properties.lot_width_m) || 0,
+      lot_depth_m: Number(feat.properties.lot_depth_m) || 0,
+      angle_deg: Number(feat.properties.angle_deg) || 0,
       price: inv.price,
       price_num: Number(inv.price_num) || 0,
       area: inv.area,
@@ -312,6 +330,54 @@ export async function apiSaveConfig(
         message: 'Đã lưu cấu hình vào localStorage (chế độ Dev Local không có PHP).',
         mode: 'local',
       };
+    }
+    throw err;
+  }
+}
+
+export async function apiSubmitLead(
+  projectId: string,
+  payload: { unit_code: string; name: string; phone: string; note: string }
+): Promise<{ message: string; lead?: LeadItem }> {
+  try {
+    return await postApi<{ message: string; lead: LeadItem }>({
+      action: 'submit_lead',
+      project: projectId,
+      ...payload,
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    if (msg === 'PHP_NOT_EXECUTED' && import.meta.env.DEV) {
+      const existing = readLocalJson<LeadItem[]>(`${DEV_LEADS_PREFIX}${projectId}`) || [];
+      const lead: LeadItem = {
+        id: `dev_${Date.now()}`,
+        created_at: new Date().toISOString().slice(0, 19).replace('T', ' '),
+        project_id: projectId,
+        ...payload,
+      };
+      writeLocalJson(`${DEV_LEADS_PREFIX}${projectId}`, [lead, ...existing]);
+      return {
+        message: 'Đã lưu đăng ký vào localStorage (chế độ Dev Local không có PHP).',
+        lead,
+      };
+    }
+    throw err;
+  }
+}
+
+export async function apiGetLeads(projectId: string): Promise<LeadItem[]> {
+  const token = getSavedToken();
+  try {
+    const res = await postApi<{ leads: LeadItem[] }>({
+      action: 'get_leads',
+      token,
+      project: projectId,
+    });
+    return Array.isArray(res.leads) ? res.leads : [];
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    if (msg === 'PHP_NOT_EXECUTED' && import.meta.env.DEV) {
+      return readLocalJson<LeadItem[]>(`${DEV_LEADS_PREFIX}${projectId}`) || [];
     }
     throw err;
   }
@@ -484,7 +550,19 @@ function escapeCsvCell(val: string | number): string {
 }
 
 export function exportInventoryToCsv(projectId: string, inventory: InventoryItem[]): void {
-  const headers = ['code', 'status', 'price', 'price_num', 'area', 'direction', 'note', 'floorplan_url'];
+  const headers = [
+    'code',
+    'status',
+    'price',
+    'price_num',
+    'area',
+    'direction',
+    'street',
+    'road_width',
+    'house_model',
+    'note',
+    'floorplan_url',
+  ];
   const lines = [
     headers.join(','),
     ...inventory.map((it) =>
@@ -495,6 +573,9 @@ export function exportInventoryToCsv(projectId: string, inventory: InventoryItem
         it.price_num,
         it.area,
         it.direction,
+        it.street || '',
+        it.road_width || '',
+        it.house_model || '',
         it.note,
         it.floorplan_url,
       ]
@@ -509,6 +590,27 @@ export function exportInventoryToCsv(projectId: string, inventory: InventoryItem
   const link = document.createElement('a');
   link.href = url;
   link.download = `bang-hang-${projectId || 'du-an'}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}
+
+export function exportLeadsToCsv(projectId: string, leads: LeadItem[]): void {
+  const headers = ['created_at', 'unit_code', 'name', 'phone', 'note', 'project_id'];
+  const lines = [
+    headers.join(','),
+    ...leads.map((l) =>
+      [l.created_at, l.unit_code, l.name, l.phone, l.note, l.project_id]
+        .map(escapeCsvCell)
+        .join(',')
+    ),
+  ];
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `khach-dang-ky-${projectId || 'du-an'}.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
