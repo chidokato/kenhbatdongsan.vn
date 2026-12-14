@@ -1,4 +1,5 @@
 import {
+  GeoJsonLotPatch,
   InventoryItem,
   LeadItem,
   MergedUnit,
@@ -7,12 +8,14 @@ import {
   SheetDiffRow,
   SheetParseResult,
   UnitGeoJsonCollection,
+  UnitGeoJsonFeature,
   UnitStatus,
 } from '../types';
 
 const TOKEN_STORAGE_KEY = 'kbds3d_admin_token';
 const DEV_INV_PREFIX = 'kbds3d_dev_inventory_';
 const DEV_CFG_PREFIX = 'kbds3d_dev_config_';
+const DEV_GEO_PREFIX = 'kbds3d_dev_geojson_';
 const DEV_LEADS_PREFIX = 'kbds3d_dev_leads_';
 const DEV_FALLBACK_PASSWORD = 'admin123';
 
@@ -122,16 +125,21 @@ export async function fetchProjectData(projectId: string): Promise<{
   config: ProjectConfig;
 }> {
   const prefix = projectId ? `./data/${projectId}` : './data';
-  const [geojson, remoteInventory, remoteConfig] = await Promise.all([
+  const [remoteGeojson, remoteInventory, remoteConfig] = await Promise.all([
     fetchNoCacheJson<UnitGeoJsonCollection>(`${prefix}/units.geojson`),
     fetchNoCacheJson<InventoryItem[]>(`${prefix}/inventory.json`),
     fetchNoCacheJson<ProjectConfig>(`${prefix}/config.json`),
   ]);
 
+  let geojson = remoteGeojson;
   let inventory = remoteInventory;
   let config = remoteConfig;
 
   if (import.meta.env.DEV) {
+    const devGeo = readLocalJson<UnitGeoJsonCollection>(`${DEV_GEO_PREFIX}${projectId}`);
+    if (devGeo && Array.isArray(devGeo.features) && devGeo.features.length > 0) {
+      geojson = devGeo;
+    }
     const devInv = readLocalJson<InventoryItem[]>(`${DEV_INV_PREFIX}${projectId}`);
     if (Array.isArray(devInv) && devInv.length > 0) {
       inventory = devInv;
@@ -339,6 +347,160 @@ export async function apiSaveConfig(
     }
     throw err;
   }
+}
+
+export async function apiSaveGeojsonPatches(
+  projectId: string,
+  patches: GeoJsonLotPatch[],
+  fullGeojsonForDev?: UnitGeoJsonCollection
+): Promise<{ message: string; mode: 'php' | 'local' }> {
+  const token = getSavedToken();
+  try {
+    const res = await postApi<{ message: string }>({
+      action: 'save_geojson_patches',
+      token,
+      project: projectId,
+      patches,
+    });
+    return { message: res.message, mode: 'php' };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    if (msg === 'PHP_NOT_EXECUTED' && import.meta.env.DEV) {
+      if (fullGeojsonForDev) {
+        writeLocalJson(`${DEV_GEO_PREFIX}${projectId}`, fullGeojsonForDev);
+      }
+      return {
+        message: `Đã lưu tạm vị trí ${patches.length} lô vào localStorage (Dev Local không có PHP).`,
+        mode: 'local',
+      };
+    }
+    throw err;
+  }
+}
+
+export function makeMetricLotPolygon(
+  lon: number,
+  lat: number,
+  widthM: number,
+  depthM: number,
+  angleDeg: number
+): number[][][] {
+  const mLon = 111320 * Math.cos((lat * Math.PI) / 180);
+  const mLat = 110574;
+  const rad = (-angleDeg * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  const hw = Math.max(1.5, widthM) * 0.5;
+  const hd = Math.max(1.5, depthM) * 0.5;
+  const ring = [
+    [-hw, -hd],
+    [hw, -hd],
+    [hw, hd],
+    [-hw, hd],
+  ].map(([dx, dy]) => {
+    const rx = dx * c - dy * s;
+    const ry = dx * s + dy * c;
+    return [
+      Number((lon + rx / mLon).toFixed(7)),
+      Number((lat + ry / mLat).toFixed(7)),
+    ];
+  });
+  ring.push(ring[0]);
+  return [ring];
+}
+
+export function transformGeoJsonSelection(
+  geojson: UnitGeoJsonCollection,
+  selectedCodes: Set<string>,
+  opts: {
+    dEastM?: number;
+    dNorthM?: number;
+    rotateDegDelta?: number;
+    scaleWidthDelta?: number;
+    scaleDepthDelta?: number;
+    setWidthM?: number;
+    setDepthM?: number;
+    setAngleDeg?: number;
+  }
+): { nextGeojson: UnitGeoJsonCollection; changedCodes: string[] } {
+  const targets = geojson.features.filter((f) => selectedCodes.has(String(f.properties.code || '')));
+  if (targets.length === 0) return { nextGeojson: geojson, changedCodes: [] };
+
+  let sumLon = 0;
+  let sumLat = 0;
+  const centers = new Map<string, [number, number]>();
+  for (const feat of targets) {
+    const code = String(feat.properties.code || '');
+    const c = computePolygonCenter(feat.geometry.coordinates);
+    centers.set(code, c);
+    sumLon += c[0];
+    sumLat += c[1];
+  }
+  const pivotLon = sumLon / targets.length;
+  const pivotLat = sumLat / targets.length;
+  const mLon = 111320 * Math.cos((pivotLat * Math.PI) / 180);
+  const mLat = 110574;
+
+  const rotDelta = opts.rotateDegDelta || 0;
+  const rotRad = (-rotDelta * Math.PI) / 180;
+  const rc = Math.cos(rotRad);
+  const rs = Math.sin(rotRad);
+  const dE = opts.dEastM || 0;
+  const dN = opts.dNorthM || 0;
+
+  const changedCodes: string[] = [];
+  const nextFeatures: UnitGeoJsonFeature[] = geojson.features.map((feat) => {
+    const code = String(feat.properties.code || '');
+    if (!selectedCodes.has(code)) return feat;
+
+    const c = centers.get(code) || computePolygonCenter(feat.geometry.coordinates);
+    let eastM = (c[0] - pivotLon) * mLon;
+    let northM = (c[1] - pivotLat) * mLat;
+
+    if (rotDelta !== 0) {
+      const rx = eastM * rc - northM * rs;
+      const ry = eastM * rs + northM * rc;
+      eastM = rx;
+      northM = ry;
+    }
+
+    const nextLon = Number((pivotLon + (eastM + dE) / mLon).toFixed(7));
+    const nextLat = Number((pivotLat + (northM + dN) / mLat).toFixed(7));
+
+    const curW = Number(feat.properties.lot_width_m) || 5.0;
+    const curD = Number(feat.properties.lot_depth_m) || 9.0;
+    const curAngle = Number(feat.properties.angle_deg) || 0;
+
+    const nextW = Number(
+      Math.max(2, (opts.setWidthM !== undefined ? opts.setWidthM : curW + (opts.scaleWidthDelta || 0))).toFixed(2)
+    );
+    const nextD = Number(
+      Math.max(2, (opts.setDepthM !== undefined ? opts.setDepthM : curD + (opts.scaleDepthDelta || 0))).toFixed(2)
+    );
+    const nextAngle = Number(
+      ((opts.setAngleDeg !== undefined ? opts.setAngleDeg : curAngle + rotDelta)).toFixed(2)
+    );
+
+    changedCodes.push(code);
+    return {
+      ...feat,
+      properties: {
+        ...feat.properties,
+        lot_width_m: nextW,
+        lot_depth_m: nextD,
+        angle_deg: nextAngle,
+      },
+      geometry: {
+        ...feat.geometry,
+        coordinates: makeMetricLotPolygon(nextLon, nextLat, nextW, nextD, nextAngle),
+      },
+    };
+  });
+
+  return {
+    nextGeojson: { ...geojson, features: nextFeatures },
+    changedCodes,
+  };
 }
 
 export async function apiSubmitLead(

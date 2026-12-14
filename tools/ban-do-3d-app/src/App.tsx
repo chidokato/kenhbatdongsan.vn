@@ -174,18 +174,22 @@ export function App() {
     );
   }
 
-  if (isAdminRoute) {
+  if (isAdminRoute && geojson) {
     return (
       <AdminPanel
         projects={projects}
         currentProjectId={currentProjectId}
         onSelectProject={handleSelectProject}
         config={config}
+        geojson={geojson}
         units={units}
         inventory={inventory}
         onDataUpdated={(nextInv, nextCfg) => {
           setInventory(nextInv);
           if (nextCfg) setConfig(nextCfg);
+        }}
+        onGeojsonUpdated={(nextGeojson) => {
+          setGeojson(nextGeojson);
         }}
         onExitAdmin={() => {
           window.location.hash = '#/';

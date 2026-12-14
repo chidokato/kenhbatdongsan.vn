@@ -151,3 +151,11 @@ export interface SheetParseResult {
   changedRows: SheetDiffRow[];
   nextInventory: InventoryItem[];
 }
+
+export interface GeoJsonLotPatch {
+  code: string;
+  coordinates: number[][][];
+  lot_width_m: number;
+  lot_depth_m: number;
+  angle_deg: number;
+}

@@ -202,6 +202,86 @@ if ( 'save_config' === $action ) {
 	exit;
 }
 
+if ( 'save_geojson_patches' === $action ) {
+	$patches = $payload['patches'] ?? null;
+	if ( ! is_array( $patches ) || empty( $patches ) ) {
+		http_response_code( 400 );
+		echo json_encode( array( 'success' => false, 'message' => 'Danh sách lô cập nhật vị trí đang trống hoặc không hợp lệ.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	$target_dir   = $project ? ( $data_root . '/' . $project ) : $data_root;
+	$geojson_file = $target_dir . '/units.geojson';
+	$bak_file     = $target_dir . '/units.geojson.backup.json';
+
+	if ( ! file_exists( $geojson_file ) ) {
+		http_response_code( 404 );
+		echo json_encode( array( 'success' => false, 'message' => 'Không tìm thấy file units.geojson trên máy chủ.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	$current = json_decode( (string) @file_get_contents( $geojson_file ), true );
+	if ( ! is_array( $current ) || ! isset( $current['features'] ) || ! is_array( $current['features'] ) ) {
+		http_response_code( 500 );
+		echo json_encode( array( 'success' => false, 'message' => 'File units.geojson hiện tại bị lỗi cấu trúc.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	$patch_map = array();
+	foreach ( $patches as $p ) {
+		if ( is_array( $p ) && ! empty( $p['code'] ) && isset( $p['coordinates'] ) && is_array( $p['coordinates'] ) ) {
+			$patch_map[ trim( (string) $p['code'] ) ] = $p;
+		}
+	}
+
+	$updated_count = 0;
+	foreach ( $current['features'] as $idx => $feat ) {
+		$code = trim( (string) ( $feat['properties']['code'] ?? '' ) );
+		if ( '' !== $code && isset( $patch_map[ $code ] ) ) {
+			$p = $patch_map[ $code ];
+			$current['features'][ $idx ]['geometry']['coordinates'] = $p['coordinates'];
+			if ( isset( $p['lot_width_m'] ) && is_numeric( $p['lot_width_m'] ) ) {
+				$current['features'][ $idx ]['properties']['lot_width_m'] = (float) $p['lot_width_m'];
+			}
+			if ( isset( $p['lot_depth_m'] ) && is_numeric( $p['lot_depth_m'] ) ) {
+				$current['features'][ $idx ]['properties']['lot_depth_m'] = (float) $p['lot_depth_m'];
+			}
+			if ( isset( $p['angle_deg'] ) && is_numeric( $p['angle_deg'] ) ) {
+				$current['features'][ $idx ]['properties']['angle_deg'] = (float) $p['angle_deg'];
+			}
+			$updated_count++;
+		}
+	}
+
+	if ( 0 === $updated_count ) {
+		http_response_code( 400 );
+		echo json_encode( array( 'success' => false, 'message' => 'Không khớp được mã lô nào trong units.geojson.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	@copy( $geojson_file, $bak_file );
+	$compact = json_encode( $current, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+	if ( false === $compact || false === @file_put_contents( $geojson_file, $compact, LOCK_EX ) ) {
+		http_response_code( 500 );
+		echo json_encode( array( 'success' => false, 'message' => 'Không ghi được file units.geojson. Kiểm tra quyền ghi thư mục data/.' ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+
+	if ( 'vinhomes-king-park' === $project ) {
+		if ( file_exists( $data_root . '/units.geojson' ) ) {
+			@copy( $data_root . '/units.geojson', $data_root . '/units.geojson.backup.json' );
+		}
+		@file_put_contents( $data_root . '/units.geojson', $compact, LOCK_EX );
+	}
+
+	echo json_encode( array(
+		'success' => true,
+		'message' => 'Đã sao lưu bản cũ và cập nhật vị trí ' . $updated_count . ' lô thành công!',
+		'updated' => $updated_count,
+	), JSON_UNESCAPED_UNICODE );
+	exit;
+}
+
 if ( 'get_leads' === $action ) {
 	$target_dir = $project ? ( $data_root . '/' . $project ) : $data_root;
 	$leads_file = $target_dir . '/leads.json';

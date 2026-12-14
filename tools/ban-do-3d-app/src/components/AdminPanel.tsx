@@ -10,6 +10,7 @@ import {
   KeyRound,
   Layers,
   LogOut,
+  Move,
   RefreshCw,
   Save,
   Search,
@@ -25,8 +26,10 @@ import {
   ProjectConfig,
   ProjectSummary,
   SheetParseResult,
+  UnitGeoJsonCollection,
   UnitStatus,
 } from '../types';
+import { PositionEditor } from './PositionEditor';
 import {
   STATUS_META,
   apiFetchSheetCsv,
@@ -46,13 +49,15 @@ interface AdminPanelProps {
   currentProjectId: string;
   onSelectProject: (projectId: string) => void;
   config: ProjectConfig;
+  geojson: UnitGeoJsonCollection;
   units: MergedUnit[];
   inventory: InventoryItem[];
   onDataUpdated: (nextInventory: InventoryItem[], nextConfig?: ProjectConfig) => void;
+  onGeojsonUpdated: (nextGeojson: UnitGeoJsonCollection) => void;
   onExitAdmin: () => void;
 }
 
-type AdminTab = 'inventory' | 'sheets' | 'leads' | 'config';
+type AdminTab = 'inventory' | 'positions' | 'sheets' | 'leads' | 'config';
 const PAGE_SIZE = 100;
 
 export const AdminPanel: React.FC<AdminPanelProps> = ({
@@ -60,9 +65,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   currentProjectId,
   onSelectProject,
   config,
+  geojson,
   units,
   inventory,
   onDataUpdated,
+  onGeojsonUpdated,
   onExitAdmin,
 }) => {
   const [token, setToken] = useState<string>(() => getSavedToken());
@@ -601,6 +608,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           <button
             type="button"
+            onClick={() => setActiveTab('positions')}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              activeTab === 'positions'
+                ? 'bg-orange-600 text-white shadow-sm'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+            }`}
+          >
+            <Move className="h-4 w-4" />
+            <span>Chỉnh vị trí lô (bằng tay)</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab('sheets')}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
               activeTab === 'sheets'
@@ -963,6 +983,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             )}
           </section>
+        )}
+
+        {/* TAB POSITIONS VISUAL EDITOR */}
+        {activeTab === 'positions' && (
+          <PositionEditor
+            projectId={currentProjectId}
+            config={config}
+            geojson={geojson}
+            onGeojsonSaved={(nextGeo) => onGeojsonUpdated(nextGeo)}
+            onNotify={(n) => setNotice(n)}
+          />
         )}
 
         {/* TAB LEADS */}
