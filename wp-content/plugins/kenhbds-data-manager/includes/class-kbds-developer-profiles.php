@@ -405,6 +405,19 @@ class KBDS_Developer_Profiles {
 				'seo_title'       => 'Chủ Đầu Tư BIM Land (BIM Group) – Hồ Sơ Năng Lực & Dự Án Tiêu Biểu | Kênh BĐS',
 				'seo_description' => 'Thông tin chủ đầu tư BIM Land (BIM Group): lịch sử phát triển từ 1994, đối tác quốc tế IHG/Hyatt và các dự án Thanh Xuân Valley, Halong Marina, Grand Bay Hạ Long.',
 			),
+			'dai-quang-minh-thaco-hoa-phat' => array(
+				'name'            => 'Liên danh Đại Quang Minh – THACO – Hòa Phát',
+				'subtitle'        => 'ĐẠI QUANG MINH • THACO • HÒA PHÁT',
+				'legal_name'      => 'Liên danh Công ty CP Đầu tư Địa ốc Đại Quang Minh – Công ty CP Tập đoàn Trường Hải (THACO) – Công ty CP Tập đoàn Hòa Phát',
+				'founded'         => 'Liên danh thực hiện siêu dự án theo hợp đồng PPP/BT (Khởi công 12/2025)',
+				'headquarters'    => 'TP. Hồ Chí Minh & Hà Nội',
+				'focus'           => 'Hạ tầng giao thông quy mô lớn, khu đô thị sinh thái kiểu mẫu, chỉnh trị sông và tái thiết đô thị ven sông',
+				'flagship'        => 'Siêu dự án Trục Đại Lộ Cảnh Quan Sông Hồng (11.418 ha, tổng mức đầu tư ~737.000 tỷ đồng), Khu đô thị Sala Thủ Thiêm',
+				'reputation'      => 'Hội tụ 3 tập đoàn tư nhân hàng đầu Việt Nam về phát triển bất động sản – hạ tầng (Đại Quang Minh), công nghiệp – cơ khí – đa ngành (THACO) và sản xuất thép – vật liệu – khu công nghiệp (Hòa Phát).',
+				'description'     => "Liên danh Đại Quang Minh – THACO – Hòa Phát là tổ hợp nhà đầu tư chiến lược do Công ty Cổ phần Đầu tư Địa ốc Đại Quang Minh giữ vai trò đại diện, phối hợp cùng Tập đoàn Trường Hải (THACO) và Tập đoàn Hòa Phát để triển khai Siêu dự án Trục Đại Lộ Cảnh Quan Sông Hồng tại Thủ đô Hà Nội theo phương thức đối tác công tư (PPP), hợp đồng BT.\n\nNền tảng năng lực của liên danh được bảo chứng bởi kinh nghiệm kiến tạo Khu đô thị Sala Thủ Thiêm và các tuyến hạ tầng trọng điểm của Đại Quang Minh, tiềm lực tài chính – quản trị quy mô lớn của THACO cùng hệ sinh thái công nghiệp – vật liệu xây dựng đứng đầu Việt Nam của Tập đoàn Hòa Phát.\n\nTrên Kênh Bất Động Sản, hồ sơ quy hoạch 1/500, danh sách 17 dự án thành phần, tiến độ giải phóng mặt bằng giai đoạn 2026–2030 và danh mục bất động sản hưởng lợi ven Trục Đại lộ Sông Hồng được cập nhật liên tục.",
+				'seo_title'       => 'Liên Danh Đại Quang Minh – THACO – Hòa Phát | Chủ Đầu Tư Dự Án Đại Lộ Sông Hồng | Kênh BĐS',
+				'seo_description' => 'Hồ sơ năng lực Liên danh Đại Quang Minh – THACO – Hòa Phát: đơn vị triển khai siêu dự án Trục đại lộ cảnh quan sông Hồng 11.418 ha, tổng vốn ~737.000 tỷ đồng tại Hà Nội.',
+			),
 		);
 	}
 
