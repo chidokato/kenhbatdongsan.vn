@@ -69,7 +69,7 @@ export const Map3D: React.FC<Map3DProps> = ({
   const [mapReady, setMapReady] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(true);
-  const [showOverlay, setShowOverlay] = useState(true);
+  const [showCadastre, setShowCadastre] = useState(false);
   const [colorMode, setColorMode] = useState<ColorMode>('arch');
 
   // Tour state
@@ -365,14 +365,36 @@ export const Map3D: React.FC<Map3DProps> = ({
       });
     }
 
-    // Apply 2D vs 3D backdrop visibility cleanly:
-    // Both 3D aerial peninsula + sharp local Thời Đại/Hưng Thịnh 2D cadastral layer align seamlessly
+    // Default: Clean 3D green landscape overlay (no yellow/blue lot stickers underneath!)
+    // Optional toggle: `Nền 1/500` reveals the original CAD parcel overlay for exact lot reference
     if (map.getLayer(OVERLAY_3D_LYR)) {
-      map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showOverlay ? 0.96 : 0);
+      map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showCadastre ? 0 : 0.98);
     }
     if (map.getLayer(OVERLAY_2D_LYR)) {
-      const opacity2D = showOverlay ? (is3DMode ? 0.94 : 0.98) : 0;
-      map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', opacity2D);
+      map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', showCadastre ? 0.96 : 0);
+    }
+    if (map.getLayer(PAD_FILL_LAYER_ID)) {
+      map.setPaintProperty(PAD_FILL_LAYER_ID, 'fill-color', [
+        'case',
+        ['boolean', ['get', 'is_selected'], false],
+        '#ef4444',
+        showCadastre ? '#f8fafc' : '#8ea673',
+      ]);
+      map.setPaintProperty(PAD_FILL_LAYER_ID, 'fill-opacity', [
+        'case',
+        ['boolean', ['get', 'is_selected'], false],
+        0.58,
+        showCadastre ? 0.16 : 0.88,
+      ]);
+    }
+    if (map.getLayer(PAD_OUTLINE_LAYER_ID)) {
+      map.setPaintProperty(PAD_OUTLINE_LAYER_ID, 'line-color', [
+        'case',
+        ['boolean', ['get', 'is_selected'], false],
+        '#dc2626',
+        showCadastre ? '#fde047' : '#657d4d',
+      ]);
+      map.setPaintProperty(PAD_OUTLINE_LAYER_ID, 'line-opacity', showCadastre ? 0.82 : 0.55);
     }
 
     if (lastProjectRef.current !== projectId) {
@@ -389,7 +411,7 @@ export const Map3D: React.FC<Map3DProps> = ({
         essential: true,
       });
     }
-  }, [projectId, config, mapReady, showOverlay, is3DMode]);
+  }, [projectId, config, mapReady, showCadastre, is3DMode]);
 
   // Sync GeoJSON pads & Three.js InstancedMesh houses whenever units or filters/selection/colorMode change
   useEffect(() => {
@@ -633,13 +655,13 @@ export const Map3D: React.FC<Map3DProps> = ({
           </button>
         )}
 
-        {(config.overlay_image || config.overlay_2d_image) && (
+        {config.overlay_2d_image && (
           <button
             type="button"
-            onClick={() => setShowOverlay((v) => !v)}
-            title="Bật / tắt lớp ảnh mặt bằng nền"
+            onClick={() => setShowCadastre((v) => !v)}
+            title="Bật / tắt lớp mặt bằng phân lô 1/500 gốc"
             className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold shadow-lg border transition ${
-              showOverlay
+              showCadastre
                 ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
                 : 'bg-white/95 text-slate-700 border-slate-200 hover:bg-white'
             }`}

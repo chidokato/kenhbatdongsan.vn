@@ -39,6 +39,49 @@ interface PositionEditorProps {
 
 type SelectMode = 'row' | 'single' | 'box';
 
+function collectConnectedRowCodes(
+  features: UnitGeoJsonFeature[],
+  clickedCode: string
+): string[] {
+  const start = features.find((f) => String(f.properties.code || '') === clickedCode);
+  if (!start) return [clickedCode];
+
+  const bld = String(start.properties.building || '');
+  const street = String(start.properties.street || '');
+  const isVilla = String(start.properties.type || '').toLowerCase().includes('biệt thự');
+  const maxStepMeters = isVilla ? 22.0 : 15.5;
+
+  const candidates = features.filter(
+    (f) =>
+      String(f.properties.building || '') === bld &&
+      String(f.properties.street || '') === street
+  );
+  const centers = candidates.map((f) => computePolygonCenter(f.geometry.coordinates));
+  const startIdx = candidates.findIndex((f) => String(f.properties.code || '') === clickedCode);
+  if (startIdx === -1) return [clickedCode];
+
+  const visited = new Set<number>([startIdx]);
+  const queue: number[] = [startIdx];
+  const result: string[] = [String(candidates[startIdx].properties.code || '')];
+
+  while (queue.length > 0) {
+    const u = queue.shift()!;
+    const cu = centers[u];
+    for (let v = 0; v < candidates.length; v++) {
+      if (visited.has(v)) continue;
+      const cv = centers[v];
+      const dxM = (cu[0] - cv[0]) * 103500;
+      const dyM = (cu[1] - cv[1]) * 110700;
+      if (Math.hypot(dxM, dyM) <= maxStepMeters) {
+        visited.add(v);
+        queue.push(v);
+        result.push(String(candidates[v].properties.code || ''));
+      }
+    }
+  }
+  return result;
+}
+
 const ALL_SRC = 'pos-editor-all';
 const SEL_SRC = 'pos-editor-sel';
 const OVERLAY_SRC = 'pos-editor-overlay';
@@ -196,11 +239,13 @@ export const PositionEditor: React.FC<PositionEditorProps> = ({
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-left');
 
     map.on('load', () => {
-      if (config.overlay_image && config.overlay_coords) {
+      const editorOverlay = config.overlay_2d_image || config.overlay_image;
+      const editorCoords = config.overlay_2d_coords || config.overlay_coords;
+      if (editorOverlay && editorCoords) {
         map.addSource(OVERLAY_SRC, {
           type: 'image',
-          url: config.overlay_image,
-          coordinates: config.overlay_coords,
+          url: editorOverlay,
+          coordinates: editorCoords,
         });
         map.addLayer({
           id: 'pos-editor-overlay-layer',
@@ -263,14 +308,10 @@ export const PositionEditor: React.FC<PositionEditorProps> = ({
 
         const props = hits[0].properties || {};
         const code = String(props.code || '');
-        const bld = String(props.building || '');
-        const street = String(props.street || '');
 
         let groupCodes: string[] = [code];
         if (selectModeRef.current === 'row' && !e.originalEvent.altKey) {
-          groupCodes = draftRef.current.features
-            .filter((f) => String(f.properties.building || '') === bld && String(f.properties.street || '') === street)
-            .map((f) => String(f.properties.code || ''));
+          groupCodes = collectConnectedRowCodes(draftRef.current.features, code);
         }
 
         setSelectedCodes((prev) => {
@@ -533,7 +574,7 @@ export const PositionEditor: React.FC<PositionEditorProps> = ({
               }`}
             >
               <Hand className="h-3.5 w-3.5" />
-              <span>Chọn cả dãy</span>
+              <span>Chọn 1 hàng</span>
             </button>
             <button
               type="button"
