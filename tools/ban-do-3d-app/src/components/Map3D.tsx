@@ -72,7 +72,7 @@ export const Map3D: React.FC<Map3DProps> = ({
   const [mapReady, setMapReady] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(true);
-  const [showCadastre, setShowCadastre] = useState(false);
+  const [showCadastre, setShowCadastre] = useState(true);
   const [showGuideCard, setShowGuideCard] = useState(true);
   const [colorMode, setColorMode] = useState<ColorMode>('arch');
 
@@ -426,7 +426,8 @@ export const Map3D: React.FC<Map3DProps> = ({
       }
     }
 
-    // Default: Clean 3D green landscape overlay + red avenue ribbons + crisp road names
+    // When showCadastre=true (default): show original 1/500 parcel masterplan cleanly without duplicate text overlap
+    // When showCadastre=false: show clean green 3D landscape + red avenue ribbons + crisp vector street labels
     if (map.getLayer(OVERLAY_3D_LYR)) {
       map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showCadastre ? 0 : 0.98);
     }
@@ -434,10 +435,10 @@ export const Map3D: React.FC<Map3DProps> = ({
       map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', showCadastre ? 0.96 : 0);
     }
     if (map.getLayer(AVENUE_RIBBON_LYR)) {
-      map.setPaintProperty(AVENUE_RIBBON_LYR, 'line-opacity', showCadastre ? 0.1 : 0.34);
+      map.setPaintProperty(AVENUE_RIBBON_LYR, 'line-opacity', showCadastre ? 0 : 0.34);
     }
     if (map.getLayer(STREET_LABEL_LYR)) {
-      map.setPaintProperty(STREET_LABEL_LYR, 'text-opacity', showCadastre ? 0.25 : 1);
+      map.setPaintProperty(STREET_LABEL_LYR, 'text-opacity', showCadastre ? 0 : 1);
     }
     if (map.getLayer(PAD_FILL_LAYER_ID)) {
       map.setPaintProperty(PAD_FILL_LAYER_ID, 'fill-color', [
