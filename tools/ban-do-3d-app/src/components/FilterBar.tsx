@@ -220,7 +220,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold shadow border transition ${
                     active
                       ? 'bg-orange-600 text-white border-orange-500'
-                      : 'bg-white/92 text-slate-800 border-slate-200/90 hover:bg-orange-50'
+                      : 'bg-white/95 text-slate-800 border-slate-200/90 hover:bg-orange-50'
                   }`}
                 >
                   <span
@@ -240,7 +240,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
         {/* Expandable Filter Dropdown Panel */}
         {filterDrawerOpen && (
-          <div className="w-72 sm:w-80 rounded-2xl bg-white/98 p-3.5 shadow-2xl border border-slate-200 space-y-2.5 backdrop-blur-md">
+          <div className="w-72 sm:w-80 rounded-2xl bg-white/95 p-3.5 shadow-2xl border border-slate-200 space-y-2.5 backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
               <span className="text-xs font-extrabold text-slate-800">Lọc chi tiết quỹ căn</span>
               <div className="flex items-center gap-2">

@@ -288,15 +288,16 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
   onAdd(map: maplibregl.Map, gl: WebGLRenderingContext) {
     this.map = map;
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xe2e8f0, 1.38);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xf1f5f9, 1.48);
     this.scene.add(hemi);
 
-    const sun = new THREE.DirectionalLight(0xfffaf0, 1.05);
-    sun.position.set(140, -110, 260);
+    // Light angled from South-West onto South/East facades (remember local Y is flipped in lMatrix!)
+    const sun = new THREE.DirectionalLight(0xfffaf0, 1.12);
+    sun.position.set(-140, 140, 260);
     this.scene.add(sun);
 
-    const fill = new THREE.DirectionalLight(0xe0f2fe, 0.62);
-    fill.position.set(-140, 120, 140);
+    const fill = new THREE.DirectionalLight(0xe0f2fe, 0.65);
+    fill.position.set(140, -120, 160);
     this.scene.add(fill);
 
     this.facadeTex = createFacadeTexture();

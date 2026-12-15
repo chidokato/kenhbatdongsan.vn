@@ -244,21 +244,23 @@ export const Map3D: React.FC<Map3DProps> = ({
         id: STREET_LABEL_LYR,
         type: 'symbol',
         source: STREETS_SRC,
-        minzoom: 14.6,
+        filter: ['==', ['get', 'is_label_pt'], true],
+        minzoom: 14.3,
         layout: {
-          'symbol-placement': 'line',
-          'symbol-spacing': 300,
           'text-field': ['get', 'label'],
           'text-font': ['Noto Sans Regular'],
-          'text-size': ['interpolate', ['linear'], ['zoom'], 15, 10, 17, 13],
-          'text-keep-upright': true,
-          'text-padding': 8,
+          'text-size': ['interpolate', ['linear'], ['zoom'], 14.5, 9.5, 16.5, 12, 18, 14],
+          'text-rotate': ['get', 'bearing'],
+          'text-rotation-alignment': 'map',
+          'text-pitch-alignment': 'map',
+          'text-padding': 4,
+          'text-allow-overlap': false,
         },
         paint: {
           'text-color': '#ffffff',
           'text-halo-color': '#0f172a',
-          'text-halo-width': 1.8,
-          'text-halo-blur': 0.4,
+          'text-halo-width': 2.0,
+          'text-halo-blur': 0.3,
         },
       });
 
@@ -372,6 +374,14 @@ export const Map3D: React.FC<Map3DProps> = ({
           },
           PAD_FILL_LAYER_ID
         );
+      }
+
+      // Ensure red avenue ribbons sit ABOVE raster ground overlays (just under 3D pads) and road labels sit on top!
+      if (map.getLayer(AVENUE_RIBBON_LYR) && map.getLayer(PAD_FILL_LAYER_ID)) {
+        map.moveLayer(AVENUE_RIBBON_LYR, PAD_FILL_LAYER_ID);
+      }
+      if (map.getLayer(STREET_LABEL_LYR)) {
+        map.moveLayer(STREET_LABEL_LYR);
       }
 
       // Refresh Zone & Road Markers
