@@ -105,7 +105,7 @@ function createFacadeTexture(): THREE.CanvasTexture {
 }
 
 /**
- * 512x256 Slate Mansard Roof Texture with crisp white dormer windows, eave trim, and bright ridge cap.
+ * 512x256 Smooth Slate Mansard Roof Texture: clean slate-grey tone with crisp light ridge trim & 2 well-spaced dormers (avoids distant moire).
  */
 function createRoofTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -113,48 +113,38 @@ function createRoofTexture(): THREE.CanvasTexture {
   canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
 
-  // Base slate-grey Mansard tile tone (light enough for clean contrast!)
+  // Smooth architectural slate-grey Mansard tile tone (no noisy lines that moire at zoom out)
   const grad = ctx.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0, '#94a3b8'); // sunlit flat crown
-  grad.addColorStop(0.18, '#64748b');
-  grad.addColorStop(0.55, '#475569');
-  grad.addColorStop(1, '#3f4c5e');
+  grad.addColorStop(0, '#8b99ab');
+  grad.addColorStop(0.22, '#5a6679');
+  grad.addColorStop(0.60, '#465264');
+  grad.addColorStop(1, '#3b4657');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 512, 256);
 
-  // Subtle horizontal slate shingle seams
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
-  for (let y = 40; y < 236; y += 18) {
-    ctx.fillRect(0, y, 512, 2);
-  }
-
-  // Bright crown ridge trim band (near top of UV v=0.84..1.0)
+  // Crisp crown ridge trim band (near top edge of sloped roof UV)
   ctx.fillStyle = '#cbd5e1';
-  ctx.fillRect(0, 0, 512, 34);
+  ctx.fillRect(0, 0, 512, 26);
 
-  // White eave fascia bottom strip
+  // Clean white eave fascia bottom strip
   ctx.fillStyle = '#f8fafc';
-  ctx.fillRect(0, 236, 512, 20);
+  ctx.fillRect(0, 238, 512, 18);
 
-  // 4 Neo-classical white-framed dormer windows across the Mansard slope
-  for (let col = 0; col < 4; col++) {
-    const cx = col * 128 + 64;
-    // White gable surround
+  // 2 well-proportioned Neo-classical dormer windows (reads cleanly up close & stays smooth from afar)
+  for (const cx of [140, 372]) {
     ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(cx - 22, 84, 44, 108);
-    // Arch/triangle cap
+    ctx.fillRect(cx - 26, 86, 52, 108);
     ctx.beginPath();
-    ctx.moveTo(cx - 26, 86);
-    ctx.lineTo(cx, 62);
-    ctx.lineTo(cx + 26, 86);
+    ctx.moveTo(cx - 30, 88);
+    ctx.lineTo(cx, 58);
+    ctx.lineTo(cx + 30, 88);
     ctx.closePath();
     ctx.fillStyle = '#e2e8f0';
     ctx.fill();
-    // Dark window glass inside dormer
     ctx.fillStyle = '#1e293b';
-    ctx.fillRect(cx - 14, 96, 28, 86);
+    ctx.fillRect(cx - 15, 100, 30, 84);
     ctx.fillStyle = '#cbd5e1';
-    ctx.fillRect(cx - 1, 96, 2, 86);
+    ctx.fillRect(cx - 1.5, 100, 3, 84);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -360,14 +350,17 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
       const xMeters = (m.x - this.originMerc.x) / this.meterScale;
       const yMeters = (this.originMerc.y - m.y) / this.meterScale;
 
-      const totalH = Math.max(4, u.height - u.base_height);
+      const rawH = Math.max(4, u.height - u.base_height);
       const isHighRise = u.height > 26 || (this.maxFloorByBuilding.get(u.building) || 1) > 1;
-      const corniceH = isHighRise ? 0.35 : 0.48;
-      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(2.6, Math.max(2.0, totalH * 0.21));
+      // Give 5-story townhouses realistic architectural massing (~14.5-15.8m tall, ~11.2m deep)
+      const totalH = isHighRise ? rawH : rawH * 1.28;
+      const corniceH = isHighRise ? 0.35 : 0.55;
+      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(3.1, Math.max(2.3, totalH * 0.22));
       const bodyH = Math.max(2.5, totalH - roofH - corniceH);
 
       const widthM = u.lot_width_m && u.lot_width_m > 0 ? u.lot_width_m : 5.0;
-      const depthM = u.lot_depth_m && u.lot_depth_m > 0 ? u.lot_depth_m : 8.6;
+      const baseDepth = u.lot_depth_m && u.lot_depth_m > 0 ? u.lot_depth_m : 9.0;
+      const depthM = isHighRise ? baseDepth : Math.max(baseDepth * 1.18, 10.6);
       const angleRad = -((u.angle_deg || 0) * Math.PI) / 180;
 
       return {
@@ -501,8 +494,8 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
       }
 
       const boost = isSelected ? 1.07 : isHovered ? 1.03 : 1.0;
-      const wScale = inst.widthM * 0.96 * boost;
-      const dScale = inst.depthM * 0.95 * boost;
+      const wScale = inst.widthM * 0.97 * boost;
+      const dScale = inst.depthM * 0.98 * boost;
 
       // 1. Body
       dummy.position.set(inst.xMeters, inst.yMeters, inst.baseM);

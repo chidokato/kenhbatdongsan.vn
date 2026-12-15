@@ -34,6 +34,9 @@ interface Map3DProps {
 const SOURCE_ID = 'units-source';
 const PAD_FILL_LAYER_ID = 'units-pad-fill';
 const PAD_OUTLINE_LAYER_ID = 'units-pad-outline';
+const STREETS_SRC = 'streets-source';
+const AVENUE_RIBBON_LYR = 'avenues-ribbon-layer';
+const STREET_LABEL_LYR = 'streets-label-layer';
 const OVERLAY_3D_SRC = 'masterplan-3d-source';
 const OVERLAY_3D_LYR = 'masterplan-3d-layer';
 const OVERLAY_2D_SRC = 'masterplan-2d-source';
@@ -70,6 +73,7 @@ export const Map3D: React.FC<Map3DProps> = ({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(true);
   const [showCadastre, setShowCadastre] = useState(false);
+  const [showGuideCard, setShowGuideCard] = useState(true);
   const [colorMode, setColorMode] = useState<ColorMode>('arch');
 
   // Tour state
@@ -171,9 +175,27 @@ export const Map3D: React.FC<Map3DProps> = ({
         // fallback cleanly
       }
 
+      map.addSource(STREETS_SRC, {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+
       map.addSource(SOURCE_ID, {
         type: 'geojson',
         data: enrichedGeojson as unknown as GeoJSON.FeatureCollection,
+      });
+
+      map.addLayer({
+        id: AVENUE_RIBBON_LYR,
+        type: 'line',
+        source: STREETS_SRC,
+        filter: ['==', ['get', 'is_major_avenue'], true],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#dc2626',
+          'line-opacity': 0.34,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 14, 12, 16, 26, 18, 48],
+        },
       });
 
       // Base parcel pad fill + crisp border outline
@@ -186,13 +208,13 @@ export const Map3D: React.FC<Map3DProps> = ({
             'case',
             ['boolean', ['get', 'is_selected'], false],
             '#ef4444',
-            '#f8fafc',
+            '#7b9361',
           ],
           'fill-opacity': [
             'case',
             ['boolean', ['get', 'is_selected'], false],
             0.55,
-            0.25,
+            0.42,
           ],
         },
       });
@@ -206,15 +228,37 @@ export const Map3D: React.FC<Map3DProps> = ({
             'case',
             ['boolean', ['get', 'is_selected'], false],
             '#dc2626',
-            '#fde047',
+            '#5e7548',
           ],
           'line-width': [
             'case',
             ['boolean', ['get', 'is_selected'], false],
             2.4,
-            0.9,
+            0.7,
           ],
-          'line-opacity': 0.82,
+          'line-opacity': 0.55,
+        },
+      });
+
+      map.addLayer({
+        id: STREET_LABEL_LYR,
+        type: 'symbol',
+        source: STREETS_SRC,
+        minzoom: 14.6,
+        layout: {
+          'symbol-placement': 'line',
+          'symbol-spacing': 300,
+          'text-field': ['get', 'label'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 15, 10, 17, 13],
+          'text-keep-upright': true,
+          'text-padding': 8,
+        },
+        paint: {
+          'text-color': '#ffffff',
+          'text-halo-color': '#0f172a',
+          'text-halo-width': 1.8,
+          'text-halo-blur': 0.4,
         },
       });
 
@@ -354,37 +398,49 @@ export const Map3D: React.FC<Map3DProps> = ({
 
       (config.road_labels || []).forEach((r) => {
         const el = document.createElement('div');
-        el.className = r.highlight
-          ? 'pointer-events-none rounded-md bg-red-700/90 px-2 py-0.5 text-[10px] font-bold text-white shadow border border-white/50 whitespace-nowrap'
-          : 'pointer-events-none rounded-md bg-red-800/90 px-2.5 py-0.5 text-[10px] font-bold text-white shadow border border-white/60 whitespace-nowrap';
-        el.textContent = r.text;
-        const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+        el.className = 'pointer-events-none flex flex-col items-center';
+        el.innerHTML = `<div style="background:rgba(153,27,27,0.94);color:#fff;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:0.2px;box-shadow:0 3px 10px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.65);white-space:nowrap;">${r.text}</div><div style="width:1.5px;height:14px;background:rgba(255,255,255,0.85);"></div><div style="width:5px;height:5px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px rgba(153,27,27,0.9);"></div>`;
+        const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
           .setLngLat(r.coords)
           .addTo(map);
         markersRef.current.push(marker);
       });
+
+      // Load road labels & red avenue highlights for this project if present
+      const streetSrc = map.getSource(STREETS_SRC) as GeoJSONSource | undefined;
+      if (streetSrc) {
+        fetch(`./data/${projectId}/streets.geojson?t=${Date.now()}`)
+          .then((res) => (res.ok ? res.json() : { type: 'FeatureCollection', features: [] }))
+          .then((sData) => streetSrc.setData(sData))
+          .catch(() => streetSrc.setData({ type: 'FeatureCollection', features: [] }));
+      }
     }
 
-    // Default: Clean 3D green landscape overlay (no yellow/blue lot stickers underneath!)
-    // Optional toggle: `Nền 1/500` reveals the original CAD parcel overlay for exact lot reference
+    // Default: Clean 3D green landscape overlay + red avenue ribbons + crisp road names
     if (map.getLayer(OVERLAY_3D_LYR)) {
       map.setPaintProperty(OVERLAY_3D_LYR, 'raster-opacity', showCadastre ? 0 : 0.98);
     }
     if (map.getLayer(OVERLAY_2D_LYR)) {
       map.setPaintProperty(OVERLAY_2D_LYR, 'raster-opacity', showCadastre ? 0.96 : 0);
     }
+    if (map.getLayer(AVENUE_RIBBON_LYR)) {
+      map.setPaintProperty(AVENUE_RIBBON_LYR, 'line-opacity', showCadastre ? 0.1 : 0.34);
+    }
+    if (map.getLayer(STREET_LABEL_LYR)) {
+      map.setPaintProperty(STREET_LABEL_LYR, 'text-opacity', showCadastre ? 0.25 : 1);
+    }
     if (map.getLayer(PAD_FILL_LAYER_ID)) {
       map.setPaintProperty(PAD_FILL_LAYER_ID, 'fill-color', [
         'case',
         ['boolean', ['get', 'is_selected'], false],
         '#ef4444',
-        showCadastre ? '#f8fafc' : '#8ea673',
+        showCadastre ? '#f8fafc' : '#7b9361',
       ]);
       map.setPaintProperty(PAD_FILL_LAYER_ID, 'fill-opacity', [
         'case',
         ['boolean', ['get', 'is_selected'], false],
         0.58,
-        showCadastre ? 0.16 : 0.88,
+        showCadastre ? 0.14 : 0.42,
       ]);
     }
     if (map.getLayer(PAD_OUTLINE_LAYER_ID)) {
@@ -392,9 +448,9 @@ export const Map3D: React.FC<Map3DProps> = ({
         'case',
         ['boolean', ['get', 'is_selected'], false],
         '#dc2626',
-        showCadastre ? '#fde047' : '#657d4d',
+        showCadastre ? '#fde047' : '#5e7548',
       ]);
-      map.setPaintProperty(PAD_OUTLINE_LAYER_ID, 'line-opacity', showCadastre ? 0.82 : 0.55);
+      map.setPaintProperty(PAD_OUTLINE_LAYER_ID, 'line-opacity', showCadastre ? 0.82 : 0.48);
     }
 
     if (lastProjectRef.current !== projectId) {
@@ -758,6 +814,32 @@ export const Map3D: React.FC<Map3DProps> = ({
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           </div>
+        </div>
+      )}
+
+      {/* Compact Bottom-Left Onboarding Card (Greathouse style, dismissible) */}
+      {showGuideCard && !selectedUnit && !tourOpen && (
+        <div className="hidden md:block absolute left-14 bottom-14 z-10 w-60 rounded-2xl bg-white/95 p-3 shadow-xl border border-slate-200/90 backdrop-blur-md">
+          <div className="flex items-start justify-between gap-2">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              {config.project_name}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowGuideCard(false)}
+              className="text-[11px] font-semibold text-slate-400 hover:text-slate-600"
+            >
+              Bỏ qua
+            </button>
+          </div>
+          <div className="mt-0.5 text-sm font-extrabold text-slate-900">Chọn lô của anh chị</div>
+          <div className="mt-1 flex items-baseline gap-1.5">
+            <span className="text-xl font-black text-blue-600">{units.length.toLocaleString('vi-VN')}</span>
+            <span className="text-[11px] text-slate-600 leading-tight">lô liền kề, shophouse &amp; biệt thự</span>
+          </div>
+          <p className="mt-1.5 text-[11px] text-slate-500 leading-snug">
+            Bấm trực tiếp vào từng căn để xem diện tích, mặt đường, lộ giới &amp; nhận bảng giá chi tiết.
+          </p>
         </div>
       )}
 
