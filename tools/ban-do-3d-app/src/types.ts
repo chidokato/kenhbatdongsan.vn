@@ -49,6 +49,7 @@ export interface ProjectConfig {
   map_zoom: number;
   map_pitch?: number;
   map_bearing?: number;
+  default_show_cadastre?: boolean;
   overlay_image?: string;
   overlay_coords?: OverlayCorners;
   overlay_2d_image?: string;

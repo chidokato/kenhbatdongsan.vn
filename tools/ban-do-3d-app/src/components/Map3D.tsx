@@ -72,7 +72,7 @@ export const Map3D: React.FC<Map3DProps> = ({
   const [mapReady, setMapReady] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [is3DMode, setIs3DMode] = useState(true);
-  const [showCadastre, setShowCadastre] = useState(true);
+  const [showCadastre, setShowCadastre] = useState(config.default_show_cadastre ?? true);
   const [showGuideCard, setShowGuideCard] = useState(true);
   const [colorMode, setColorMode] = useState<ColorMode>('arch');
 
@@ -451,7 +451,7 @@ export const Map3D: React.FC<Map3DProps> = ({
         'case',
         ['boolean', ['get', 'is_selected'], false],
         0.58,
-        showCadastre ? 0.14 : 0.42,
+        showCadastre ? 0.14 : 0.04,
       ]);
     }
     if (map.getLayer(PAD_OUTLINE_LAYER_ID)) {
@@ -459,14 +459,15 @@ export const Map3D: React.FC<Map3DProps> = ({
         'case',
         ['boolean', ['get', 'is_selected'], false],
         '#dc2626',
-        showCadastre ? '#fde047' : '#5e7548',
+        showCadastre ? '#fde047' : '#ffffff',
       ]);
-      map.setPaintProperty(PAD_OUTLINE_LAYER_ID, 'line-opacity', showCadastre ? 0.82 : 0.48);
+      map.setPaintProperty(PAD_OUTLINE_LAYER_ID, 'line-opacity', showCadastre ? 0.82 : 0.16);
     }
 
     if (lastProjectRef.current !== projectId) {
       lastProjectRef.current = projectId;
       setIs3DMode(true);
+      setShowCadastre(config.default_show_cadastre ?? true);
       setTourOpen(false);
       setTourPlaying(false);
       map.flyTo({

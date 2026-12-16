@@ -353,15 +353,15 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
 
       const rawH = Math.max(4, u.height - u.base_height);
       const isHighRise = u.height > 26 || (this.maxFloorByBuilding.get(u.building) || 1) > 1;
-      // Give 5-story townhouses realistic architectural massing (~14.5-15.8m tall, ~11.2m deep)
-      const totalH = isHighRise ? rawH : rawH * 1.28;
-      const corniceH = isHighRise ? 0.35 : 0.55;
-      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(3.1, Math.max(2.3, totalH * 0.22));
+      // Balanced architectural massing hugging the underlying 3D aerial footprints cleanly
+      const totalH = isHighRise ? rawH : rawH * 1.24;
+      const corniceH = isHighRise ? 0.35 : 0.52;
+      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(2.9, Math.max(2.2, totalH * 0.22));
       const bodyH = Math.max(2.5, totalH - roofH - corniceH);
 
       const widthM = u.lot_width_m && u.lot_width_m > 0 ? u.lot_width_m : 5.0;
       const baseDepth = u.lot_depth_m && u.lot_depth_m > 0 ? u.lot_depth_m : 9.0;
-      const depthM = isHighRise ? baseDepth : Math.max(baseDepth * 1.18, 10.6);
+      const depthM = isHighRise ? baseDepth : Math.max(baseDepth * 1.08, 9.8);
       const angleRad = -((u.angle_deg || 0) * Math.PI) / 180;
 
       return {

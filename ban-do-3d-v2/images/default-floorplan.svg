@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="#F8FAFC"/>
+  <rect width="640" height="420" fill="url(#grid)"/>
+  <rect x="70" y="55" width="500" height="295" rx="8" fill="#FFFFFF" stroke="#0B2C4D" stroke-width="4"/>
+  <!-- Architectural walls -->
+  <line x1="280" y1="55" x2="280" y2="210" stroke="#0B2C4D" stroke-width="3"/>
+  <line x1="70" y1="210" x2="410" y2="210" stroke="#0B2C4D" stroke-width="3"/>
+  <line x1="410" y1="55" x2="410" y2="350" stroke="#0B2C4D" stroke-width="3"/>
+  <line x1="230" y1="210" x2="230" y2="350" stroke="#0B2C4D" stroke-width="3"/>
+  <!-- Labels -->
+  <text x="175" y="138" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#0B2C4D">PHÒNG KHÁCH</text>
+  <text x="345" y="138" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#475569">BẾP &amp; ĂN</text>
+  <text x="490" y="205" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#0B2C4D">PHÒNG NGỦ MASTER</text>
+  <text x="150" y="285" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#475569">PHÒNG NGỦ 2</text>
+  <text x="320" y="285" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#64748B">SÂN VƯỜN / LOGIA</text>
+  <rect x="145" y="366" width="350" height="32" rx="16" fill="#0B2C4D"/>
+  <text x="320" y="387" text-anchor="middle" font-family="'Segoe UI',Arial,sans-serif" font-size="12.5" font-weight="700" fill="#FDE68A">MẶT BẰNG MINH HỌA — ĐANG CẬP NHẬT BẢN VẼ CHI TIẾT</text>
+</svg>
