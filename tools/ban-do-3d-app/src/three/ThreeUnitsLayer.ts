@@ -354,14 +354,14 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
       const rawH = Math.max(4, u.height - u.base_height);
       const isHighRise = u.height > 26 || (this.maxFloorByBuilding.get(u.building) || 1) > 1;
       // Balanced architectural massing hugging the underlying 3D aerial footprints cleanly
-      const totalH = isHighRise ? rawH : rawH * 1.24;
-      const corniceH = isHighRise ? 0.35 : 0.52;
-      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(2.9, Math.max(2.2, totalH * 0.22));
+      const totalH = isHighRise ? rawH : rawH * 1.05;
+      const corniceH = isHighRise ? 0.35 : 0.45;
+      const roofH = isHighRise ? Math.min(1.6, totalH * 0.12) : Math.min(2.6, Math.max(2.0, totalH * 0.22));
       const bodyH = Math.max(2.5, totalH - roofH - corniceH);
 
       const widthM = u.lot_width_m && u.lot_width_m > 0 ? u.lot_width_m : 5.0;
       const baseDepth = u.lot_depth_m && u.lot_depth_m > 0 ? u.lot_depth_m : 9.0;
-      const depthM = isHighRise ? baseDepth : Math.max(baseDepth * 1.08, 9.8);
+      const depthM = isHighRise ? baseDepth : baseDepth * 0.94;
       const angleRad = -((u.angle_deg || 0) * Math.PI) / 180;
 
       return {
@@ -495,8 +495,8 @@ export class ThreeUnitsLayer implements maplibregl.CustomLayerInterface {
       }
 
       const boost = isSelected ? 1.07 : isHovered ? 1.03 : 1.0;
-      const wScale = inst.widthM * 0.97 * boost;
-      const dScale = inst.depthM * 0.98 * boost;
+      const wScale = inst.widthM * 0.94 * boost;
+      const dScale = inst.depthM * 0.94 * boost;
 
       // 1. Body
       dummy.position.set(inst.xMeters, inst.yMeters, inst.baseM);
